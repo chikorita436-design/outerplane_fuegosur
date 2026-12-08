@@ -514,3 +514,20 @@ body.pg .dfoot{display:none!important}
   body.pg #artbox{padding-top:14px}
   body.pg .artimg img{max-height:calc(100vh - 170px);width:auto;max-width:100%;object-fit:contain}
 }
+
+/* la imagen ya no te sigue: queda arriba junto al título y se va al bajar; el contenido usa todo el ancho */
+@media (min-width:900px){
+  body.pg>.wrap{position:static;grid-column:1;grid-row:2;padding:0 0 0 24px}
+  body.pg dialog#dlg{display:contents}
+  body.pg dialog#dlg .dh{grid-column:2;grid-row:2;align-self:center}
+  body.pg dialog#dlg .dtoc{grid-column:1/-1;grid-row:3;padding:12px 24px;top:49px}
+  body.pg dialog#dlg .dbody{grid-column:1/-1;grid-row:4;padding:24px;width:100%;max-width:1300px;margin:0 auto;box-sizing:border-box}
+  body.pg .artimg img{max-height:min(520px,70vh)}
+}
+
+.sim{margin:12px 0 4px;display:grid;gap:8px;border-top:1px solid #ffffff14;padding-top:12px}
+.sim .sl{font:700 10.5px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.sim .simc{display:flex;flex-wrap:wrap;gap:6px}
+.sim .chip{font-size:12.5px;padding:5px 11px;border-radius:6px}
+.sim .chip[aria-pressed="true"]{background:#2a2210;border-color:var(--gold);color:var(--gold)}
+.stg b i{font-style:normal;font-size:12px;margin-left:4px}.stg b i.up{color:#4ade80}.stg b i.dn{color:#f87171}
