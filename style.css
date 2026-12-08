@@ -205,14 +205,15 @@ dialog[open]{display:flex;flex-direction:column}
 @media (min-width:600px){.grow{grid-template-columns:92px 1fr;gap:14px}}
 .grow>.gl{font:700 10.5px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:#cfd6ee;padding-top:14px}
 .grow.div{border-top:1px solid var(--line);padding-top:16px}
-.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 18px}
 details.gi2{min-width:0}
 details.gi2>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;padding:3px;border:1px solid transparent}
 details.gi2>summary::-webkit-details-marker{display:none}
 details.gi2>summary:hover{border-color:var(--line2);background:#ffffff08}
 details.gi2[open]>summary{border-color:var(--c);background:#ffffff0a}
-.gi2 .tl{width:48px;height:48px;flex:none}
-.gi2 .nm{display:block;font:600 14px/1.2 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi2 .gt{width:56px;height:56px;aspect-ratio:1/1;object-fit:contain;flex:none;margin:0;min-height:0;border-radius:6px;filter:drop-shadow(0 2px 6px #0008)}
+.gi2 summary:hover .gt{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 70%,transparent))}
+.gi2 .nm{display:block;font:600 14px/1.25 var(--f-body);margin-bottom:2px;white-space:normal}
 .g-unique{color:#f87171}.g-rare{color:#93c5fd}.g-magic{color:#4ade80}.g-normal{color:#e5e7eb}
 .sc{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#cbd2e6;margin-right:8px}
 .sc img{width:14px;height:14px}
@@ -229,7 +230,7 @@ details.gi2[open]>summary{border-color:var(--c);background:#ffffff0a}
 .det .bo small{color:var(--dim)}
 .combo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .combo .pt{display:inline-flex;gap:4px}
-.combo .pt img{width:36px;height:36px}
+.combo .pt img{width:42px;height:42px;object-fit:contain}
 .combo .sn{font:600 13.5px var(--f-body);color:#fbbf24}
 .combo .plus{color:#e5e7eb;padding:0 2px}
 .combo .p4{font-size:11px;color:var(--dim)}

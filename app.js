@@ -179,7 +179,7 @@
     function chip(s,val){var k=RICH.stat[s];return '<span class="sc">'+(k?'<img src="'+I[k]+'" alt="">':"")+esc(SN[s]||s)+(val?' <i>'+esc(val)+'</i>':"")+'</span>'}
     function srcH(s){if(!s)return"";return '<div class="src"><span class="sl">Dónde se consigue</span>'+s.b.map(function(o){return '<span class="bo"><img src="'+I[o.i]+'" alt="">'+esc(o.n)+(o.l?' <small>· '+esc(o.l)+'</small>':"")+'</span>'}).join("")+s.s.map(function(o){return '<span class="bo">🛒 '+esc(o)+'</span>'}).join("")+'</div>'}
     function itemH(id){var it=RICH.items[id];if(!it)return"";var ms=it.ms?it.ms.split("/").map(function(s){return s.trim()}).filter(Boolean):[];
-      return '<details class="gi2"><summary><img class="tl" src="'+I[it.tile]+'" alt=""><span style="min-width:0"><span class="nm g-'+it.g+'">'+esc(it.n)+'</span>'+ms.map(function(s){return chip(s)}).join("")+'</span></summary><div class="det">'
+      return '<details class="gi2"><summary><img class="gt" src="'+I[it.tile]+'" alt=""><span style="min-width:0"><span class="nm g-'+it.g+'">'+esc(it.n)+'</span>'+ms.map(function(s){return chip(s)}).join("")+'</span></summary><div class="det">'
         +(ms.length&&Object.keys(it.mx).length?'<div>'+ms.map(function(s){return chip(s,it.mx[s]?"máx. "+it.mx[s]:"")}).join("")+'</div>':"")
         +(it.en?'<span class="ef">'+(it.ei?'<img src="'+I[it.ei]+'" alt="">':"")+esc(it.en)+'</span>':"")
         +it.et.map(function(p){return '<p>'+p+'</p>'}).join("")+srcH(it.src)+'</div></details>'}
