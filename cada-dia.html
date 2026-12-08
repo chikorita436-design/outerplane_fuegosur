@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070914">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FuegoSur">
+<title>Cada día · Guía FuegoSur</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="hero cut"><div style="position:relative;z-index:1"><div class="eyebrow">Gremio FuegoSur · Outerplane</div><h1>Cada día</h1><p><a class="back" href="index.html">← Inicio</a></p></div></header>
+<div class="srch"><input id="q" type="search" placeholder="Busca un personaje, evento, código o sección…" autocomplete="off" aria-label="Buscar en la guía"><div class="res" id="qres" role="listbox"></div></div>
+  <div class="navh"><b>Secciones</b><span>Toca una para abrirla</span></div><nav class="tabs" aria-label="Secciones"><a href="cada-dia.html" class="on" aria-current="page"><img class="ic" src="img/17759d4469.webp" alt="" aria-hidden="true"><span>Cada día</span></a><a href="cada-semana.html"><img class="ic" src="img/2a1eb1966e.webp" alt="" aria-hidden="true"><span>Cada semana</span></a><a href="eventos.html"><img class="ic" src="img/267aec63a2.webp" alt="" aria-hidden="true"><span>Eventos del mes</span></a><a href="jefes.html"><img class="ic" src="img/06a967f7a8.webp" alt="" aria-hidden="true"><span>Jefes</span></a><a href="codigos.html"><img class="ic" src="img/9da7e05ea6.webp" alt="" aria-hidden="true"><span>Códigos</span></a><a href="armar-equipo.html"><img class="ic" src="img/e57dd63076.webp" alt="" aria-hidden="true"><span>Armar equipo</span></a><a href="personajes.html"><img class="ic" src="img/40678678a6.webp" alt="" aria-hidden="true"><span>Equipo por personaje</span></a><a href="tiendas.html"><img class="ic" src="img/dc7960ab14.webp" alt="" aria-hidden="true"><span>Tiendas</span></a><a href="consejos.html"><img class="ic" src="img/e91f0c7005.webp" alt="" aria-hidden="true"><span>Consejos</span></a><a href="gremio.html"><img class="ic" src="img/f3635f8404.webp" alt="" aria-hidden="true"><span>Gremio y novatos</span></a><a href="noticias.html"><span class="ic" style="font-size:26px;line-height:30px">📰</span><span>Noticias</span></a></nav><section id="dia">
+    <div class="grid2">
+      <div class="card">
+        <h3>1 · Cobra lo gratis <small>~3 min</small></h3>
+        <ul class="check" data-scope="day">
+          <li><label><input type="checkbox" id="d1"><span><span class="t">Regalo Diario Gratis (0/1)</span><span class="w">Tienda premium</span></span></label></li>
+          <li><label><input type="checkbox" id="d2"><span><span class="t">Tirada gratis del banner Custom</span><span class="d">Pon de objetivo personajes que no tengas</span><span class="w">Reclutar → Custom</span></span></label></li>
+          <li><label><input type="checkbox" id="d3"><span><span class="t">Check-in y Tablero del gremio</span><span class="d">La recompensa de login sube mientras más miembros entran</span><span class="w">Gremio</span></span></label></li>
+          <li><label><input type="checkbox" id="d4"><span><span class="t">Recompensa del evento de hoy</span><span class="d">Mira el "Bono de hoy" arriba</span><span class="w">Eventos</span></span></label></li>
+          <li><label><input type="checkbox" id="d5"><span><span class="t">Correo</span><span class="d">Códigos y premios llegan aquí</span><span class="w">Ícono del sobre</span></span></label></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2 · Gasta la energía <small>~10 min</small></h3>
+        <div class="split" aria-label="Reparto sugerido de energía">
+          <div style="flex:50;background:var(--gold)">Armaduras 50%</div>
+          <div style="flex:30;background:var(--cyan)">Armas 30%</div>
+          <div style="flex:20;background:var(--earth)">Otros 20%</div>
+        </div>
+        <ul class="check" data-scope="day">
+          <li><label><input type="checkbox" id="d6"><span><span class="t">Recompensa diaria de cada jefe</span><span class="d">Antes de gastar energía</span><span class="w">Pedidos Especiales</span></span></label></li>
+          <li><label><input type="checkbox" id="d7"><span><span class="t">Mazmorras de armadura</span><span class="d">Busca el set que piden tus personajes (página "Equipo por personaje")</span></span></label></li>
+          <li><label><input type="checkbox" id="d8"><span><span class="t">Mazmorras de armas y accesorios</span><span class="d">Filtra por la clase que te falte</span></span></label></li>
+          <li><label><input type="checkbox" id="d9"><span><span class="t">Crear equipo legendario 6★ si está disponible</span><span class="d">Botón "Se puede crear" dentro de la mazmorra</span></span></label></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3 · Combates <small>~5 min</small></h3>
+        <ul class="check" data-scope="day">
+          <li><label><input type="checkbox" id="d10"><span><span class="t">Arena: peleas del día</span><span class="d">Da medallas para su tienda</span></span></label></li>
+          <li><label><input type="checkbox" id="d11"><span><span class="t">Jefe Mundial (si hay temporada)</span><span class="d">Usa todos los intentos</span></span></label></li>
+          <li><label><input type="checkbox" id="d12"><span><span class="t">Torre Skyward: un piso más</span><span class="d">Mira "Info de despeje" y usa "Aplicar Formación"</span></span></label></li>
+          <li><label><input type="checkbox" id="d13"><span><span class="t">Desafío Conjunto (si está activo)</span><span class="d">Mira la página "Eventos del mes"</span></span></label></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4 · Mejoras y cierre <small>~5 min</small></h3>
+        <ul class="check" data-scope="day">
+          <li><label><input type="checkbox" id="d14"><span><span class="t">Regalos de afinidad</span><span class="d">Dale el tipo de regalo favorito. Afinidad 10 desbloquea el equipo exclusivo</span></span></label></li>
+          <li><label><input type="checkbox" id="d15"><span><span class="t">Tienda Rico y tienda del gremio</span><span class="d">Mira la página "Tiendas"</span></span></label></li>
+          <li><label><input type="checkbox" id="d16"><span><span class="t">Desmontar equipo basura</span><span class="d">1-4★ sin mejorar → catalizadores. Candado a lo bueno</span><span class="w">Inventario → Equipo → martillo y llave</span></span></label></li>
+          <li><label><input type="checkbox" id="d17"><span><span class="t">Misiones diarias</span><span class="d">Cóbralas al final</span></span></label></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row-end"><button class="reset" data-reset="day">Vaciar el día</button></div>
+  </section>
+  <p class="foot">Guía hecha para el gremio <b>FuegoSur</b>. Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de <a href="https://outerpedia.com/" target="_blank" rel="noopener">Outerpedia</a> (datos al 3 de diciembre de 2026). Eventos y códigos según las notas oficiales y Outerpedia. Las fechas se muestran en la hora de tu dispositivo.</p>
+</div>
+
+<button type="button" id="toNav" class="tonav" aria-label="Volver a las secciones">☰ Secciones</button>
+<dialog id="dlg" aria-labelledby="dn">
+  <div class="dh" id="dh"><button type="button" class="dtop" id="dclose2" aria-label="Volver a la lista">← Volver</button><div class="ph" id="dp"></div><div style="min-width:0"><div class="eyebrow" id="dsub"></div><h2 id="dn">—</h2><div class="tags" id="dtags"></div></div></div>
+  <nav class="dtoc" id="dtoc" aria-label="Secciones del personaje"></nav>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot"><button class="chip" id="downs" aria-pressed="false">✓ Lo tengo</button><span style="display:flex;gap:8px"><button class="ghost wa" id="dwa">Compartir por WhatsApp</button></span></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

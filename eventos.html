@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070914">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FuegoSur">
+<title>Eventos del mes · Guía FuegoSur</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="hero cut"><div style="position:relative;z-index:1"><div class="eyebrow">Gremio FuegoSur · Outerplane</div><h1>Eventos del mes</h1><p><a class="back" href="index.html">← Inicio</a></p></div></header>
+<div class="srch"><input id="q" type="search" placeholder="Busca un personaje, evento, código o sección…" autocomplete="off" aria-label="Buscar en la guía"><div class="res" id="qres" role="listbox"></div></div>
+  <div class="navh"><b>Secciones</b><span>Toca una para abrirla</span></div><nav class="tabs" aria-label="Secciones"><a href="cada-dia.html"><img class="ic" src="img/17759d4469.webp" alt="" aria-hidden="true"><span>Cada día</span></a><a href="cada-semana.html"><img class="ic" src="img/2a1eb1966e.webp" alt="" aria-hidden="true"><span>Cada semana</span></a><a href="eventos.html" class="on" aria-current="page"><img class="ic" src="img/267aec63a2.webp" alt="" aria-hidden="true"><span>Eventos del mes</span></a><a href="jefes.html"><img class="ic" src="img/06a967f7a8.webp" alt="" aria-hidden="true"><span>Jefes</span></a><a href="codigos.html"><img class="ic" src="img/9da7e05ea6.webp" alt="" aria-hidden="true"><span>Códigos</span></a><a href="armar-equipo.html"><img class="ic" src="img/e57dd63076.webp" alt="" aria-hidden="true"><span>Armar equipo</span></a><a href="personajes.html"><img class="ic" src="img/40678678a6.webp" alt="" aria-hidden="true"><span>Equipo por personaje</span></a><a href="tiendas.html"><img class="ic" src="img/dc7960ab14.webp" alt="" aria-hidden="true"><span>Tiendas</span></a><a href="consejos.html"><img class="ic" src="img/e91f0c7005.webp" alt="" aria-hidden="true"><span>Consejos</span></a><a href="gremio.html"><img class="ic" src="img/f3635f8404.webp" alt="" aria-hidden="true"><span>Gremio y novatos</span></a><a href="noticias.html"><span class="ic" style="font-size:26px;line-height:30px">📰</span><span>Noticias</span></a></nav><section id="mes">
+    <div class="card">
+      <h3>Banners activos <small>personajes limitados</small></h3>
+      <p class="lead">Estos solo se pueden conseguir mientras dura su banner. Toca uno para ver su equipo recomendado.</p>
+      <div class="bns" id="bns"></div>
+    </div>
+    <div class="card">
+      <h3>Eventos activos <small>en tu hora local</small></h3>
+      <p class="lead">Ordenados por lo que termina primero. Las fechas oficiales son en UTC y aquí se convierten a la hora de tu dispositivo.</p>
+      <div class="tbl"><table><thead><tr><th>Evento</th><th>Qué hacer</th><th>Termina</th><th>Quedan</th></tr></thead><tbody id="evs"></tbody></table></div>
+    </div>
+    <div class="card" id="buffcard">
+      <h3>Bono diario Buff &amp; Push <small>7 al 16 nov</small></h3>
+      <p class="lead">Cada día tiene un bono distinto y una recompensa por conectarte. Gasta tu energía donde rinde el doble.</p>
+      <div class="tbl"><table><thead><tr><th>Día</th><th>Bono</th><th>Recompensa de conexión</th></tr></thead><tbody id="cal"></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Checklist del mes</h3>
+      <ul class="check" data-scope="month">
+        <li><label><input type="checkbox" id="m1"><span><span class="t">Desafío Conjunto: Vence a Shichifuja</span><span class="d">Del 08/12 al 15/12 · Normal, Difícil y Muy difícil · bonus: Gnosis Nella y Tamamo-no-Mae</span></span></label></li>
+        <li><label><input type="checkbox" id="m2"><span><span class="t">Terminar A Midwinter Night's Dream</span><span class="d">Termina el 08/12 · gasta sus monedas antes del 15/12</span></span></label></li>
+        <li><label><input type="checkbox" id="m3"><span><span class="t">Tablero de Recompensas OUTER</span><span class="d">Puntos en mazmorras de evento (Difícil) y Pedidos Especiales 8+ · cierra el 08/12</span></span></label></li>
+        <li><label><input type="checkbox" id="m4"><span><span class="t">Historia de Origen · Temporada 4-5</span><span class="d">Sale el 15/12 · encuestas y recompensas de historia</span></span></label></li>
+        <li><label><input type="checkbox" id="m5"><span><span class="t">Mystic Sage of the Reversed World</span><span class="d">Termina el 22/12 · gasta sus monedas antes del 29/12</span></span></label></li>
+        <li><label><input type="checkbox" id="m6"><span><span class="t">Torre Skyward lo más alto posible</span><span class="d">Se reinicia cada mes · fuente principal de talismanes</span></span></label></li>
+        <li><label><input type="checkbox" id="m7"><span><span class="t">Canjear todos los códigos</span><span class="d">Página "Códigos" · DEVLETTER2026 es nuevo</span></span></label></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Próximos Desafíos Conjuntos</h3>
+      <div class="tbl"><table><thead><tr><th>Desafío</th><th>Personajes con bonus</th><th>Fechas</th></tr></thead><tbody id="jc"></tbody></table></div>
+    </div>
+  </section>
+  <p class="foot">Guía hecha para el gremio <b>FuegoSur</b>. Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de <a href="https://outerpedia.com/" target="_blank" rel="noopener">Outerpedia</a> (datos al 3 de diciembre de 2026). Eventos y códigos según las notas oficiales y Outerpedia. Las fechas se muestran en la hora de tu dispositivo.</p>
+</div>
+
+<button type="button" id="toNav" class="tonav" aria-label="Volver a las secciones">☰ Secciones</button>
+<dialog id="dlg" aria-labelledby="dn">
+  <div class="dh" id="dh"><button type="button" class="dtop" id="dclose2" aria-label="Volver a la lista">← Volver</button><div class="ph" id="dp"></div><div style="min-width:0"><div class="eyebrow" id="dsub"></div><h2 id="dn">—</h2><div class="tags" id="dtags"></div></div></div>
+  <nav class="dtoc" id="dtoc" aria-label="Secciones del personaje"></nav>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot"><button class="chip" id="downs" aria-pressed="false">✓ Lo tengo</button><span style="display:flex;gap:8px"><button class="ghost wa" id="dwa">Compartir por WhatsApp</button></span></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070914">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FuegoSur">
+<title>Equipo por personaje · Guía FuegoSur</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="hero cut"><div style="position:relative;z-index:1"><div class="eyebrow">Gremio FuegoSur · Outerplane</div><h1>Equipo por personaje</h1><p><a class="back" href="index.html">← Inicio</a></p></div></header>
+<div class="srch"><input id="q" type="search" placeholder="Busca un personaje, evento, código o sección…" autocomplete="off" aria-label="Buscar en la guía"><div class="res" id="qres" role="listbox"></div></div>
+  <div class="navh"><b>Secciones</b><span>Toca una para abrirla</span></div><nav class="tabs" aria-label="Secciones"><a href="cada-dia.html"><img class="ic" src="img/17759d4469.webp" alt="" aria-hidden="true"><span>Cada día</span></a><a href="cada-semana.html"><img class="ic" src="img/2a1eb1966e.webp" alt="" aria-hidden="true"><span>Cada semana</span></a><a href="eventos.html"><img class="ic" src="img/267aec63a2.webp" alt="" aria-hidden="true"><span>Eventos del mes</span></a><a href="jefes.html"><img class="ic" src="img/06a967f7a8.webp" alt="" aria-hidden="true"><span>Jefes</span></a><a href="codigos.html"><img class="ic" src="img/9da7e05ea6.webp" alt="" aria-hidden="true"><span>Códigos</span></a><a href="armar-equipo.html"><img class="ic" src="img/e57dd63076.webp" alt="" aria-hidden="true"><span>Armar equipo</span></a><a href="personajes.html" class="on" aria-current="page"><img class="ic" src="img/40678678a6.webp" alt="" aria-hidden="true"><span>Equipo por personaje</span></a><a href="tiendas.html"><img class="ic" src="img/dc7960ab14.webp" alt="" aria-hidden="true"><span>Tiendas</span></a><a href="consejos.html"><img class="ic" src="img/e91f0c7005.webp" alt="" aria-hidden="true"><span>Consejos</span></a><a href="gremio.html"><img class="ic" src="img/f3635f8404.webp" alt="" aria-hidden="true"><span>Gremio y novatos</span></a><a href="noticias.html"><span class="ic" style="font-size:26px;line-height:30px">📰</span><span>Noticias</span></a></nav><section id="personajes">
+    <div class="card">
+      <h3>Equipo recomendado <small id="char-count"></small></h3>
+      <p class="lead">Toca un personaje para ver su arma, accesorio, talismán, set y orden de atributos. Marca ✓ los que tienes y filtra con "Solo los míos" para ver tu propia lista.</p>
+      <div class="filters">
+        <input type="search" id="rq" placeholder="Buscar personaje…" aria-label="Buscar personaje">
+        <button class="chip" id="mine" aria-pressed="false">Solo los míos</button>
+        <button class="chip" id="guided" aria-pressed="true">Solo con guía</button>
+      </div>
+      <div class="filters" style="margin-top:10px">
+        <div class="chips" id="fe"></div>
+        <div class="chips" id="fc"></div>
+      </div>
+    </div>
+    <div class="roster" id="roster"></div>
+  </section>
+  <p class="foot">Guía hecha para el gremio <b>FuegoSur</b>. Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de <a href="https://outerpedia.com/" target="_blank" rel="noopener">Outerpedia</a> (datos al 3 de diciembre de 2026). Eventos y códigos según las notas oficiales y Outerpedia. Las fechas se muestran en la hora de tu dispositivo.</p>
+</div>
+
+<button type="button" id="toNav" class="tonav" aria-label="Volver a las secciones">☰ Secciones</button>
+<dialog id="dlg" aria-labelledby="dn">
+  <div class="dh" id="dh"><button type="button" class="dtop" id="dclose2" aria-label="Volver a la lista">← Volver</button><div class="ph" id="dp"></div><div style="min-width:0"><div class="eyebrow" id="dsub"></div><h2 id="dn">—</h2><div class="tags" id="dtags"></div></div></div>
+  <nav class="dtoc" id="dtoc" aria-label="Secciones del personaje"></nav>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot"><button class="chip" id="downs" aria-pressed="false">✓ Lo tengo</button><span style="display:flex;gap:8px"><button class="ghost wa" id="dwa">Compartir por WhatsApp</button></span></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
