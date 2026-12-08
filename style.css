@@ -565,3 +565,14 @@ body.pg .scard.armed{padding:20px 24px}
 #cb-c button{background:#1a2748;border:1px solid #243459;color:#dbe4ff;border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
 #cb-c button:hover{border-color:var(--gold);color:var(--gold)}
 #cb-w{grid-template-rows:auto 1fr auto auto}
+
+.gems .gpr{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;background:#ffffff08;border:1px solid #243459;border-radius:10px;padding:10px 12px}
+.gems .gpn{font-weight:700;font-size:14px;color:#e8edfa;display:grid;gap:2px}.gems .gpn small{font-weight:500;font-size:12px;color:#9fb4d8}
+.gems .gsl{display:flex;gap:8px;flex-wrap:wrap}
+.gems .gsd{display:grid;justify-items:center;gap:3px;width:62px}
+.gems .gtl{position:relative;width:52px;height:52px;border-radius:8px;background:radial-gradient(circle at 50% 35%,#34457a,#141c38);border:1px solid #3d4d86;display:grid;place-items:center;overflow:hidden}
+.gems .gtl img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}
+.gems .gtl img.fb{inset:12px;width:28px;height:28px;opacity:.7}
+.gems .gsd small{font-size:10.5px;color:#c5cee6;text-align:center;line-height:1.2}
+.gems .gleg{display:flex;flex-wrap:wrap;gap:8px}.gems .gcn{font-size:12.5px;background:#2a2210;border:1px solid #5a4a1c;color:#f0d9a0;border-radius:999px;padding:3px 10px}
+@media (max-width:640px){.gems .gpr{grid-template-columns:1fr}}

@@ -207,13 +207,22 @@
         return '<div class="arow"><span class="lb">'+(k?'<img src="'+I[k]+'" alt="">':"")+esc(nm)+'</span><span class="av">'+(d?'<s>'+B[s]+'</s> ':"")+'<b>'+tv+(P?"%":"")+'</b>'+(d?' <i class="'+(d>0?"up":"dn")+'">'+(d>0?"+":"")+d+'</i>':"")+'</span></div>'}).join("");
       return '<div class="scard armed"><h4>Arma tu build</h4>'+pick("Arma",W,ARM.w,"w")+pick("Accesorio",A,ARM.a,"a")+setPick+'<div class="arows">'+rows+'</div>'+gemBlock(b,x)+'<p class="anote">Estimación nv. '+(F.st.lv||120)+': base + arma + accesorio + set. No incluye piezas de armadura ni subestadísticas, así que en el juego tus números serán más altos.</p></div>'})();
     $("bbody").innerHTML='<div class="rg">'+gear+'<div class="rcol">'+subs+'</div></div><div style="margin-top:14px">'+armed+'</div>'+(b.no?'<div class="nband" style="margin-top:14px"><h4>Nota</h4><p>'+b.no+'</p></div>':"")}
-  var GEMN={"ATK":"Gema de ATQ","HP":"Gema de Salud","DMG UP%":"Gema de Aum. de Daño","CHC":"Gema de Crítico","CHD":"Gema de Crítico","EFF":"Gema de Efectividad","DEF":"Gema de red. de daño recibido","RES":"Gema de red. de daño recibido"};
-  function gemBlock(b,x){var man=(window.GEMAS_MANUAL||{})[x.id],m=man&&man[b.n],h="";
-    if(m){h='<div class="gems"><span class="sl">Gemas recomendadas</span><div class="gl"><div><b>Armas especiales</b><span>'+esc(m.arma||"—")+'</span></div><div><b>Talismanes</b><span>'+esc(m.talisman||"—")+'</span></div></div></div>';return h}
-    var seen={},g=(b.sx||"").split(/[>=]/).map(function(s){return s.trim()}).filter(function(s){return GEMN[s]}).map(function(s){return GEMN[s]}).filter(function(n){return seen[n]?0:(seen[n]=1)}).slice(0,3);
-    if(!g.length)return"";
-    return '<div class="gems"><span class="sl">Gemas sugeridas</span><div class="gl"><div><b>Armas especiales</b><span>'+esc(g.join(" · "))+'</span></div><div><b>Talismanes</b><span>'+esc(g.join(" · "))+'</span></div></div><p class="anote">Sugerencia automática según las subestadísticas prioritarias de esta build (no es un dato oficial de Outerpedia).</p></div>'}
-  window.__FS={chars:function(){return CHARS},codes:function(){return CODES},rich:function(){return RICH},load:function(){return loadRich()}};
+  var GM={ATK:["ATQ","TI_GEM_ATK_6"],DEF:["Defensa","TI_GEM_Def_6"],HP:["Salud","TI_GEM_Heal_6"],CHC:["Tasa Crít.","TI_GEM_CriRate_6"],CHD:["Daño Crít.","TI_GEM_CriDmgRate_6"],EFF:["Efectividad","TI_GEM_BuffChance_6"],RES:["Resistencia","TI_GEM_BuffResist_6"],DMGUP:["Aum. de Daño","TI_GEM_DMG_INCREASE_6"],DMGRED:["Red. de Daño","TI_GEM_DMG_REDUCE_6"]},
+    GSX={"ATK":"ATK","DEF":"DEF","HP":"HP","CHC":"CHC","CHD":"CHD","EFF":"EFF","RES":"RES","DMG UP%":"DMGUP","DMG RED%":"DMGRED"},GSTAT={ATK:"ATK",DEF:"DEF",HP:"HP",CHC:"CHC",CHD:"CHD",EFF:"EFF",RES:"RES",DMGUP:"DMG UP%",DMGRED:"DMG RED%"};
+  function gemPlan(c,b){var man=(window.GEMAS_MANUAL||{})[c.id],m=man&&man[b.n];
+    function five(v){if(Array.isArray(v)){var o=v.filter(function(k){return GM[k]}).slice(0,5);while(o.length<5&&o.length)o.push(o[o.length-1]);return o}return null}
+    if(m){var A=five(m.arma),T=five(m.talisman);if(A||T)return {manual:1,arma:A||T,tal:T||A}}
+    var seen={},t=(b.sx||"").split(/[>=]/).map(function(s){return GSX[s.trim()]}).filter(function(k){return k&&!seen[k]&&(seen[k]=1)}).slice(0,4);
+    if(!t.length)return null;var w=t.length===1?[5]:t.length===2?[3,2]:t.length===3?[2,2,1]:[2,1,1,1],o=[];t.forEach(function(k,i){for(var j=0;j<w[i];j++)o.push(k)});return {manual:0,arma:o,tal:o}}
+  function gemSlots(arr){var I=RICH.img;return '<div class="gsl">'+arr.map(function(k){var g=GM[k],ic=RICH.stat[GSTAT[k]];return '<div class="gsd" title="'+esc(g[0])+'"><span class="gtl">'+(ic?'<img class="fb" src="'+I[ic]+'" alt="">':"")+'<img class="gi" src="https://img.outerpedia.com/images/items/'+g[1]+'.webp" alt="" onerror="this.remove()"></span><small>'+esc(g[0])+'</small></div>'}).join("")+'</div>'}
+  function gemBlock(b,x){var P=gemPlan(x,b);if(!P)return"";var cnt={};P.arma.forEach(function(k){cnt[k]=(cnt[k]||0)+1});
+    var tl=(b.t||[]).map(function(id){var it=RICH.items[id];return it?it.n:null}).filter(Boolean).slice(0,3);if(!tl.length)tl=["Talismán"];
+    var legend=Object.keys(cnt).map(function(k){return '<span class="gcn"><b>'+cnt[k]+'×</b> '+esc(GM[k][0])+'</span>'}).join("");
+    return '<div class="gems"><span class="sl">'+(P.manual?"Gemas recomendadas":"Gemas sugeridas")+' · 5 por pieza</span>'
+      +'<div class="gpr"><div class="gpn">Arma especial</div>'+gemSlots(P.arma)+'</div>'
+      +tl.map(function(n){return '<div class="gpr"><div class="gpn">Talismán<small>'+esc(n)+'</small></div>'+gemSlots(P.tal)+'</div>'}).join("")
+      +'<div class="gleg">'+legend+'</div><p class="anote">'+(P.manual?"Lista definida por ti en gemas.js.":"Sugerencia automática según las subestadísticas prioritarias de esta build ("+esc((b.sx||"").replace(/>/g," > "))+"), no es un dato oficial de Outerpedia. Fase 6 es la más alta.")+'</p></div>'}
+  window.__FS={chars:function(){return CHARS},codes:function(){return CODES},rich:function(){return RICH},load:function(){return loadRich()},plan:function(c,b){return gemPlan(c,b)},gm:GM};
   var ARM={key:""};
   var SIM={set:"",p:4},SIMM={"Ataque":["ATK",1],"Defensa":["DEF",1],"Vida":["HP",1],"VEL":["SPD",1],"Efectividad":["EFF",1],"Daño CRIT":["CHD",0],"Penetración":["PEN%",0]};
   function simSets(){var o={};Object.keys(RICH.b).forEach(function(k){RICH.b[k].forEach(function(b){b.se.forEach(function(e){var ok=[e.e2,e.e4].some(function(t){var m=t&&/^(.+?)\s*\+(\d+(?:\.\d+)?)%$/.exec(t);return m&&SIMM[m[1]]});if(ok&&!o[e.id])o[e.id]=e})})});return o}
@@ -448,11 +457,9 @@
     if(/build|equipo|equipar|armar|como lo armo|que le pongo|que le puedo poner/.test(nq))return"build";
     if(/quien es|que es|elemento|clase|rol|info|cuentame/.test(nq))return"info";return""}
   function B(c){var R=FS().rich(),l=R&&R.b[c.id];return l&&l[Math.min(S.build,l.length-1)]}
-  function gems(c,b){var m=(window.GEMAS_MANUAL||{})[c.id];m=m&&m[b.n];
-    if(m)return "Gemas recomendadas para "+c.n+" (build "+b.n+"):\n• Armas especiales: "+(m.arma||"—")+"\n• Talismanes: "+(m.talisman||"—");
-    var seen={},g=(b.sx||"").split(/[>=]/).map(function(s){return s.trim()}).filter(function(s){return GEMN[s]}).map(function(s){return GEMN[s]}).filter(function(n){return seen[n]?0:(seen[n]=1)}).slice(0,3);
-    if(!g.length)return "Para la build "+b.n+" de "+c.n+" no veo una gema clara según sus subestadísticas ("+(b.sx||"—")+"). Si lo sabes, puedes anotarla en gemas.js.";
-    return "Gemas que le pondría a "+c.n+" (build "+b.n+"):\n• Armas especiales: "+g.join(", ")+"\n• Talismanes: "+g.join(", ")+"\nVa en ese orden de prioridad, y conviene la fase más alta que tengas. Es una sugerencia mía según sus subestadísticas ("+(b.sx||"").replace(/>/g," > ")+"), no un dato oficial."}
+  function gems(c,b){var P=FS().plan(c,b),GM=FS().gm;if(!P)return "Para la build "+b.n+" de "+c.n+" no veo una gema clara según sus subestadísticas ("+(b.sx||"—")+"). Puedes anotarla en gemas.js.";
+    var cnt={},ord=[];P.arma.forEach(function(k){if(!cnt[k]){cnt[k]=0;ord.push(k)}cnt[k]++});
+    return (P.manual?"Gemas recomendadas":"Gemas que le pondría")+" a "+c.n+" (build "+b.n+"). Son 5 por arma especial y 5 por cada talismán:\n"+ord.map(function(k){return "• "+cnt[k]+"× "+GM[k][0]}).join("\n")+"\nUsa Fase 6 si la tienes. "+(P.manual?"Lista definida por ti.":"Es una sugerencia mía según sus subestadísticas ("+(b.sx||"").replace(/>/g," > ")+"), no un dato oficial.")+" En su ficha, sección Equipo recomendado, las ves con iconos."}
   function reply(c,it,q){var R=FS().rich(),F=R&&R.full[c.id],b=B(c),head="";
     if(!it)return {t:"¿Qué quieres saber de "+label(c)+"?",chips:["Gemas","Build","Stats","Tier","Info"]};
     if(it==="info")return {t:label(c)+"\n"+c.e+" · "+c.c+" · "+c.r+"★ · Cadena: "+c.ch+(c.ro?" · Rol: "+c.ro.toUpperCase():""),chips:["Build","Gemas","Stats","Tier"]};
