@@ -559,3 +559,9 @@ body.pg .scard.armed{padding:20px 24px}
 #cb-f{display:flex;gap:6px;padding:10px;border-top:1px solid #243459}
 #cb-i{flex:1;background:#08101f;border:1px solid #243459;border-radius:8px;color:#fff;padding:8px 10px;font-size:13.5px}
 #cb-s{background:var(--gold);border:0;border-radius:8px;padding:0 12px;font-weight:700;cursor:pointer}
+
+#cb-c{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 8px}
+#cb-c:empty{display:none}
+#cb-c button{background:#1a2748;border:1px solid #243459;color:#dbe4ff;border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer}
+#cb-c button:hover{border-color:var(--gold);color:var(--gold)}
+#cb-w{grid-template-rows:auto 1fr auto auto}
