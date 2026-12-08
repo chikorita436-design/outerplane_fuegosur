@@ -441,6 +441,8 @@
 (function(){
   var N=function(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
   var GEMN={"ATK":"Gema de ATQ","HP":"Gema de Salud","DMG UP%":"Gema de Aum. de Daño","CHC":"Gema de Crítico","CHD":"Gema de Crítico","EFF":"Gema de Efectividad","DEF":"Gema de red. de daño recibido","RES":"Gema de red. de daño recibido"};
+  var EMJ={fuego:"🔥",agua:"💧",tierra:"🌿",luz:"✨",oscuridad:"🌑",oscuro:"🌑",sombra:"🌑"},CMJ={atacante:"⚔️",sanador:"💚",defensor:"🛡️",apoyo:"🎯",tactico:"🎯",ranger:"🏹"};
+  function EM(e){return EMJ[N(e)]||"🔸"}function CM(e){return CMJ[N(e)]||"🔹"}
   var S={hero:null,pend:null,build:0};
   function FS(){return window.__FS}
   function label(c){return (c.ln&&c.ln!==c.n?c.ln:c.n)+(c.nick?" — "+c.nick:"")}
@@ -459,39 +461,39 @@
   function B(c){var R=FS().rich(),l=R&&R.b[c.id];return l&&l[Math.min(S.build,l.length-1)]}
   function gems(c,b){var P=FS().plan(c,b),GM=FS().gm;if(!P)return "Para la build "+b.n+" de "+c.n+" no veo una gema clara según sus subestadísticas ("+(b.sx||"—")+"). Puedes anotarla en gemas.js.";
     var cnt={},ord=[];P.arma.forEach(function(k){if(!cnt[k]){cnt[k]=0;ord.push(k)}cnt[k]++});
-    return (P.manual?"Gemas recomendadas":"Gemas que le pondría")+" a "+c.n+" (build "+b.n+"). Son 5 por arma especial y 5 por cada talismán:\n"+ord.map(function(k){return "• "+cnt[k]+"× "+GM[k][0]}).join("\n")+"\nUsa Fase 6 si la tienes. "+(P.manual?"Lista definida por ti.":"Es una sugerencia mía según sus subestadísticas ("+(b.sx||"").replace(/>/g," > ")+"), no un dato oficial.")+" En su ficha, sección Equipo recomendado, las ves con iconos."}
+    return "💎 "+(P.manual?"Gemas recomendadas":"Gemas que le pondría")+" a "+c.n+" (build "+b.n+"). Son 5 por arma especial y 5 por cada talismán:\n"+ord.map(function(k){return "🔹 "+cnt[k]+"× "+GM[k][0]}).join("\n")+"\n⭐ Usa Fase 6 si la tienes. "+(P.manual?"Lista definida por ti.":"💡 Es una sugerencia mía según sus subestadísticas ("+(b.sx||"").replace(/>/g," > ")+"), no un dato oficial.")+" En su ficha, sección Equipo recomendado, las ves con iconos."}
   function reply(c,it,q){var R=FS().rich(),F=R&&R.full[c.id],b=B(c),head="";
-    if(!it)return {t:"¿Qué quieres saber de "+label(c)+"?",chips:["Gemas","Build","Stats","Tier","Info"]};
-    if(it==="info")return {t:label(c)+"\n"+c.e+" · "+c.c+" · "+c.r+"★ · Cadena: "+c.ch+(c.ro?" · Rol: "+c.ro.toUpperCase():""),chips:["Build","Gemas","Stats","Tier"]};
-    if(it==="tier")return {t:c.n+" ("+(c.ln||c.n)+"): Tier PvE "+c.rk+" · Tier PvP "+c.rp+".",chips:["Build","Gemas","Stats"]};
-    if(it==="stats"&&F&&F.st){var s=F.st.s;return {t:c.n+" nivel "+F.st.lv+", sin equipo:\nATK "+s.ATK+" · DEF "+s.DEF+" · HP "+s.HP+" · VEL "+s.SPD+"\nCRIT "+s.CHC+"% / "+s.CHD+"% · EFF "+s.EFF+" · RES "+s.RES,chips:["Build","Gemas","Tier"]}}
-    if(!b)return {t:"Todavía no tengo build recomendada para "+c.n+"."};
+    if(!it)return {t:"¿Qué quieres saber de "+label(c)+"? 😊",chips:["💎 Gemas","🛠️ Build","📈 Stats","🏆 Tier","ℹ️ Info"]};
+    if(it==="info")return {t:"ℹ️ "+label(c)+"\n"+EM(c.e)+" "+c.e+" · "+CM(c.c)+" "+c.c+" · ⭐ "+c.r+" · 🔗 Cadena: "+c.ch+(c.ro?" · Rol: "+c.ro.toUpperCase():""),chips:["🛠️ Build","💎 Gemas","📈 Stats","🏆 Tier"]};
+    if(it==="tier")return {t:"🏆 "+c.n+": Tier PvE "+c.rk+" · Tier PvP "+c.rp,chips:["🛠️ Build","💎 Gemas","📈 Stats"]};
+    if(it==="stats"&&F&&F.st){var s=F.st.s;return {t:"📈 "+c.n+" nivel "+F.st.lv+", sin equipo:\n⚔️ ATK "+s.ATK+" · 🛡️ DEF "+s.DEF+" · ❤️ HP "+s.HP+" · ⚡ VEL "+s.SPD+"\n🎯 CRIT "+s.CHC+"% / 💥 "+s.CHD+"% · ✨ EFF "+s.EFF+" · 🧱 RES "+s.RES,chips:["🛠️ Build","💎 Gemas","🏆 Tier"]}}
+    if(!b)return {t:"Todavía no tengo build recomendada para "+c.n+" 🙈."};
     var bs=R.b[c.id];var set=(b.s[0]||[]).map(function(p){var e=b.se.filter(function(z){return z.id===p.id})[0];return (e?e.n:p.id)+" ("+p.c+")"}).join(" + ");
-    if(it==="gem")return {t:gems(c,b),chips:bs.length>1?["Otra build","Build","Stats"]:["Build","Stats","Tier"]};
-    if(it==="subs")return {t:"Subestadísticas prioritarias de "+c.n+" (build "+b.n+"):\n"+(b.sx||"—").replace(/>/g," > "),chips:["Gemas","Build"]};
-    if(it==="set")return {t:"Set recomendado para "+c.n+" (build "+b.n+"): "+(set||"—"),chips:["Build","Gemas"]};
-    if(it==="gear")return {t:"Equipo de "+c.n+" (build "+b.n+"):\nArma: "+(b.w||[]).map(nm).join(" / ")+"\nAccesorio: "+(b.a||[]).map(nm).join(" / ")+"\nTalismanes: "+(b.t||[]).map(nm).join(", "),chips:["Set","Gemas","Stats"]};
-    return {t:c.n+" — build "+b.n+(bs.length>1?" (hay "+bs.length+": "+bs.map(function(x){return x.n}).join(", ")+")":"")+":\nArma: "+(b.w||[]).map(nm).join(" / ")+"\nAccesorio: "+(b.a||[]).map(nm).join(" / ")+"\nSet: "+(set||"—")+"\nSubestadísticas: "+(b.sx||"—").replace(/>/g," > "),chips:["Gemas","Stats","Tier"]}}
+    if(it==="gem")return {t:gems(c,b),chips:bs.length>1?["🔁 Otra build","🛠️ Build","📈 Stats"]:["🛠️ Build","📈 Stats","🏆 Tier"]};
+    if(it==="subs")return {t:"📊 Subestadísticas prioritarias de "+c.n+" (build "+b.n+"):\n"+(b.sx||"—").replace(/>/g," > "),chips:["💎 Gemas","🛠️ Build"]};
+    if(it==="set")return {t:"🛡️ Set recomendado para "+c.n+" (build "+b.n+"): "+(set||"—"),chips:["🛠️ Build","💎 Gemas"]};
+    if(it==="gear")return {t:"🛠️ Equipo de "+c.n+" (build "+b.n+"):\n⚔️ Arma: "+(b.w||[]).map(nm).join(" / ")+"\n💍 Accesorio: "+(b.a||[]).map(nm).join(" / ")+"\n🔮 Talismanes: "+(b.t||[]).map(nm).join(", "),chips:["🛡️ Set","💎 Gemas","📈 Stats"]};
+    return {t:"🛠️ "+c.n+" — build "+b.n+(bs.length>1?" (hay "+bs.length+": "+bs.map(function(x){return x.n}).join(", ")+")":"")+":\n⚔️ Arma: "+(b.w||[]).map(nm).join(" / ")+"\n💍 Accesorio: "+(b.a||[]).map(nm).join(" / ")+"\n🛡️ Set: "+(set||"—")+"\n📊 Subestadísticas: "+(b.sx||"—").replace(/>/g," > "),chips:["💎 Gemas","📈 Stats","🏆 Tier"]}}
   function answer(q){var nq=N(q).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(),it=intent(nq);
     if(S.pend){var opts=S.pend.opts,n=parseInt(nq,10),pick=null;if(n>=1&&n<=opts.length)pick=opts[n-1];else opts.forEach(function(c){if(!pick&&nq&&N(label(c)).indexOf(nq)>-1)pick=c});
       if(pick){var pi=S.pend.it||it;S.pend=null;S.hero=pick;S.build=0;return reply(pick,pi,q)}S.pend=null}
-    if(/^(hola|buenas|hey|ola|holi)/.test(nq))return {t:"¡Hola! Dime un héroe y qué quieres saber: gemas, build, stats, tier… Por ejemplo «qué gemas le pongo a Rin».",chips:["Códigos","Gemas de Rin","Build de Dianne"]};
-    if(/gracias|genial|listo|ok$/.test(nq)&&!it)return {t:"¡De nada! Si quieres, pregúntame por otro héroe."};
-    if(/codigo|cupon|promo/.test(nq)){var now=new Date(),live=FS().codes().filter(function(x){return new Date(x[2]+"T23:59:59Z")>=now});return {t:live.length?"Códigos activos:\n"+live.map(function(x){return "• "+x[0]+" — "+x[1]+" (vence "+x[2]+")"}).join("\n"):"Ahora no hay códigos activos."}}
+    if(/^(hola|buenas|hey|ola|holi)/.test(nq))return {t:"¡Hola! 👋 Dime un héroe y qué quieres saber: gemas, build, stats, tier… Por ejemplo «qué gemas le pongo a Rin».",chips:["🎁 Códigos","💎 Gemas de Rin","🛠️ Build de Dianne"]};
+    if(/gracias|genial|listo|ok$/.test(nq)&&!it)return {t:"¡De nada! 😊 Si quieres, pregúntame por otro héroe."};
+    if(/codigo|cupon|promo/.test(nq)){var now=new Date(),live=FS().codes().filter(function(x){return new Date(x[2]+"T23:59:59Z")>=now});return {t:live.length?"🎁 Códigos activos:\n"+live.map(function(x){return "🎟️ "+x[0]+" — "+x[1]+" (vence "+x[2]+")"}).join("\n"):"Ahora no hay códigos activos 😕."}}
     if(/otra build/.test(nq)&&S.hero){var l=FS().rich().b[S.hero.id]||[];S.build=(S.build+1)%Math.max(l.length,1);var r=reply(S.hero,it||"gem",q);r.t="(Build "+(B(S.hero)||{}).n+")\n"+r.t;return r}
     var f=findAll(q);
-    if(f.length>1){S.pend={opts:f.slice(0,6),it:it};return {t:"Tengo varios héroes con ese nombre, ¿cuál quieres?\n"+f.slice(0,6).map(function(c,i){return (i+1)+". "+label(c)+" ("+c.e+" · "+c.c+")"}).join("\n"),chips:f.slice(0,6).map(function(c,i){return String(i+1)})}}
+    if(f.length>1){S.pend={opts:f.slice(0,6),it:it};return {t:"Tengo varios héroes con ese nombre 👥, ¿cuál quieres?\n"+f.slice(0,6).map(function(c,i){return (i+1)+". "+label(c)+" ("+c.e+" · "+c.c+")"}).join("\n"),chips:f.slice(0,6).map(function(c,i){return String(i+1)})}}
     if(f.length===1){if(S.hero!==f[0])S.build=0;S.hero=f[0]}
-    if(!S.hero)return {t:"No te entendí bien. Dime un héroe y qué quieres saber, por ejemplo «gemas de Rin», «build de Akari» o «códigos».",chips:["Códigos","Gemas de Rin","Build de Dianne"]};
+    if(!S.hero)return {t:"Mmm, no te entendí bien 🤔. Dime un héroe y qué quieres saber, por ejemplo «gemas de Rin», «build de Akari» o «códigos».",chips:["🎁 Códigos","💎 Gemas de Rin","🛠️ Build de Dianne"]};
     return reply(S.hero,it,q)}
   function build(){if(document.getElementById("cbot"))return;var d=document.createElement("div");d.id="cbot";
-    d.innerHTML='<button type="button" id="cb-t" aria-label="Abrir chat">💬</button><div id="cb-w" hidden><div id="cb-h">Asistente FuegoSur <button type="button" id="cb-x" aria-label="Cerrar">×</button></div><div id="cb-m"></div><div id="cb-c"></div><div id="cb-f"><input id="cb-i" placeholder="Ej: qué gemas le pongo a Rin" autocomplete="off"><button type="button" id="cb-s">Enviar</button></div></div>';document.body.appendChild(d);
+    d.innerHTML='<button type="button" id="cb-t" aria-label="Abrir chat">💬</button><div id="cb-w" hidden><div id="cb-h">Asistente FuegoSur <button type="button" id="cb-x" aria-label="Cerrar">×</button></div><div id="cb-m"></div><div id="cb-c"></div><div id="cb-f"><input id="cb-i" placeholder="💬 Ej: qué gemas le pongo a Rin" autocomplete="off"><button type="button" id="cb-s">Enviar</button></div></div>';document.body.appendChild(d);
     var m=document.getElementById("cb-m"),i=document.getElementById("cb-i"),w=document.getElementById("cb-w"),cc=document.getElementById("cb-c");
     function say(t,me){var p=document.createElement("div");p.className="cm "+(me?"me":"bot");p.textContent=t;m.appendChild(p);m.scrollTop=m.scrollHeight}
     function chips(l){cc.innerHTML="";(l||[]).forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x;b.onclick=function(){ask(x)};cc.appendChild(b)})}
     function ask(q){say(q,1);cc.innerHTML="";FS().load().then(function(){var r;try{r=answer(q)}catch(e){r={t:"Uy, tuve un problema con esa pregunta. ¿La puedes decir de otra forma?"}}say(r.t);chips(r.chips)},function(){say("No pude cargar los datos, intenta de nuevo.")})}
     function send(){var q=i.value.trim();if(!q)return;i.value="";ask(q)}
-    document.getElementById("cb-t").onclick=function(){w.hidden=!w.hidden;if(!m.children.length){say("¡Hola! Soy el asistente de la página. Dime un héroe y qué quieres saber (gemas, build, stats, tier) o pídeme los códigos.");chips(["Códigos","Gemas de Rin","Build de Dianne"])}i.focus()};
+    document.getElementById("cb-t").onclick=function(){w.hidden=!w.hidden;if(!m.children.length){say("¡Hola! 👋 Soy el asistente de la página 🤖. Dime un héroe y qué quieres saber (gemas, build, stats, tier) o pídeme los códigos.");chips(["🎁 Códigos","💎 Gemas de Rin","🛠️ Build de Dianne"])}i.focus()};
     document.getElementById("cb-x").onclick=function(){w.hidden=true};document.getElementById("cb-s").onclick=send;i.onkeydown=function(e){if(e.key==="Enter")send()}}
   if(document.readyState!=="loading")build();else document.addEventListener("DOMContentLoaded",build)
 })();
