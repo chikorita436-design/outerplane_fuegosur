@@ -130,13 +130,13 @@
   $("roster").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("hc")){e.preventDefault();openChar(e.target.getAttribute("data-id"))}});
 
   var curId=null,curB=0;
-  function openChar(id){var x=CHARS.filter(function(c){return c.id===id})[0];if(!x)return;curId=id;curB=0;
+  function openChar(id){if(!window.PAGE_CHAR){location.href="personaje.html?id="+encodeURIComponent(id);return}var x=CHARS.filter(function(c){return c.id===id})[0];if(!x)return;curId=id;curB=0;drawArt(x);
     $("dlg").style.setProperty("--c","var("+ELC[x.e]+")");
     $("dp").style.backgroundImage=x.p?"url('"+x.p+"')":"";
     $("dn").textContent=x.full;$("dsub").textContent=x.e+" · "+x.c+(x.nick?" · "+x.nick:"");
     $("dtags").innerHTML='<span class="pill">'+"★".repeat(x.r)+'</span>';
     $("downs").setAttribute("aria-pressed",!!owned[id]);$("downs").textContent=owned[id]?"✓ Lo tengo":"Marcar: lo tengo";
-    $("dtoc").innerHTML="";$("dbody").innerHTML='<div class="loading">Cargando ficha…</div>';$("dlg").showModal();$("dbody").scrollTop=0;$("dlg").scrollTop=0;
+    $("dtoc").innerHTML="";$("dbody").innerHTML='<div class="loading">Cargando ficha…</div>';$("dlg").setAttribute("open","");$("dbody").scrollTop=0;$("dlg").scrollTop=0;
     loadRich().then(function(){if(curId===id)renderFull(x)}).catch(function(){$("dbody").innerHTML='<p class="lead" style="padding:20px">No se pudo cargar la ficha completa. Abre la guía desde su link (no como archivo suelto) y vuelve a intentar.</p>'})}
   function renderFull(x){var F=RICH.full[x.id]||{},I=RICH.img;
     function rk(r,lb){return '<div class="tier">'+(r&&I["rk|"+r]?'<img src="'+I["rk|"+r]+'" alt="'+r+'">':'<span class="nr">'+(r||"—")+'</span>')+'<span>'+lb+'</span></div>'}
@@ -194,7 +194,7 @@
     $("bbody").innerHTML='<div class="rg">'+gear+subs+'</div>'+(b.no?'<div class="nband" style="margin-top:14px"><h4>Nota</h4><p>'+b.no+'</p></div>':"")}
   var SN={"ATK":"Ataque","ATK%":"Ataque %","DEF":"Defensa","DEF%":"Defensa %","HP":"Vida","HP%":"Vida %","SPD":"Velocidad","CHC":"Tasa CRIT","CHD":"Daño CRIT","EFF":"Efectividad","EFF%":"Efectividad %","RES":"Resistencia","RES%":"Resistencia %","PEN":"Penetración","PEN%":"Penetración %","LS":"Robo de vida","DMG UP%":"Aumento de daño","DMG RED%":"Reducción de daño","CDMG RED%":"Red. daño CRIT"};
   $("downs").addEventListener("click",function(){owned[curId]=!owned[curId];save("fs-owned",owned);try{redrawRaid();redrawWb();window.__tbDraw&&window.__tbDraw()}catch(e){}this.setAttribute("aria-pressed",!!owned[curId]);this.textContent=owned[curId]?"✓ Lo tengo":"Marcar: lo tengo";renderRoster()});
-  $("dclose2").addEventListener("click",function(){$("dlg").close()});
+  $("dclose2").addEventListener("click",function(){if(document.referrer&&history.length>1)history.back();else location.href="personajes.html"});
   $("dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
 
   /* checklists */
@@ -249,7 +249,7 @@
     var L=["*"+x.full+"* ("+x.e+" · "+x.c+")"];
     if(b){L.push("Build: "+b.n);L.push("- Arma: "+nm(b.w));L.push("- Accesorio: "+nm(b.a));L.push("- Talismán: "+nm(b.t));L.push("- Set: "+b.s.map(function(c){return c.map(function(p){return (RICH.sets[p.id]||{}).n+" ×"+p.c}).join(" + ")}).join(" / "));if(b.sx)L.push("- Subestadísticas: "+b.sx.split(">").filter(function(s){return s.trim()}).map(function(s){return s.split("=").map(function(z){return SN[z.trim()]||z.trim()}).join(" = ")}).join(" > "))}
     else L.push("Todavía no tiene guía de equipo en Outerpedia.");
-    if(/^https?:/.test(location.href)&&!/claude|anthropic/.test(location.hostname))L.push("","Guía FuegoSur: "+location.origin+location.pathname);
+    if(/^https?:/.test(location.href)&&!/claude|anthropic/.test(location.hostname))L.push("","Guía FuegoSur: "+location.origin+location.pathname+location.search);
     window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(L.join("\n")),"_blank","noopener")});
   /* ---- app instalable ---- */
   var deferred=null;
@@ -318,7 +318,7 @@
       sel=0;save("fs-team",team);draw()});
     $("tbWa").addEventListener("click",function(){var M=members();if(!M.length)return;var L=["*Mi equipo ("+mode.toUpperCase()+")*"].concat(M.map(function(c){return "- "+c.full+" ("+c.e+" · "+c.c+" · "+(CHN[c.cht]||"")+")"}));
       L.push("Cadena: "+["start","join","finish"].map(function(k){return M.filter(function(c){return c.cht===k}).map(function(c){return c.full}).join("/")}).filter(Boolean).join(" > "));
-      if(/^https?:/.test(location.href)&&!/claude|anthropic/.test(location.hostname))L.push("","Guía FuegoSur: "+location.origin+location.pathname);
+      if(/^https?:/.test(location.href)&&!/claude|anthropic/.test(location.hostname))L.push("","Guía FuegoSur: "+location.origin+location.pathname+location.search);
       window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(L.join("\n")),"_blank","noopener")});
     if(HAS("tslots")){window.__tbDraw=draw;draw()}
   })();
@@ -365,7 +365,7 @@
     document.addEventListener("click",function(e){if(!e.target.closest(".srch"))res.classList.remove("on")});
   })();
   var nav=document.querySelector("nav.tabs"),up=$("toNav");
-  if("IntersectionObserver" in window)new IntersectionObserver(function(es){up.classList.toggle("show",!es[0].isIntersecting)}).observe(nav);
+  if(nav&&"IntersectionObserver" in window)new IntersectionObserver(function(es){up.classList.toggle("show",!es[0].isIntersecting)}).observe(nav);
   up.addEventListener("click",function(){document.querySelector(".navh").scrollIntoView({behavior:"smooth",block:"start"})});
 
   if(HAS("nws")){var n0=Date.now(),NL=[];
@@ -377,4 +377,16 @@
     var MN=window.NEWS||[];
     if(MN.length)$("manual").innerHTML=MN.map(function(x){return '<div class="nw"><b>'+(x.u?'<a class="back" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t)+'</a>':esc(x.t))+'</b><small>'+esc(x.d||"")+'</small><span class="date">'+esc(x.f||"")+'</span></div>'}).join("");
     else $("mancard").style.display="none"}
+
+  function drawArt(x){if(!HAS("artbox"))return;var b=$("artbox"),U="https://img.outerpedia.com/images/characters/full/IMG_";
+    b.style.setProperty("--c","var("+ELC[x.e]+")");
+    b.innerHTML='<div class="artimg"><img id="artimg" alt="'+esc(x.full)+'"></div><div class="artsk" id="artsk"></div>';
+    var im=$("artimg"),sk=$("artsk"),V=[x.id];[1,2,3].forEach(function(k){V.push(x.id.slice(0,2)+k+x.id.slice(3))});
+    im.onerror=function(){im.onerror=null;if(x.p)im.src=x.p};
+    function go(i){im.src=U+V[i]+".webp";[].forEach.call(sk.children,function(t){t.setAttribute("aria-pressed",t.getAttribute("data-i")==i)})}
+    V.forEach(function(v,i){var t=document.createElement("button");t.type="button";t.className="chip";t.setAttribute("data-i",i);t.textContent=i?"Skin "+i:"Original";t.hidden=!!i;t.onclick=function(){go(i)};sk.appendChild(t);
+      if(i){var pr=new Image();pr.onload=function(){t.hidden=false};pr.src=U+v+".webp"}});
+    go(0)}
+  if(window.PAGE_CHAR){var pid=new URLSearchParams(location.search).get("id"),pc=CHARS.filter(function(c){return c.id===pid})[0];
+    if(pc){document.title=pc.full+" · Guía FuegoSur";openChar(pid)}else location.href="personajes.html"}
 })();
