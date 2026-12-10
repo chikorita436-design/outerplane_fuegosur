@@ -825,3 +825,5 @@ body:not(.pg){background:#050818 url(img/fondo-cruz-del-sur.svg) center/cover fi
 .fv-n{position:absolute;top:50%;margin-top:-28px;width:52px;height:56px;border-radius:14px;border:1px solid var(--line2);background:#141c3dcc;color:#fff;font-size:34px;cursor:pointer}
 .fv-prev{left:12px}.fv-next{right:12px}
 @media (max-width:600px){.fgrid{grid-template-columns:repeat(2,1fr);gap:8px}.fgrid.g-p,.fgrid.g-t{grid-template-columns:repeat(3,1fr)}.fgrid.g-s{grid-template-columns:repeat(4,1fr)}.fv-n{top:auto;bottom:16px;margin:0}.fhero{min-height:260px!important}}
+.home .hhero{min-height:clamp(320px,40vw,500px)!important}
+@media (max-width:760px){.home .hhero{min-height:340px!important;background-position:70% 30%!important}}
