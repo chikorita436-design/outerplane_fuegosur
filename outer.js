@@ -1,0 +1,76 @@
+/* FuegoSur: barra superior, inicio rápido, tier list y herramientas (usa los datos de app.js vía window.FS) */
+(function(){
+  var FS=window.FS||{};
+  function $(i){return document.getElementById(i)}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function nz(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+  var page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+
+  /* ---------- barra superior fija en todas las páginas ---------- */
+  var LINKS=[["index.html","Inicio"],["personajes.html","Personajes"],["tierlist.html","Tier list"],["herramientas.html","Herramientas"],["eventos.html","Eventos"],["jefes.html","Jefes"],["codigos.html","Códigos"],["gremio.html","Gremio"]];
+  var ACT={"personaje.html":"personajes.html","armar-equipo.html":"herramientas.html","tiendas.html":"herramientas.html","cada-dia.html":"herramientas.html","cada-semana.html":"herramientas.html","consejos.html":"gremio.html","noticias.html":"index.html"};
+  var on=ACT[page]||page;
+  var old=document.querySelector(".opnav");if(old)old.remove();
+  var top=document.createElement("header");top.className="fsbar";
+  top.innerHTML='<div class="fsbar-in"><a class="fs-logo" href="index.html"><img src="icon-192.png" alt="">FuegoSur<small>Guía del gremio</small></a><nav class="fs-links" aria-label="Principal">'+LINKS.map(function(l){return '<a href="'+l[0]+'"'+(l[0]===on?' aria-current="page"':'')+'>'+l[1]+'</a>'}).join("")+'</nav></div>';
+  document.body.insertBefore(top,document.body.firstChild);
+  document.body.classList.add("has-fsbar");
+
+  var EI={Fuego:"img/el-fire.webp",Agua:"img/el-water.webp",Tierra:"img/el-earth.webp",Luz:"img/el-light.webp",Oscuridad:"img/el-dark.webp"};
+  var CI={Atacante:"img/cl-striker.webp",Defensor:"img/cl-defender.webp",Ranger:"img/cl-ranger.webp",Mago:"img/cl-mage.webp",Sanador:"img/cl-healer.webp"};
+  function ico(src,cls){return src?'<img class="'+(cls||"gi")+'" src="'+src+'" alt="" aria-hidden="true">':""}
+  /* íconos del juego en los filtros de elemento y clase de la página de personajes */
+  [["fe",EI],["fc",CI]].forEach(function(p){var box=document.getElementById(p[0]);if(!box)return;box.querySelectorAll("[data-v]").forEach(function(b){if(b.querySelector("img.gi"))return;var i=b.querySelector("i");if(i)i.remove();b.insertAdjacentHTML("afterbegin",ico(p[1][b.getAttribute("data-v")]));b.classList.add("has-gi")})});
+  var CH=FS.CHARS||[],ELC=FS.ELC||{},owned=FS.owned||{};
+  function portrait(c,cls){return '<span class="'+(cls||"fp")+'" style="background-image:url(\''+c.p+'\')"></span>'}
+  function go(c){location.href="personaje.html?id="+encodeURIComponent(c.id)}
+  var TC={S:"#ff5d6c",A:"#f0a43a",B:"#e9d34a",C:"#5fd38a",D:"#5fb2ff",E:"#9a8cff"};
+  var TD={S:"Los mejores del juego",A:"Muy buenos",B:"Buenos con equipo",C:"Sirven en casos puntuales",D:"Flojos",E:"Muy flojos"};
+  function daySeed(k){var d=Math.floor(Date.now()/864e5),s=d+":"+k,h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h)^s.charCodeAt(i);return h>>>0}
+  function shuffle(a,seed){a=a.slice();var s=seed|0;function r(){s=(s+0x6d2b79f5)|0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+
+  /* ---------- inicio: accesos rápidos al estilo wiki ---------- */
+  if($("fs-quick")){
+    var Q=[["personajes.html","Personajes",CH.length+" fichas con arma, set, gemas y simulador","#6fd6ff","👤"],
+           ["tierlist.html","Tier list","Los mejores para PvE y PvP este mes","#ff6b7a","🏆"],
+           ["herramientas.html","Herramientas","Armar equipo, tiendas y checklists","#47dca0","🛠"],
+           ["eventos.html","Eventos del mes","Qué cierra pronto y qué hacer en cada uno","#f0c46a","📅"]];
+    $("fs-quick").innerHTML=Q.map(function(q){return '<a class="qk" href="'+q[0]+'" style="--a:'+q[3]+'"><span class="qk-i">'+q[4]+'</span><b>'+q[1]+'</b><span>'+q[2]+'</span></a>'}).join("");
+  }
+
+  /* ---------- tier list ---------- */
+  if($("tl-hub")){
+    var mode=(location.hash==="#pvp")?"pvp":"pve",fe={},fc={},fr={},q="";
+    function flag(m){var key=m==="pvp"?"rp":"rk",S=shuffle(CH.filter(function(c){return c[key]==="S"}),daySeed(m)).slice(0,12);
+      return '<button type="button" class="flag '+m+'" data-mode="'+m+'" aria-pressed="'+(mode===m)+'"><div class="flag-art">'+S.slice(0,6).map(function(c){return portrait(c,"fa")}).join("")+'<div class="flag-row">'+S.slice(6,12).map(function(c){return portrait(c,"fb")}).join("")+'</div></div><span class="flag-k"><i></i>'+(m==="pvp"?"Arena y RTA":"Historia, jefes y torres")+'</span><h2>Tier list '+(m==="pvp"?"PvP":"PvE")+'</h2><p>'+(m==="pvp"?"Quién gana en la arena: velocidad, control y daño de apertura.":"Quién rinde más contra jefes, en historia y en contenido difícil.")+'</p><span class="flag-cta">Ver '+CH.filter(function(c){return c[key]}).length+' personajes</span></button>'}
+    $("tl-hub").innerHTML=flag("pve")+'<div class="vs" aria-hidden="true">VS</div>'+flag("pvp");
+    var EL=FS.ELS||[],CL=FS.CLS||[];
+    $("tl-filt").innerHTML='<input type="search" id="tl-q" placeholder="Buscar personaje…" aria-label="Buscar personaje"><div class="fgrp">'+EL.map(function(e){return '<button type="button" class="fchip" data-f="e" data-v="'+e+'" aria-pressed="false">'+ico(EI[e])+e+'</button>'}).join("")+'</div><div class="fgrp">'+CL.map(function(c){return '<button type="button" class="fchip" data-f="c" data-v="'+c+'" aria-pressed="false">'+ico(CI[c])+c+'</button>'}).join("")+'</div><div class="fgrp">'+[3,2,1].map(function(r){return '<button type="button" class="fchip" data-f="r" data-v="'+r+'" aria-pressed="false">'+"★".repeat(r)+'</button>'}).join("")+'<button type="button" class="fchip clr" id="tl-clr">Limpiar</button></div>';
+    function any(o){for(var k in o)if(o[k])return true;return false}
+    function draw(){var key=mode==="pvp"?"rp":"rk";
+      document.querySelectorAll("#tl-hub .flag").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===mode)});
+      $("tl-title").textContent="Tier list "+(mode==="pvp"?"PvP":"PvE");
+      var L=CH.filter(function(c){return c[key]&&(!any(fe)||fe[c.e])&&(!any(fc)||fc[c.c])&&(!any(fr)||fr[c.r])&&(!q||nz(c.full+" "+c.n+" "+(c.nick||"")).indexOf(q)>-1)});
+      $("tl-count").textContent=L.length+" personajes";
+      $("tl-rows").innerHTML=["S","A","B","C","D","E"].map(function(t){var R=L.filter(function(c){return c[key]===t}).sort(function(a,b){return b.r-a.r||a.full.localeCompare(b.full)});if(!R.length)return "";
+        return '<section class="trow" style="--tc:'+TC[t]+'"><div class="tlab"><b>'+t+'</b><span>'+TD[t]+'</span><small>'+R.length+'</small></div><div class="tgrid">'+R.map(function(c){return '<a class="tcard'+(owned[c.id]?" has":"")+'" href="personaje.html?id='+encodeURIComponent(c.id)+'" title="'+esc(c.full)+'" style="--ec:var('+ELC[c.e]+')">'+portrait(c,"tp")+(owned[c.id]?'<em>✓</em>':'')+'<span class="tn">'+esc(c.full)+'</span><span class="tm">'+ico(EI[c.e],"ti")+ico(CI[c.c],"ti")+esc(c.c)+'</span></a>'}).join("")+'</div></section>'}).join("")||'<p class="tl-empty">No hay personajes con esos filtros.</p>'}
+    $("tl-hub").addEventListener("click",function(e){var b=e.target.closest("[data-mode]");if(!b)return;mode=b.dataset.mode;history.replaceState(null,"","#"+mode);draw();$("tl-title").scrollIntoView({behavior:"smooth",block:"start"})});
+    $("tl-filt").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b){var o={e:fe,c:fc,r:fr}[b.dataset.f];o[b.dataset.v]=!o[b.dataset.v];b.setAttribute("aria-pressed",!!o[b.dataset.v]);draw();return}
+      if(e.target.id==="tl-clr"){fe={};fc={};fr={};q="";$("tl-q").value="";document.querySelectorAll("#tl-filt [data-f]").forEach(function(x){x.setAttribute("aria-pressed","false")});draw()}});
+    $("tl-q").addEventListener("input",function(){q=nz(this.value.trim());draw()});
+    draw();
+  }
+
+  /* ---------- herramientas ---------- */
+  if($("tools")){
+    var T=[["armar-equipo.html","Armar equipo","Elige 4 personajes y te dice qué le falta al equipo: sanador, tanque, cadena y elementos.","#8b7bff","⚔"],
+           ["tierlist.html","Tier list PvE y PvP","Rankings por modo, con filtros por elemento, clase y estrellas.","#ff6b7a","🏆"],
+           ["personajes.html","Builds y gemas","Arma, accesorio, talismán, set, gemas y simulador de stats de cada personaje.","#6fd6ff","👤"],
+           ["tiendas.html","Prioridad de tiendas","Qué comprar primero en cada tienda con su moneda.","#f0c46a","🛒"],
+           ["cada-dia.html","Checklist diaria","Las tareas del día con progreso que se reinicia solo.","#47dca0","✅"],
+           ["cada-semana.html","Checklist semanal","Lo que conviene hacer antes del reinicio del lunes.","#47dca0","🗓"],
+           ["jefes.html","Equipos para jefes","Raid del gremio y Jefe Mundial con los equipos recomendados.","#ff9b5e","🐉"],
+           ["codigos.html","Códigos activos","Cupones vigentes con botón para copiar y marcar los canjeados.","#f0c46a","🎟"]];
+    $("tools").innerHTML=T.map(function(t){return '<a class="tool" href="'+t[0]+'" style="--a:'+t[3]+'"><span class="tool-i">'+t[4]+'</span><div><b>'+t[1]+'</b><p>'+t[2]+'</p></div><span class="tool-go" aria-hidden="true">›</span></a>'}).join("");
+  }
+})();

@@ -14,22 +14,23 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 
 
-<div class="wrap">
-  <header class="hero art cut" role="banner" aria-label="Arte de Outerplane">
+<div class="wrap home">
+  <header class="hero art cut hhero" role="banner" aria-label="Arte de Outerplane">
     <div style="position:relative;z-index:1">
       <div class="eyebrow">Gremio FuegoSur · Outerplane</div>
       <h1>Guía del Gremio</h1>
-      <span class="upd">✓ Actualizado el 3 de diciembre de 2026</span>
-      <p>Qué hacer cada día, cada semana y este mes, los eventos y códigos activos, qué comprar en cada tienda y el equipo recomendado de cada personaje. Tus marcas se guardan solo en tu navegador.</p>
+      <p>Qué hacer cada día, los eventos y códigos activos y el equipo de cada personaje, en un solo lugar.</p>
+      <div class="hmeta"><span class="upd">✓ Actualizado el 3 de diciembre de 2026</span><button class="ghost install" id="inst" type="button">⬇ Instalar como app</button></div>
     </div>
-    <button class="ghost install" id="inst" type="button" style="justify-self:start;margin-top:12px">⬇ Instalar como app</button>
     <div class="cast" aria-hidden="true" id="cast"></div>
   </header>
+
+  <div class="srch"><input id="q" type="search" placeholder="Busca un personaje, evento, código o sección…" autocomplete="off" aria-label="Buscar en la guía"><div class="res" id="qres" role="listbox"></div></div>
 
   <div class="status">
     <div class="box cut buffnow">
@@ -51,15 +52,21 @@
   </div>
 
   <div class="alertas" id="alertas" role="status"><b class="h">⚠ Vence pronto</b><ul id="al-list"></ul><div class="row"><button type="button" class="ghost" id="al-notif">🔔 Activar avisos en este equipo</button><span class="small" id="al-msg"></span></div></div>
-  <div class="srch"><input id="q" type="search" placeholder="Busca un personaje, evento, código o sección…" autocomplete="off" aria-label="Buscar en la guía"><div class="res" id="qres" role="listbox"></div></div>
-  <div class="navh"><b>Secciones</b><span>Toca una para abrirla</span></div><nav class="tabs" aria-label="Secciones"><a href="cada-dia.html"><img class="ic" src="img/17759d4469.webp" alt="" aria-hidden="true"><span>Cada día</span></a><a href="cada-semana.html"><img class="ic" src="img/2a1eb1966e.webp" alt="" aria-hidden="true"><span>Cada semana</span></a><a href="eventos.html"><img class="ic" src="img/267aec63a2.webp" alt="" aria-hidden="true"><span>Eventos del mes</span></a><a href="jefes.html"><img class="ic" src="img/06a967f7a8.webp" alt="" aria-hidden="true"><span>Jefes</span></a><a href="codigos.html"><img class="ic" src="img/9da7e05ea6.webp" alt="" aria-hidden="true"><span>Códigos</span></a><a href="armar-equipo.html"><img class="ic" src="img/e57dd63076.webp" alt="" aria-hidden="true"><span>Armar equipo</span></a><a href="personajes.html"><img class="ic" src="img/40678678a6.webp" alt="" aria-hidden="true"><span>Equipo por personaje</span></a><a href="tiendas.html"><img class="ic" src="img/dc7960ab14.webp" alt="" aria-hidden="true"><span>Tiendas</span></a><a href="consejos.html"><img class="ic" src="img/e91f0c7005.webp" alt="" aria-hidden="true"><span>Consejos</span></a><a href="gremio.html"><img class="ic" src="img/f3635f8404.webp" alt="" aria-hidden="true"><span>Gremio y novatos</span></a><a href="noticias.html"><span class="ic" style="font-size:26px;line-height:30px">📰</span><span>Noticias</span></a></nav>
-  <p class="foot">Guía hecha para el gremio <b>FuegoSur</b>. Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de <a href="https://outerpedia.com/" target="_blank" rel="noopener">Outerpedia</a> (datos al 3 de diciembre de 2026). Eventos y códigos según las notas oficiales y Outerpedia. Las fechas se muestran en la hora de tu dispositivo.</p>
-<div class="card"><h3>Banners activos</h3><p class="small">Toca uno para ver su ficha.</p><div class="bns" id="bns"></div></div>
-<div class="card"><h3>Códigos activos <small id="code-count"></small></h3><div class="codes" id="codes"></div></div>
 
+  <section class="hsec" aria-labelledby="h-go">
+    <h2 id="h-go">Ir a</h2>
+    <nav class="htiles" aria-label="Secciones"><a class="htile" href="cada-dia.html"><img src="img/17759d4469.webp" alt="" aria-hidden="true"><b>Cada día</b><span>Tareas diarias</span></a><a class="htile" href="cada-semana.html"><img src="img/2a1eb1966e.webp" alt="" aria-hidden="true"><b>Cada semana</b><span>Antes del lunes</span></a><a class="htile" href="eventos.html"><img src="img/267aec63a2.webp" alt="" aria-hidden="true"><b>Eventos</b><span>Lo que cierra pronto</span></a><a class="htile" href="jefes.html"><img src="img/06a967f7a8.webp" alt="" aria-hidden="true"><b>Jefes</b><span>Raid y Jefe Mundial</span></a><a class="htile" href="personajes.html"><img src="img/40678678a6.webp" alt="" aria-hidden="true"><b>Personajes</b><span>Builds y gemas</span></a><a class="htile" href="tierlist.html"><img src="img/nav-tier.webp" alt="" aria-hidden="true"><b>Tier list</b><span>PvE y PvP</span></a><a class="htile" href="armar-equipo.html"><img src="img/e57dd63076.webp" alt="" aria-hidden="true"><b>Armar equipo</b><span>Revisa tu formación</span></a><a class="htile" href="tiendas.html"><img src="img/dc7960ab14.webp" alt="" aria-hidden="true"><b>Tiendas</b><span>Qué comprar primero</span></a></nav>
+    <p class="hmore">También: <a href="codigos.html">Códigos</a> · <a href="gremio.html">Gremio y novatos</a> · <a href="consejos.html">Consejos</a> · <a href="noticias.html">Noticias</a> · <a href="herramientas.html">Todas las herramientas</a></p>
+  </section>
+
+  <div class="hcols">
+    <section class="card"><h3>Banners activos</h3><p class="small">Toca uno para ver su ficha.</p><div class="bns" id="bns"></div></section>
+    <section class="card"><h3>Códigos activos <small id="code-count"></small></h3><div class="codes" id="codes"></div></section>
+  </div>
+
+  <p class="foot">Guía hecha para el gremio <b>FuegoSur</b>. Equipo recomendado, tiers y prioridades de tienda tomados de <a href="https://outerpedia.com/" target="_blank" rel="noopener">Outerpedia</a>. Las fechas se muestran en la hora de tu dispositivo.</p>
 </div>
 
-<button type="button" id="toNav" class="tonav" aria-label="Volver a las secciones">☰ Secciones</button>
 <dialog id="dlg" aria-labelledby="dn">
   <div class="dh" id="dh"><button type="button" class="dtop" id="dclose2" aria-label="Volver a la lista">← Volver</button><div class="ph" id="dp"></div><div style="min-width:0"><div class="eyebrow" id="dsub"></div><h2 id="dn">—</h2><div class="tags" id="dtags"></div></div></div>
   <nav class="dtoc" id="dtoc" aria-label="Secciones del personaje"></nav>
@@ -67,6 +74,7 @@
   <div class="dfoot"><button class="chip" id="downs" aria-pressed="false">✓ Lo tengo</button><span style="display:flex;gap:8px"><button class="ghost wa" id="dwa">Compartir por WhatsApp</button></span></div>
 </dialog>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=21"></script>
+<script src="outer.js?v=3"></script>
 </body>
 </html>
