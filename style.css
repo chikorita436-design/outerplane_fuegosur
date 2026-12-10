@@ -772,3 +772,7 @@ button.xvid:hover .xplay{transform:scale(1.08)}button.xvid:focus-visible{outline
 @media (max-width:600px){.hvid{grid-template-columns:1fr}}
 #cbot .cb-l{display:block;width:max-content;max-width:100%;margin-top:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none;white-space:normal}
 #cbot .cb-l:hover{background:color-mix(in srgb,var(--cyan) 14%,transparent)}
+.hvid{grid-template-columns:minmax(0,620px) 1fr;gap:26px;padding:18px}
+.hvid-play .xplay{transform:scale(1.15)}button.hvid-play:hover .xplay{transform:scale(1.25)}
+.hvid-tx h3{font-size:24px}.hvid-tx p{font-size:15px}
+@media (max-width:900px){.hvid{grid-template-columns:1fr;gap:12px;padding:12px}}
