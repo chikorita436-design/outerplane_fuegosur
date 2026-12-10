@@ -840,3 +840,35 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 .hc .tbadge{bottom:64px;left:8px}.hc .tbadge i{font-size:12px;padding:4px 6px}
 .hc .el.gel,.hc .el.gel img{width:30px!important;height:30px!important}
 @media (max-width:600px){.roster{grid-template-columns:repeat(2,1fr);gap:10px}.hc .nm{font-size:14px}}
+
+/* Base de datos de personajes, estilo Outerpedia */
+.cdb .fbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 14px}
+.cdb .fbar input{flex:1 1 260px;min-width:0}
+.cdb .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.cdb .flab{flex:0 0 86px;font:700 13px var(--f-body);color:var(--mut)}
+.cdb .chips{display:flex;flex-wrap:wrap;gap:8px}
+.cdb .chips.ico .chip{font-size:0;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:12px;gap:0}
+.cdb .chips.ico .chip img.gi{width:30px;height:30px;margin:0}
+.cdb .chips.ico .chip[aria-pressed="true"]{background:color-mix(in srgb,var(--cyan) 22%,#141c3d);border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+.cdb .chip.star{color:var(--gold);letter-spacing:1px;font-size:15px}
+.cdb .fadv{border-top:1px solid var(--line)}
+.cdb .fadv summary{cursor:pointer;padding:10px 0;font-weight:700;color:var(--cyan);list-style:none}
+.cdb .fadv summary::before{content:"+ ";}.cdb .fadv[open] summary::before{content:"− "}
+.cdb .fadv .frow:first-of-type{border-top:0}
+.cdb .fres{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:2px;font-weight:700}
+#roster{margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+#roster .hc{padding:0;border-radius:8px;overflow:hidden;border:1px solid var(--line2);background:#0a0f24}
+#roster .hc:hover{border-color:var(--cyan);transform:translateY(-3px)}
+#roster .hc .ph{border-radius:0}
+#roster .hc .ph::after{height:46%;background:linear-gradient(transparent,#05091aee 70%)}
+#roster .hc .cn{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 10px 9px;text-shadow:0 1px 4px #000;line-height:1.15}
+#roster .hc .cn small{display:block;font:600 11.5px var(--f-body);color:var(--gold);letter-spacing:.02em}
+#roster .hc .cn b{display:block;font:700 15.5px var(--f-disp);color:#fff}
+#roster .hc .tbadge{bottom:auto;top:auto;left:8px;bottom:48px}
+#roster .hc .el.gel{display:none}
+@media (max-width:600px){#roster{grid-template-columns:repeat(3,1fr);gap:8px}.cdb .flab{flex-basis:100%}.cdb .frow{gap:8px}#roster .hc .cn b{font-size:13px}#roster .hc .cn small{font-size:10px}#roster .hc .tbadge{bottom:40px}#roster .hc .tbadge i{font-size:10px;padding:2px 4px}}
+.cdb .fbar input{background:#0b1026;border:1px solid var(--line2);color:var(--fg);padding:11px 14px;border-radius:10px;font:15px var(--f-body)}
+.cdb .fbar input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+@media (max-width:600px){.cdb .flab{flex-basis:auto;width:100%}.cdb .chips.ico .chip{width:42px;height:42px}.cdb .fbar select{flex:1}}
+#roster .hc .tbadge{top:38px;bottom:auto!important;left:6px;flex-direction:column;align-items:flex-start;gap:3px}
+@media (max-width:600px){#roster .hc .tbadge{top:30px}}

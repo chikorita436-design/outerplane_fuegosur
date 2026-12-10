@@ -14,25 +14,28 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
 <div class="wrap">
 <header class="hero art cut sub" style="background-image:url(img/hero-personajes.webp)"><div style="position:relative;z-index:1"><div class="eyebrow">Gremio FuegoSur · Outerplane</div><h1>Equipo por personaje</h1><p><a class="back" href="index.html">← Inicio</a></p></div></header>
 <div class="srch"><input id="q" type="search" placeholder="Busca un personaje, evento, código o sección…" autocomplete="off" aria-label="Buscar en la guía"><div class="res" id="qres" role="listbox"></div></div><section id="personajes">
-    <div class="card">
-      <h3>Equipo recomendado <small id="char-count"></small></h3>
-      <p class="lead">Toca un personaje para ver su arma, accesorio, talismán, set y orden de atributos. Marca ✓ los que tienes y filtra con "Solo los míos" para ver tu propia lista.</p>
-      <div class="filters">
+    <div class="card cdb">
+      <h3>Personajes <small id="char-count"></small></h3>
+      <p class="lead">Toca un personaje para ver su arma, accesorio, talismán, set, gemas y habilidades. Marca ✓ los que tienes para armar tu propia lista.</p>
+      <div class="fbar">
         <input type="search" id="rq" placeholder="Buscar personaje…" aria-label="Buscar personaje">
-        <button class="chip" id="mine" aria-pressed="false">Solo los míos</button>
-        <button class="chip" id="guided" aria-pressed="true">Solo con guía</button>
-        <select id="rsort" class="rsort" aria-label="Ordenar"><option value="r">Orden: estrellas</option><option value="pve">Orden: tier PvE</option><option value="pvp">Orden: tier PvP</option><option value="n">Orden: nombre</option></select>
+        <select id="rsort" class="rsort" aria-label="Ordenar"><option value="r">Ordenar: estrellas</option><option value="pve">Ordenar: tier PvE</option><option value="pvp">Ordenar: tier PvP</option><option value="n">Ordenar: nombre</option></select>
       </div>
-      <div class="filters" style="margin-top:10px">
-        <div class="chips" id="fe"></div>
-        <div class="chips" id="fc"></div>
-      </div>
+      <div class="frow"><span class="flab">Elemento</span><div class="chips ico" id="fe"></div></div>
+      <div class="frow"><span class="flab">Clase</span><div class="chips ico" id="fc"></div></div>
+      <div class="frow"><span class="flab">Estrellas</span><div class="chips" id="fr"></div></div>
+      <details class="fadv"><summary>Filtros avanzados</summary>
+        <div class="frow"><span class="flab">Cadena</span><div class="chips" id="fch"></div></div>
+        <div class="frow"><span class="flab">Rol</span><div class="chips" id="fro"></div></div>
+        <div class="frow"><span class="flab">Mi lista</span><div class="chips"><button class="chip" id="mine" aria-pressed="false">Solo los míos</button><button class="chip" id="guided" aria-pressed="true">Solo con guía</button></div></div>
+      </details>
+      <div class="fres"><span id="fres-n"></span><button type="button" class="ghost" id="freset">Limpiar filtros</button></div>
     </div>
     <div class="roster" id="roster"></div>
   </section>
@@ -48,7 +51,7 @@
 </dialog>
 
 <script src="noticias-oficiales.js?v=3"></script><script src="datos-auto.js?v=3"></script>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=28"></script>
 <script src="outer.js?v=11"></script>
 </body>
 </html>
