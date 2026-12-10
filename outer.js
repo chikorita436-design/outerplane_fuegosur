@@ -7,7 +7,7 @@
   var page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
 
   /* ---------- barra superior fija en todas las páginas ---------- */
-  var LINKS=[["index.html","Inicio"],["personajes.html","Personajes"],["tierlist.html","Tier list"],["herramientas.html","Herramientas"],["eventos.html","Eventos"],["noticias.html","Noticias"],["jefes.html","Jefes"],["codigos.html","Códigos"],["gremio.html","Gremio"]];
+  var LINKS=[["index.html","Inicio"],["personajes.html","Personajes"],["tierlist.html","Tier list"],["herramientas.html","Herramientas"],["eventos.html","Eventos"],["noticias.html","Noticias"],["jefes.html","Jefes"],["codigos.html","Códigos"],["fondos.html","Fondos"],["gremio.html","Gremio"]];
   var ACT={"personaje.html":"personajes.html","armar-equipo.html":"herramientas.html","tiendas.html":"herramientas.html","cada-dia.html":"herramientas.html","cada-semana.html":"herramientas.html","consejos.html":"gremio.html"};
   var on=ACT[page]||page;
   var old=document.querySelector(".opnav");if(old)old.remove();
@@ -63,6 +63,35 @@
     draw();
   }
 
+
+  /* ---------- fondos: galería de imágenes del juego (datos en fondos-data.js) ---------- */
+  if($("fgal")&&window.FONDOS){(function(){
+    var IMG="https://img.outerpedia.com/images/",FD=window.FONDOS,
+      CATS=[["Full:Events","Eventos","w"],["HeroFullArt","Personajes","p"],["Banner","Banners","w"],["Full:Scenario","Historia","w"],["Art","Demiurgos","w"],["Cutin","Cut-in","t"],["Full:Others","Otros","w"],["Emotes","Emoticonos","s"]].filter(function(c){return (FD[c[0]]||[]).length}),
+      cur=CATS[0],list=[],shown=0,STEP=36,idx=0;
+    function live(cat,f){return cat==="HeroFullArt"&&!/@\d+$/.test(f)}
+    function src(cat,f){return live(cat,f)?IMG+"characters/full/"+f+".webp":IMG+"download/"+(cat.indexOf("Full")===0?"Full":cat)+"/"+encodeURIComponent(f)+".webp"}
+    function dl(cat,f){return live(cat,f)||cat==="HeroFullArt"?src(cat,f):IMG+"download/"+(cat.indexOf("Full")===0?"Full":cat)+"/"+encodeURIComponent(f)+".png"}
+    var CH={};((window.FS&&window.FS.CHARS)||[]).forEach(function(c){CH[c.id]=c.full||c.n});
+    function name(cat,f){var m=/(\d{7})/.exec(f);if((cat==="HeroFullArt"||cat==="Cutin"||cat==="Art")&&m&&CH[m[1]])return CH[m[1]];
+      return f.replace(/^T_|^IMG_/,"").replace(/_/g," ")}
+    $("ftabs").innerHTML=CATS.map(function(c,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+c[1]+' <small>'+FD[c[0]].length+'</small></button>'}).join("");
+    function more(){var g=$("fgal"),h="";list.slice(shown,shown+STEP).forEach(function(x,k){var i=shown+k;
+        h+='<button type="button" class="fit '+cur[2]+'" data-i="'+i+'" aria-label="Ver '+esc(name(cur[0],x[0]))+'"><img loading="lazy" src="'+src(cur[0],x[0])+'" alt="" onerror="this.closest(\'.fit\').classList.add(\'off\')"></button>'});
+      g.insertAdjacentHTML("beforeend",h);shown=Math.min(shown+STEP,list.length);
+      $("fmore").hidden=shown>=list.length;$("fcount").textContent="Mostrando "+shown+" de "+list.length+" imágenes"}
+    function pick(i){cur=CATS[i];list=FD[cur[0]].slice();if(cur[0]!=="HeroFullArt"&&cur[0]!=="Cutin"&&cur[0]!=="Emotes")list.sort(function(a,b){return a[0]<b[0]?1:-1});shown=0;$("fgal").className="fgrid g-"+cur[2];$("fgal").innerHTML="";more()}
+    $("ftabs").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(!b)return;$("ftabs").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});pick(+b.dataset.i)});
+    $("fmore").addEventListener("click",more);
+    var V=$("fview");
+    function open(i){idx=(i+list.length)%list.length;var x=list[idx];$("fv-img").src=src(cur[0],x[0]);$("fv-img").alt=name(cur[0],x[0]);
+      $("fv-cap").textContent=name(cur[0],x[0])+" · "+x[1]+"×"+x[2];$("fv-dl").href=dl(cur[0],x[0]);if(!V.open)V.showModal()}
+    $("fgal").addEventListener("click",function(e){var b=e.target.closest(".fit");if(b)open(+b.dataset.i)});
+    $("fv-x").onclick=function(){V.close()};$("fv-prev").onclick=function(){open(idx-1)};$("fv-next").onclick=function(){open(idx+1)};
+    V.addEventListener("click",function(e){if(e.target===V)V.close()});
+    V.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")open(idx-1);if(e.key==="ArrowRight")open(idx+1)});
+    pick(0);
+  })()}
   /* ---------- noticias: feed estilo red social ---------- */
 
   /* ---------- inicio: "Lo nuevo" y video más reciente (todo sale de datos-auto.js) ---------- */
@@ -127,7 +156,8 @@
            ["cada-dia.html","Checklist diaria","Las tareas del día con progreso que se reinicia solo.","#47dca0","img/17759d4469.webp"],
            ["cada-semana.html","Checklist semanal","Lo que conviene hacer antes del reinicio del lunes.","#47dca0","img/2a1eb1966e.webp"],
            ["jefes.html","Equipos para jefes","Raid del gremio y Jefe Mundial con los equipos recomendados.","#ff9b5e","img/06a967f7a8.webp"],
-           ["codigos.html","Códigos activos","Cupones vigentes con botón para copiar y marcar los canjeados.","#f0c46a","img/9da7e05ea6.webp"]];
+           ["codigos.html","Códigos activos","Cupones vigentes con botón para copiar y marcar los canjeados.","#f0c46a","img/9da7e05ea6.webp"],
+           ["fondos.html","Fondos del juego","Más de 900 ilustraciones de eventos, personajes e historia para descargar.","#8b7bff","img/nav-fondos.webp"]];
     $("tools").innerHTML=T.map(function(t){return '<a class="tool" href="'+t[0]+'" style="--a:'+t[3]+'"><span class="tool-i"><img src="'+t[4]+'" alt=""></span><div><b>'+t[1]+'</b><p>'+t[2]+'</p></div><span class="tool-go" aria-hidden="true">›</span></a>'}).join("");
   }
 })();

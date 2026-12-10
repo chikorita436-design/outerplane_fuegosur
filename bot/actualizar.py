@@ -206,5 +206,22 @@ def main():
           f"{len(jc)} desafíos, {len(news)} noticias, {len(press)} artículos de prensa.")
 
 
+def fondos():
+    """Copia el catálogo de fondos de pantalla de Outerpedia a fondos-data.js (solo si cambió)."""
+    try:
+        d = load("data/generated/wallpapers.json")
+    except Exception as e:
+        print("Fondos: no se pudo leer el catálogo (", e, ")"); return
+    c = {k: [[x["f"], x.get("w", 0), x.get("h", 0)] for x in v] for k, v in d.items() if k != "Outerpedia"}
+    out = os.path.join(ROOT, "fondos-data.js")
+    txt = ("// Generado por el bot (bot/actualizar.py) desde Outerpedia. No editar a mano.\n"
+           "window.FONDOS=/*DATA*/" + json.dumps(c, separators=(",", ":")) + "/*END*/;\n")
+    if os.path.exists(out) and open(out, encoding="utf-8").read() == txt:
+        print("Fondos: sin cambios."); return
+    open(out, "w", encoding="utf-8").write(txt)
+    print("Fondos: catálogo actualizado,", sum(len(v) for v in c.values()), "imágenes.")
+
+
 if __name__ == "__main__":
     main()
+    fondos()
