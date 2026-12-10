@@ -762,3 +762,13 @@ body.pg .fsbar{grid-column:1/-1;width:100%}
 .xplay{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:#ff0033e6;box-shadow:0 4px 18px #000a;transition:transform .15s}
 .xplay::after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
 button.xvid:hover .xplay{transform:scale(1.08)}button.xvid:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+.hvid{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center;margin:18px 0 0;padding:14px}
+.hvid-play{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line2);border-radius:12px;background:#000 center/cover no-repeat;position:relative;cursor:pointer;padding:0}
+.hvid-play .xplay{transform:scale(.8)}button.hvid-play:hover .xplay{transform:scale(.88)}button.hvid-play:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.hvid-tx h3{margin:6px 0 4px;font-size:19px}.hvid-tx p{margin:4px 0 0}
+@media (max-width:600px){.hvid{grid-template-columns:1fr;gap:10px}}
+.home .hhero{min-height:clamp(300px,38vw,460px)!important}
+.hvid{grid-template-columns:minmax(0,250px) 1fr}
+@media (max-width:760px){.home .hhero{min-height:340px!important;background-position:68% 30%!important}}
+@media (max-width:600px){.hvid{grid-template-columns:1fr}}

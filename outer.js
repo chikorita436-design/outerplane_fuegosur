@@ -64,6 +64,7 @@
   }
 
   /* ---------- noticias: feed estilo red social ---------- */
+  if(document.getElementById("hvid")){document.getElementById("hvid").addEventListener("click",function(){var b=this,f=document.createElement("iframe");f.className="hvid-play";f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.y+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="Video de Santa Sweetheart Luna";b.replaceWith(f)})}
   if($("xfeed")){
     var KT={update:["Actualización","#6fd6ff"],notice:["Aviso","#f0c46a"],event:["Evento","#ff6bd5"],"known-issue":["Problemas conocidos","#ff9b5e"],gremio:["Gremio FuegoSur","#47dca0"],video:["Video","#ff4d6d"]};
     var RS=window.RESUMENES||{},A=window.AUTO||{},P=[];

@@ -14,13 +14,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 
 
 <div class="wrap home">
-  <header class="hero art cut hhero" role="banner" aria-label="Arte de Outerplane">
+  <header class="hero art cut hhero" style="background-image:url(img/hero-navidad.webp);background-position:center 30%" role="banner" aria-label="Arte de Outerplane">
     <div style="position:relative;z-index:1">
       <div class="eyebrow">Gremio FuegoSur · Outerplane</div>
       <h1>Guía del Gremio</h1>
@@ -59,6 +59,11 @@
     <div class="hmore"><a href="noticias.html"><img src="img/nav-news.webp" alt="">Noticias</a><a href="codigos.html"><img src="img/9da7e05ea6.webp" alt="">Códigos</a><a href="gremio.html"><img src="img/f3635f8404.webp" alt="">Gremio y novatos</a><a href="consejos.html"><img src="img/e91f0c7005.webp" alt="">Consejos</a><a href="herramientas.html"><img src="img/nav-tools.webp" alt="">Herramientas</a></div>
   </section>
 
+  <section class="hvid card" aria-labelledby="h-vid">
+    <button type="button" class="hvid-play" id="hvid" data-y="afCu5yoWxag" aria-label="Reproducir video de Santa Sweetheart Luna" style="background-image:url(https://i.ytimg.com/vi/afCu5yoWxag/mqdefault.jpg)"><span class="xplay" aria-hidden="true"></span></button>
+    <div class="hvid-tx"><i class="xk" style="--k:#ff4d6d">Video nuevo</i><h3 id="h-vid">Santa Sweetheart Luna</h3><p class="small">Video oficial de presentación de la nueva unidad limitada de Navidad. Disponible hasta el 5 de enero.</p><p class="small"><a href="noticias.html">Más noticias</a> · <a href="personaje.html?id=2000125">Ver su ficha</a></p></div>
+  </section>
+
   <div class="hcols">
     <section class="card"><h3>Banners activos</h3><p class="small">Toca uno para ver su ficha.</p><div class="bns" id="bns"></div></section>
     <section class="card"><h3>Códigos activos <small id="code-count"></small></h3><div class="codes" id="codes"></div></section>
@@ -76,6 +81,6 @@
 
 <script src="datos-auto.js?v=2"></script>
 <script src="app.js?v=23"></script>
-<script src="outer.js?v=8"></script>
+<script src="outer.js?v=9"></script>
 </body>
 </html>
