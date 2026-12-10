@@ -53,6 +53,10 @@ def num(v):
 
 def main():
     have = site_chars()
+    try:
+        guias = json.load(open(os.path.join(ROOT, "personajes.json"), encoding="utf-8")).get("b", {})
+    except Exception:
+        guias = {}
     gen = {str(c["id"]): c for c in as_list(load("data/generated/characters.json"))}
     cur = load("data/curated/characters.json")
     banners_all = as_list(load("data/curated/banner.json"))
@@ -75,7 +79,7 @@ def main():
             "e": EL.get(c.get("element"), c.get("element")), "c": CL.get(c.get("class"), c.get("class")),
             "r": int(c.get("rarity") or 3), "ch": CH.get(c.get("chainType"), ""), "cht": c.get("chainType"),
             "p": f"https://img.outerpedia.com/images/characters/portrait/CT_{cid}.webp",
-            "b": [], "tg": [], "ro": cu.get("role"), "rk": cu.get("rank"), "rp": cu.get("rankPvp"), "auto": 1,
+            "b": [x.get("n", "") for x in guias.get(cid, [])], "tg": [], "ro": cu.get("role"), "rk": cu.get("rank"), "rp": cu.get("rankPvp"), "auto": 1,
         })
 
     tiers = {cid: [v.get("rank"), v.get("rankPvp")] for cid, v in cur.items() if v.get("rank") or v.get("rankPvp")}
