@@ -3,11 +3,14 @@
 
 Uso: python bot/actualizar.py RUTA_A_OUTERPEDIA
 
-Agrega solo lo nuevo (personajes, tiers, códigos, banners, desafíos y noticias).
+Agrega solo lo nuevo (personajes, tiers, códigos, banners, desafíos, noticias,
+videos y artículos de prensa sobre el juego).
 La página mezcla datos-auto.js con sus datos propios al cargar, así que si no hay
 nada nuevo el archivo queda igual y no se hace ningún commit.
 """
-import json, os, re, sys, datetime
+import json, os, re, sys, datetime, urllib.request, urllib.parse, html
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 
 OP = sys.argv[1] if len(sys.argv) > 1 else "outerpedia"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,6 +52,40 @@ def num(v):
         return f"{int(v):,}".replace(",", ".")
     except Exception:
         return str(v)
+
+
+# Artículos de prensa sobre el juego (Pocket Gamer, Inven Global, etc.).
+# Se buscan en Google Noticias; si no hay conexión se conservan los anteriores.
+PRESS_SEED = [
+    {"f": "2026-12-08", "t": "Outerplane welcomes Christmas with new character and 130 Limited Recruitment Tickets up for grabs", "src": "Pocket Gamer",
+     "u": "https://www.pocketgamer.com/outerplane/christmas-2026-update/"},
+    {"f": "2026-12-08", "t": "OUTERPLANE Launches Major Christmas Update", "src": "Inven Global",
+     "u": "https://www.invenglobal.com/articles/29679/outerplane-launches-major-christmas-update"},
+]
+
+def fetch_press():
+    out = []
+    for hl, gl, ceid in (("en-US", "US", "US:en"), ("es-419", "CL", "CL:es-419")):
+        url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": "Outerplane when:30d", "hl": hl, "gl": gl, "ceid": ceid})
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (FuegoSur bot)"})
+            root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
+        except Exception as e:
+            print("Prensa: no se pudo leer Google Noticias (", e, ")")
+            continue
+        for it in root.iter("item"):
+            t = html.unescape(it.findtext("title") or "")
+            src = it.findtext("source") or ""
+            if src and t.endswith(" - " + src):
+                t = t[: -len(src) - 3]
+            if "outerplane" not in t.lower():
+                continue
+            try:
+                f = parsedate_to_datetime(it.findtext("pubDate")).date().isoformat()
+            except Exception:
+                f = TODAY
+            out.append({"f": f, "t": t.strip(), "src": src, "u": it.findtext("link") or ""})
+    return out
 
 
 def main():
@@ -136,7 +173,22 @@ def main():
     vids.sort(key=lambda v: v["f"], reverse=True)
     news += vids[:8]
 
-    data = {"asOf": TODAY, "chars": new_chars, "tiers": tiers, "codes": codes, "banners": banners, "jc": jc, "news": news}
+    prev_press = []
+    if os.path.exists(OUT):
+        m0 = re.search(r"/\*DATA\*/(.*)/\*END\*/", open(OUT, encoding="utf-8").read(), re.S)
+        if m0:
+            prev_press = json.loads(m0.group(1)).get("press", [])
+    lim_p = (today - datetime.timedelta(days=45)).isoformat()
+    press, seen = [], set()
+    for a in fetch_press() + PRESS_SEED + prev_press:
+        k = re.sub(r"[^a-z0-9]", "", a["t"].lower())[:60]
+        ku = a.get("u", "").split("?")[0].rstrip("/")
+        if a["f"] >= lim_p and k not in seen and ku not in seen and a.get("u"):
+            seen.add(k); seen.add(ku); press.append(a)
+    press.sort(key=lambda a: a["f"], reverse=True)
+    press = press[:6]
+
+    data = {"asOf": TODAY, "chars": new_chars, "tiers": tiers, "codes": codes, "banners": banners, "jc": jc, "news": news, "press": press}
     body = json.dumps({k: v for k, v in data.items() if k != "asOf"}, ensure_ascii=False, sort_keys=True)
     old_body = None
     if os.path.exists(OUT):
@@ -151,7 +203,7 @@ def main():
         f.write("// Archivo generado por el bot (bot/actualizar.py). No editar a mano.\n")
         f.write("window.AUTO=/*DATA*/" + json.dumps(data, ensure_ascii=False) + "/*END*/;\n")
     print(f"Actualizado: {len(new_chars)} personajes nuevos, {len(codes)} códigos, {len(banners)} banners, "
-          f"{len(jc)} desafíos, {len(news)} noticias.")
+          f"{len(jc)} desafíos, {len(news)} noticias, {len(press)} artículos de prensa.")
 
 
 if __name__ == "__main__":

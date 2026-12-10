@@ -1,11 +1,11 @@
-# Bot de FuegoSur: cada 5 días revisa Outerpedia y, si hay algo nuevo
-# (personajes, tiers, códigos, banners, desafíos o noticias), actualiza datos-auto.js.
+# Bot de FuegoSur: cada 3 días revisa Outerpedia y, si hay algo nuevo
+# (personajes, tiers, códigos, banners, desafíos, noticias, videos o prensa), actualiza datos-auto.js.
 # Vercel publica el cambio solo. También se puede correr a mano en la pestaña Actions.
 name: Actualizar datos
 
 on:
   schedule:
-    - cron: "17 13 */5 * *"   # días 1, 6, 11, 16, 21, 26 y 31 de cada mes, 10:17 en Chile
+    - cron: "17 13 */3 * *"   # días 1, 4, 7, 10… de cada mes (cada 3 días), 10:17 en Chile
   workflow_dispatch: {}
 
 permissions:

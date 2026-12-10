@@ -557,6 +557,7 @@
   function news(){var RS=window.RESUMENES||{},A=(window.AUTO&&window.AUTO.news)||[],P=[];
     A.forEach(function(n){if(n.k==="video")return;var es=RS[n.t];P.push([n.f,es?(typeof es==="string"?n.t:es[0]):n.t])});
     var EN={};A.forEach(function(n){EN[n.t]=1});
+    ((window.AUTO&&window.AUTO.press)||[]).forEach(function(n){var es=RS[n.t];P.push([n.f,(n.src?n.src+": ":"")+(es&&typeof es!=="string"?es[0].replace(/^[^:]+:\s*/,""):n.t)])});
     (window.NEWS||[]).forEach(function(n){if(!EN[n.t])P.push([n.f,n.t])});P.sort(function(a,b){return a[0]<b[0]?1:-1});
     var seen={};P=P.filter(function(p){p[1]=p[1].replace(/^\[[^\]]*\]\s*/,"");var k=CL(p[1]);if(seen[k])return false;return seen[k]=1});
     return {t:P.length?"📰 Lo último:\n"+P.slice(0,5).map(function(p){return "• "+p[1]+" ("+p[0].slice(8,10)+"/"+p[0].slice(5,7)+")"}).join("\n"):"No tengo noticias cargadas.",l:[["Ver noticias","noticias.html"]]}}

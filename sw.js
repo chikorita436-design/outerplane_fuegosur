@@ -1,5 +1,5 @@
 // Guía FuegoSur: guarda la página para abrirla sin internet.
-const C="fuegosur-v25";
+const C="fuegosur-v26";
 const P=["cada-dia.html", "cada-semana.html", "eventos.html", "jefes.html", "codigos.html", "armar-equipo.html", "personajes.html", "tiendas.html", "consejos.html", "gremio.html", "noticias.html", "tierlist.html", "herramientas.html", "index.html"].concat(["./","style.css","app.js","outer.js","datos-auto.js","noticias-data.js","noticias-oficiales.js","manifest.webmanifest","icon-192.png","icon-512.png"]);
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(P)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim()});
