@@ -442,66 +442,168 @@
   if(window.PAGE_CHAR){var pid=new URLSearchParams(location.search).get("id"),pc=CHARS.filter(function(c){return c.id===pid})[0];
     if(pc){document.title=pc.full+" · Guía FuegoSur";openChar(pid)}else location.href="personajes.html"}
 
-  window.FS={CHARS:CHARS,ELS:ELS,ELC:ELC,CLS:CLS,owned:owned};
+  window.FS={CHARS:CHARS,ELS:ELS,ELC:ELC,CLS:CLS,owned:owned,EVENTS:EVENTS,BAN:BAN,BOSS:BOSS,SHOPS:SHOPS,JC:JC,CODES:CODES};
 })();
 
 /* ===== Chatbot local conversacional (responde con los datos de la página, sin servidor) ===== */
 (function(){
   var N=function(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
-  var GEMN={"ATK":"Gema de ATQ","HP":"Gema de Salud","DMG UP%":"Gema de Aum. de Daño","CHC":"Gema de Crítico","CHD":"Gema de Crítico","EFF":"Gema de Efectividad","DEF":"Gema de red. de daño recibido","RES":"Gema de red. de daño recibido"};
-  var EMJ={fuego:"🔥",agua:"💧",tierra:"🌿",luz:"✨",oscuridad:"🌑",oscuro:"🌑",sombra:"🌑"},CMJ={atacante:"⚔️",sanador:"💚",defensor:"🛡️",apoyo:"🎯",tactico:"🎯",ranger:"🏹"};
+  var CL=function(s){return N(s).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()};
+  var EMJ={fuego:"🔥",agua:"💧",tierra:"🌿",luz:"✨",oscuridad:"🌑"},CMJ={atacante:"⚔️",sanador:"💚",defensor:"🛡️",mago:"🔮",ranger:"🏹"};
   function EM(e){return EMJ[N(e)]||"🔸"}function CM(e){return CMJ[N(e)]||"🔹"}
-  var S={hero:null,pend:null,build:0};
-  function FS(){return window.__FS}
-  function label(c){return (c.ln&&c.ln!==c.n?c.ln:c.n)+(c.nick?" — "+c.nick:"")}
+  var RK={S:5,A:4,B:3,C:2,D:1,E:0};
+  var S={hero:null,pend:null,build:0,top:null};
+  function FS(){return window.__FS}function D(){return window.FS||{}}
+  function full(c){return c.full||c.ln||c.n}
+  function label(c){return full(c)+(c.nick?" — "+c.nick:"")}
+  function ficha(c){return ["Ver ficha de "+full(c),"personaje.html?id="+c.id]}
   function nm(id){var R=FS().rich(),it=R&&R.items[id];return it?it.n:id}
-  function findAll(q){var nq=" "+N(q).replace(/[^a-z0-9 ]/g," ")+" ",out=[],best=0;
-    FS().chars().forEach(function(c){var keys=[c.ln,c.n].filter(Boolean).map(N),sc=0;keys.forEach(function(k){if(k.length>1&&nq.indexOf(" "+k+" ")>-1)sc=Math.max(sc,k.length)});if(sc){out.push([c,sc]);if(sc>best)best=sc}});
-    return out.filter(function(x){return x[1]===best}).map(function(x){return x[0]})}
+  function days(iso){return Math.ceil((new Date(iso.length<=10?iso+"T23:59:59Z":iso)-Date.now())/864e5)}
+  function left(iso){var d=days(iso);return d<=0?"cierra hoy":d===1?"queda 1 día":"quedan "+d+" días"}
+  function rkv(x){return RK[x]!=null?RK[x]:-1}
+
+  /* ---------- reconocer personajes (tolera abreviaturas y errores de tipeo) ---------- */
+  function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+  var STOP={de:1,la:1,el:1,le:1,lo:1,que:1,y:1,a:1,en:1,mi:1,es:1,un:1,una:1,pa:1,para:1,con:1,o:1,vs:1,mejor:1,set:1,arma:1,top:1,tier:1,build:1,gemas:1,stats:1};
+  function words(q){return CL(q).replace(/\b(d|m|g|ms|h|cf|r)\s?\.\s?/g,"$1 ").split(" ").filter(Boolean)}
+  function tokMatch(qt,nt){if(qt===nt)return 1;if(qt.length>=5&&nt.length>=5&&lev(qt,nt)<=1)return .9;return 0}
+  function findAll(q){var W=words(q),out=[],best=0;
+    FS().chars().forEach(function(c){
+      var T=CL(full(c)).split(" "),base=CL(c.n).split(" ").pop(),sc=0,hitBase=false,used={};
+      if(T.length===1&&T[0].length<2){if(W.length===1&&W[0]===T[0])sc=1,hitBase=true}
+      else T.forEach(function(t,ti){W.forEach(function(w,wi){if(used[wi]||STOP[w]&&w!==t)return;var m=tokMatch(w,t);
+        if(!m&&w.length<=2&&ti<T.length-1&&t.indexOf(w)===0&&W[wi+1]&&tokMatch(W[wi+1],T[ti+1]||""))m=.8; /* d luna, m eva, ms ame */
+        if(m){used[wi]=1;sc+=m;if(t===base||tokMatch(w,base))hitBase=true}})});
+      if(c.nick){var nk=CL(c.nick);if(nk.length>3&&(" "+W.join(" ")+" ").indexOf(" "+nk+" ")>-1){sc+=2;hitBase=true}}
+      if(!hitBase)return;sc-= (T.length-Math.floor(sc))*.05; /* a igual acierto, gana el nombre más corto */
+      out.push([c,sc]);if(sc>best)best=sc});
+    return out.filter(function(x){return x[1]>=best-.3}).sort(function(a,b){return b[1]-a[1]||(b[0].r-a[0].r)}).map(function(x){return x[0]})}
+
+  /* ---------- intención sobre un personaje ---------- */
   function intent(nq){
-    if(/gema|joya/.test(nq))return"gem";if(/tier|ranking|rango|que tan bueno|es bueno/.test(nq))return"tier";
-    if(/stat|estadistic|ataque base|cuanta vida|cuanto ataque|velocidad base/.test(nq))return"stats";
+    if(/gema|joya/.test(nq))return"gem";
+    if(/vale la pena|conviene|tirar|tiro|sacar|pullear|invocar|lo saco|la saco/.test(nq))return"pull";
+    if(/tier|ranking|rango|que tan bueno|que tan buena|es bueno|es buena|sirve/.test(nq))return"tier";
+    if(/skill|habilidad|kit|que hace|como funciona|pasiva/.test(nq))return"skill";
     if(/subestad|substat|sub stat|prioridad/.test(nq))return"subs";
+    if(/stat|estadistic|ataque base|cuanta vida|cuanto ataque|velocidad base/.test(nq))return"stats";
     if(/\bset\b|armadura|conjunto/.test(nq))return"set";
     if(/\barma\b|armas|accesorio|talisman|amuleto/.test(nq))return"gear";
-    if(/build|equipo|equipar|armar|como lo armo|que le pongo|que le puedo poner/.test(nq))return"build";
-    if(/quien es|que es|elemento|clase|rol|info|cuentame/.test(nq))return"info";return""}
+    if(/build|equip|armar|como lo armo|como la armo|que le pongo|que le puedo poner/.test(nq))return"build";
+    if(/quien es|elemento|clase|\brol\b|info|cuentame|ficha/.test(nq))return"info";return""}
   function B(c){var R=FS().rich(),l=R&&R.b[c.id];return l&&l[Math.min(S.build,l.length-1)]}
-  function gems(c,b){var P=FS().plan(c,b),GM=FS().gm;if(!P)return "Para la build "+b.n+" de "+c.n+" no veo una gema clara según sus subestadísticas ("+(b.sx||"—")+"). Puedes anotarla en gemas.js.";
+  function verdict(c){var a=rkv(c.rk),b=rkv(c.rp),m=Math.max(a,b);
+    return m>=5?"✅ Sí, vale la pena: es tier "+(a>=5?"S en PvE":"")+(a>=5&&b>=5?" y ":"")+(b>=5?"S en PvP":"")+"."
+      :m>=4?"👍 Es buena (A). Conviene si te falta un "+N(c.c)+" de "+N(c.e)+" o te gusta; si no, guarda para alguien S."
+      :"🤔 No es prioridad (PvE "+c.rk+" · PvP "+c.rp+"). Mejor guarda los recursos para una unidad S."}
+  function gems(c,b){var P=FS().plan(c,b),GM=FS().gm;if(!P)return "Para la build "+b.n+" de "+full(c)+" no veo una gema clara según sus subestadísticas ("+(b.sx||"—")+").";
     function lst(arr){var cnt={},ord=[];arr.forEach(function(k){if(!cnt[k]){cnt[k]=0;ord.push(k)}cnt[k]++});return ord.map(function(k){return "   🔹 "+cnt[k]+"× "+GM[k][0]}).join("\n")}
-    return "💎 "+(P.manual?"Gemas recomendadas":"Gemas que le pondría")+" a "+c.n+" (build "+b.n+"). Son 6 por arma especial y 6 por cada talismán:\n⚔️ Arma especial:\n"+lst(P.arma)+"\n🔮 Talismán:\n"+lst(P.tal)+"\n⭐ Usa Fase 6 si la tienes. "+(P.manual?"Lista definida por ti.":"💡 Es una sugerencia mía según sus subestadísticas ("+(b.sx||"").replace(/>/g," > ")+"), no un dato oficial.")+" En su ficha, sección Equipo recomendado, las ves con iconos."}
-  function reply(c,it,q){var R=FS().rich(),F=R&&R.full[c.id],b=B(c),head="";
-    if(!it)return {t:"¿Qué quieres saber de "+label(c)+"? 😊",chips:["💎 Gemas","🛠️ Build","📈 Stats","🏆 Tier","ℹ️ Info"]};
-    if(it==="info")return {t:"ℹ️ "+label(c)+"\n"+EM(c.e)+" "+c.e+" · "+CM(c.c)+" "+c.c+" · ⭐ "+c.r+" · 🔗 Cadena: "+c.ch+(c.ro?" · Rol: "+c.ro.toUpperCase():""),chips:["🛠️ Build","💎 Gemas","📈 Stats","🏆 Tier"]};
-    if(it==="tier")return {t:"🏆 "+c.n+": Tier PvE "+c.rk+" · Tier PvP "+c.rp,chips:["🛠️ Build","💎 Gemas","📈 Stats"]};
-    if(it==="stats"&&F&&F.st){var s=F.st.s;return {t:"📈 "+c.n+" nivel "+F.st.lv+", sin equipo:\n⚔️ ATK "+s.ATK+" · 🛡️ DEF "+s.DEF+" · ❤️ HP "+s.HP+" · ⚡ VEL "+s.SPD+"\n🎯 CRIT "+s.CHC+"% / 💥 "+s.CHD+"% · ✨ EFF "+s.EFF+" · 🧱 RES "+s.RES,chips:["🛠️ Build","💎 Gemas","🏆 Tier"]}}
-    if(!b)return {t:"Todavía no tengo build recomendada para "+c.n+" 🙈."};
-    var bs=R.b[c.id];var set=(b.s[0]||[]).map(function(p){var e=b.se.filter(function(z){return z.id===p.id})[0];return (e?e.n:p.id)+" ("+p.c+")"}).join(" + ");
-    if(it==="gem")return {t:gems(c,b),chips:bs.length>1?["🔁 Otra build","🛠️ Build","📈 Stats"]:["🛠️ Build","📈 Stats","🏆 Tier"]};
-    if(it==="subs")return {t:"📊 Subestadísticas prioritarias de "+c.n+" (build "+b.n+"):\n"+(b.sx||"—").replace(/>/g," > "),chips:["💎 Gemas","🛠️ Build"]};
-    if(it==="set")return {t:"🛡️ Set recomendado para "+c.n+" (build "+b.n+"): "+(set||"—"),chips:["🛠️ Build","💎 Gemas"]};
-    if(it==="gear")return {t:"🛠️ Equipo de "+c.n+" (build "+b.n+"):\n⚔️ Arma: "+(b.w||[]).map(nm).join(" / ")+"\n💍 Accesorio: "+(b.a||[]).map(nm).join(" / ")+"\n🔮 Talismanes: "+(b.t||[]).map(nm).join(", "),chips:["🛡️ Set","💎 Gemas","📈 Stats"]};
-    return {t:"🛠️ "+c.n+" — build "+b.n+(bs.length>1?" (hay "+bs.length+": "+bs.map(function(x){return x.n}).join(", ")+")":"")+":\n⚔️ Arma: "+(b.w||[]).map(nm).join(" / ")+"\n💍 Accesorio: "+(b.a||[]).map(nm).join(" / ")+"\n🛡️ Set: "+(set||"—")+"\n📊 Subestadísticas: "+(b.sx||"—").replace(/>/g," > "),chips:["💎 Gemas","📈 Stats","🏆 Tier"]}}
-  function answer(q){var nq=N(q).replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(),it=intent(nq);
-    if(S.pend){var opts=S.pend.opts,n=parseInt(nq,10),pick=null;if(n>=1&&n<=opts.length)pick=opts[n-1];else opts.forEach(function(c){if(!pick&&nq&&N(label(c)).indexOf(nq)>-1)pick=c});
-      if(pick){var pi=S.pend.it||it;S.pend=null;S.hero=pick;S.build=0;return reply(pick,pi,q)}S.pend=null}
-    if(/^(hola|buenas|hey|ola|holi)/.test(nq))return {t:"¡Hola! 👋 Dime un héroe y qué quieres saber: gemas, build, stats, tier… Por ejemplo «qué gemas le pongo a Rin».",chips:["🎁 Códigos","💎 Gemas de Rin","🛠️ Build de Dianne"]};
-    if(/gracias|genial|listo|ok$/.test(nq)&&!it)return {t:"¡De nada! 😊 Si quieres, pregúntame por otro héroe."};
-    if(/codigo|cupon|promo/.test(nq)){var now=new Date(),live=FS().codes().filter(function(x){return new Date(x[2]+"T23:59:59Z")>=now});return {t:live.length?"🎁 Códigos activos:\n"+live.map(function(x){return "🎟️ "+x[0]+" — "+x[1]+" (vence "+x[2]+")"}).join("\n"):"Ahora no hay códigos activos 😕."}}
-    if(/otra build/.test(nq)&&S.hero){var l=FS().rich().b[S.hero.id]||[];S.build=(S.build+1)%Math.max(l.length,1);var r=reply(S.hero,it||"gem",q);r.t="(Build "+(B(S.hero)||{}).n+")\n"+r.t;return r}
-    var f=findAll(q);
-    if(f.length>1){S.pend={opts:f.slice(0,6),it:it};return {t:"Tengo varios héroes con ese nombre 👥, ¿cuál quieres?\n"+f.slice(0,6).map(function(c,i){return (i+1)+". "+label(c)+" ("+c.e+" · "+c.c+")"}).join("\n"),chips:f.slice(0,6).map(function(c,i){return String(i+1)})}}
-    if(f.length===1){if(S.hero!==f[0])S.build=0;S.hero=f[0]}
-    if(!S.hero)return {t:"Mmm, no te entendí bien 🤔. Dime un héroe y qué quieres saber, por ejemplo «gemas de Rin», «build de Akari» o «códigos».",chips:["🎁 Códigos","💎 Gemas de Rin","🛠️ Build de Dianne"]};
-    return reply(S.hero,it,q)}
+    return "💎 Gemas para "+full(c)+" (build "+b.n+"). Son 6 por arma especial y 6 por cada talismán:\n⚔️ Arma especial:\n"+lst(P.arma)+"\n🔮 Talismán:\n"+lst(P.tal)+"\n⭐ Usa Fase 6 si la tienes."+(P.manual?"":" 💡 Sugerencia según sus subestadísticas ("+(b.sx||"").replace(/>/g," > ")+").")}
+  function reply(c,it){var R=FS().rich(),F=R&&R.full[c.id],b=B(c),L=[ficha(c)];
+    if(!it)return {t:"¿Qué quieres saber de "+label(c)+"? 😊",chips:["🛠️ Build","💎 Gemas","🏆 Tier","🎲 ¿Vale la pena?","ℹ️ Info"],l:L};
+    if(it==="info")return {t:"ℹ️ "+label(c)+"\n"+EM(c.e)+" "+c.e+" · "+CM(c.c)+" "+c.c+" · "+"⭐".repeat(c.r||0)+" · 🔗 Cadena: "+c.ch+(c.ro?" · Rol: "+({dps:"daño",support:"apoyo",sustain:"aguante"}[c.ro]||c.ro):"")+"\n🏆 PvE "+(c.rk||"—")+" · PvP "+(c.rp||"—"),chips:["🛠️ Build","💎 Gemas","📈 Stats"],l:L};
+    if(it==="tier")return {t:"🏆 "+full(c)+": PvE "+(c.rk||"—")+" · PvP "+(c.rp||"—")+"\n"+verdict(c),chips:["🛠️ Build","💎 Gemas"],l:L.concat([["Ver tier list","tierlist.html"]])};
+    if(it==="pull")return {t:"🎲 ¿Vale la pena "+full(c)+"?\n"+verdict(c),chips:["🛠️ Build","🏆 Tier"],l:L};
+    if(it==="skill")return {t:"📖 El kit completo de "+full(c)+" (habilidades, explosión, cadena y equipo exclusivo) está en su ficha. Toca el botón para verlo.",chips:["🛠️ Build","💎 Gemas"],l:L};
+    if(it==="stats"&&F&&F.st){var s=F.st.s;return {t:"📈 "+full(c)+" nivel "+F.st.lv+", sin equipo:\n⚔️ ATK "+s.ATK+" · 🛡️ DEF "+s.DEF+" · ❤️ HP "+s.HP+" · ⚡ VEL "+s.SPD+"\n🎯 CRIT "+s.CHC+"% / 💥 "+s.CHD+"% · ✨ EFF "+s.EFF+" · 🧱 RES "+s.RES,chips:["🛠️ Build","💎 Gemas"],l:L}}
+    if(!b)return {t:"Todavía no tengo build recomendada para "+full(c)+" 🙈. En su ficha está lo que hay.",l:L};
+    var bs=R.b[c.id],set=(b.s[0]||[]).map(function(p){var e=b.se.filter(function(z){return z.id===p.id})[0];return (e?e.n:p.id)+" ("+p.c+")"}).join(" + "),
+        more=bs.length>1?["🔁 Otra build"]:[];
+    if(it==="gem")return {t:gems(c,b),chips:more.concat(["🛠️ Build","📈 Stats"]),l:L};
+    if(it==="subs")return {t:"📊 Subestadísticas de "+full(c)+" (build "+b.n+"):\n"+(b.sx||"—").replace(/>/g," > "),chips:["💎 Gemas","🛠️ Build"],l:L};
+    if(it==="set")return {t:"🛡️ Set para "+full(c)+" (build "+b.n+"): "+(set||"—"),chips:more.concat(["🛠️ Build","💎 Gemas"]),l:L};
+    if(it==="gear")return {t:"🛠️ Equipo de "+full(c)+" (build "+b.n+"):\n⚔️ Arma: "+(b.w||[]).map(nm).join(" / ")+"\n💍 Accesorio: "+(b.a||[]).map(nm).join(" / ")+"\n🔮 Talismanes: "+(b.t||[]).map(nm).join(", "),chips:["🛡️ Set","💎 Gemas"],l:L};
+    return {t:"🛠️ "+full(c)+" — build "+b.n+(bs.length>1?" (tiene "+bs.length+": "+bs.map(function(x){return x.n}).join(", ")+")":"")+":\n⚔️ Arma: "+(b.w||[]).map(nm).join(" / ")+"\n💍 Accesorio: "+(b.a||[]).map(nm).join(" / ")+"\n🛡️ Set: "+(set||"—")+"\n📊 Subestadísticas: "+(b.sx||"—").replace(/>/g," > "),chips:more.concat(["💎 Gemas","📈 Stats","🏆 Tier"]),l:L}}
+
+  /* ---------- respuestas generales ---------- */
+  function codes(){var now=new Date(),live=FS().codes().filter(function(x){return new Date(x[2]+"T23:59:59Z")>=now});
+    return {t:live.length?"🎁 Códigos activos ("+live.length+"):\n"+live.map(function(x){return "🎟️ "+x[0]+" — "+x[1]+" ("+left(x[2])+")"}).join("\n")+"\nSe canjean en Ajustes → Cupón dentro del juego.":"Ahora no hay códigos activos 😕. Te aviso en la página apenas salga uno.",l:[["Ir a Códigos","codigos.html"]]}}
+  function events(){var E=(D().EVENTS||[]).filter(function(e){return days(e[2])>0}).sort(function(a,b){return a[2]<b[2]?-1:1});
+    return {t:E.length?"📅 Eventos activos, del que cierra antes:\n"+E.slice(0,8).map(function(e){return "• "+e[0]+" — "+left(e[2])+(e[1]?"\n   "+e[1]:"")}).join("\n"):"No veo eventos activos ahora.",chips:["🎰 Banners","⚔️ Desafío conjunto","🎁 Códigos"],l:[["Ver todos los eventos","eventos.html"]]}}
+  function banners(){var C=FS().chars(),B=(D().BAN||[]).filter(function(b){return days(b.end)>=0});
+    if(!B.length)return {t:"No veo banners activos ahora."};
+    return {t:"🎰 Banners activos:\n"+B.map(function(b){var c=C.filter(function(x){return x.id===b.id})[0];return "• "+(c?full(c):b.name)+" — "+left(b.end)+(c?"\n   "+verdict(c):"")}).join("\n"),chips:B.slice(0,3).map(function(b){var c=C.filter(function(x){return x.id===b.id})[0];return "¿Vale la pena "+(c?full(c):b.name)+"?"}),l:[["Ver eventos","eventos.html"]]}}
+  function jc(){var J=(D().JC||[]).filter(function(j){return days(j.end)>0}).sort(function(a,b){return a.start<b.start?-1:1});
+    if(!J.length)return {t:"No hay Desafío Conjunto programado por ahora."};
+    return {t:"⚔️ Desafío Conjunto:\n"+J.map(function(j){var on=new Date(j.start)<=new Date();return "• "+j.n+(on?" — activo, "+left(j.end):" — empieza el "+new Date(j.start).toLocaleDateString("es",{day:"numeric",month:"short"}))+(j.bonus&&j.bonus.length?"\n   Bono: "+j.bonus.join(", "):"")}).join("\n"),l:[["Ver eventos","eventos.html"]]}}
+  var ELW={fuego:"Fuego",agua:"Agua",tierra:"Tierra",luz:"Luz",oscuridad:"Oscuridad",oscuro:"Oscuridad",oscura:"Oscuridad",fire:"Fuego",water:"Agua",earth:"Tierra",light:"Luz",dark:"Oscuridad"};
+  var CLW={atacante:"Atacante",atacantes:"Atacante",striker:"Atacante",defensor:"Defensor",defensores:"Defensor",tanque:"Defensor",tanques:"Defensor",tank:"Defensor",sanador:"Sanador",sanadores:"Sanador",healer:"Sanador",curador:"Sanador",heal:"Sanador",mago:"Mago",magos:"Mago",maga:"Mago",ranger:"Ranger",rangers:"Ranger",arquero:"Ranger",tirador:"Ranger"};
+  var ROW={dps:"dps",danos:"dps",dano:"dps",apoyo:"support",support:"support",soporte:"support",buffer:"support"};
+  function top(nq,base){var o=base?Object.assign({},base):{m:"pve"},W=nq.split(" ");
+    if(/pvp|arena|rta/.test(nq))o.m="pvp";else if(/pve|jefe|historia|torre/.test(nq))o.m="pve";
+    W.forEach(function(w){if(ELW[w])o.e=ELW[w];if(CLW[w])o.c=CLW[w];if(ROW[w])o.ro=ROW[w]});
+    var k=o.m==="pvp"?"rp":"rk",L=FS().chars().filter(function(c){return (!o.e||c.e===o.e)&&(!o.c||c.c===o.c)&&(!o.ro||c.ro===o.ro)&&c[k]})
+      .sort(function(a,b){return rkv(b[k])-rkv(a[k])||rkv(o.m==="pvp"?b.rk:b.rp)-rkv(o.m==="pvp"?a.rk:a.rp)||b.r-a.r});
+    if(L.filter(function(c){return rkv(c[k])>=3}).length>=3)L=L.filter(function(c){return rkv(c[k])>=3});L=L.slice(0,8);
+    S.top=o;var ttl="🏆 Top "+o.m.toUpperCase()+(o.c?" · "+o.c:"")+(o.ro?" · "+({dps:"daño",support:"apoyo"}[o.ro]):"")+(o.e?" · "+o.e:"");
+    if(!L.length)return {t:ttl+": no encontré personajes con ese filtro."};
+    return {t:ttl+":\n"+L.map(function(c,i){return (i+1)+". "+EM(c.e)+" "+full(c)+" — "+c[k]+" ("+c.c+", "+c.r+"★)"}).join("\n")+"\nPregúntame por cualquiera para ver su build.",
+      chips:[o.m==="pvp"?"Y en PvE":"Y en PvP"].concat(o.e?[]:["Mejores de Luz","Mejores de Fuego"]).concat(o.c?[]:["Mejores sanadores"]),l:[["Ver tier list completa","tierlist.html"]]}}
+  function compare(a,b){var sa=rkv(a.rk)+rkv(a.rp)*.8,sb=rkv(b.rk)+rkv(b.rp)*.8,w=sa===sb?null:sa>sb?a:b;
+    return {t:"⚖️ "+full(a)+" vs "+full(b)+"\n"+EM(a.e)+" "+full(a)+": PvE "+(a.rk||"—")+" · PvP "+(a.rp||"—")+" ("+a.c+")\n"+EM(b.e)+" "+full(b)+": PvE "+(b.rk||"—")+" · PvP "+(b.rp||"—")+" ("+b.c+")\n"+
+      (w?"👉 En general "+full(w)+" rinde más"+(rkv(a.rk)!==rkv(b.rk)&&rkv(a.rp)!==rkv(b.rp)&&(rkv(a.rk)>rkv(b.rk))!==(rkv(a.rp)>rkv(b.rp))?", aunque cada uno destaca en un modo distinto.":"."):"👉 Están parejos; elige según el elemento y la clase que le falte a tu equipo."),
+      l:[ficha(a),ficha(b)]}}
+  var BST={mundial:1,jefe:1,unidad:1,control:1,evita:1};
+  function bossFind(nq){var R=(D().BOSS||{}),hit=null;["raid","wb"].forEach(function(k){(R[k]||[]).forEach(function(b){var t=CL(b.n).split(" ").filter(function(x){return x.length>3&&!STOP[x]&&!BST[x]});if(t.some(function(x){return nq.split(" ").some(function(w){return tokMatch(w,x)})}))hit={b:b,k:k}})});return hit}
+  function bossLatest(k){var L=((D().BOSS||{})[k]||[]).slice().sort(function(a,b){return a.last<b.last?1:-1});return L[0]&&{b:L[0],k:k}}
+  function boss(h){var b=h.b,P=(b.parts||[]).slice(0,3).map(function(p){var t=(p.teams||[]).slice().sort(function(x,y){return y.s.length-x.s.length})[0];return "• "+p.t+(t?": "+t.s.map(function(s){return s[0]}).join(", "):(p.rec||[]).length?": "+p.rec.slice(0,3).map(function(r){return r.c[0]}).join(", "):"")}).join("\n");
+    return {t:"🐉 "+(h.k==="raid"?"Raid de gremio":"Jefe Mundial")+": "+b.n+"\nEquipos sugeridos (el primer nombre de cada puesto; hay alternativas en la página):\n"+P,chips:[h.k==="raid"?"Jefe mundial":"Raid de gremio"],l:[["Ver equipos completos","jefes.html"]]}}
+  var SHW={gremio:"guild",guild:"guild",conjunto:"joint",desafio:"joint",amistad:"friend",amigo:"friend",arena:"arena",medalla:"arena",estrella:"stars",memoria:"stars",mundial:"worldboss",encuesta:"survey"};
+  function shop(nq){var sh=D().SHOPS||{},k=null;nq.split(" ").forEach(function(w){if(SHW[w])k=SHW[w]});
+    if(!k)return {t:"🛒 ¿Qué tienda? Tengo: Gremio, Desafío Conjunto, Amistad, Arena, Memoria Estrella, Jefe Mundial y Encuesta.",chips:["Tienda de gremio","Tienda de arena","Tienda de memoria estrella"],l:[["Ver tiendas","tiendas.html"]]};
+    var s=(sh.shops||[]).filter(function(x){return x.k===k})[0];if(!s)return {t:"No tengo datos de esa tienda.",l:[["Ver tiendas","tiendas.html"]]};
+    var A=s.e.filter(function(e){return e.pr==="S"||e.pr==="A"}),Bx=s.e.filter(function(e){return e.pr==="B"});
+    return {t:"🛒 Tienda ("+s.cur+"), lo primero que conviene comprar:\n"+A.slice(0,8).map(function(e){return "⭐ "+e.n+" — "+e.cost+(e.lim&&e.lim.count?" (×"+e.lim.count+" "+({daily:"al día",weekly:"a la semana",monthly:"al mes"}[e.lim.period]||"")+")":"")}).join("\n")+(Bx.length?"\nSi te sobra: "+Bx.slice(0,4).map(function(e){return e.n}).join(", "):""),l:[["Ver todas las tiendas","tiendas.html"]]}}
+  function news(){var RS=window.RESUMENES||{},A=(window.AUTO&&window.AUTO.news)||[],P=[];
+    A.forEach(function(n){if(n.k==="video")return;var es=RS[n.t];P.push([n.f,es?(typeof es==="string"?n.t:es[0]):n.t])});
+    var EN={};A.forEach(function(n){EN[n.t]=1});
+    (window.NEWS||[]).forEach(function(n){if(!EN[n.t])P.push([n.f,n.t])});P.sort(function(a,b){return a[0]<b[0]?1:-1});
+    var seen={};P=P.filter(function(p){p[1]=p[1].replace(/^\[[^\]]*\]\s*/,"");var k=CL(p[1]);if(seen[k])return false;return seen[k]=1});
+    return {t:P.length?"📰 Lo último:\n"+P.slice(0,5).map(function(p){return "• "+p[1]+" ("+p[0].slice(8,10)+"/"+p[0].slice(5,7)+")"}).join("\n"):"No tengo noticias cargadas.",l:[["Ver noticias","noticias.html"]]}}
+  var HELP={t:"Puedo ayudarte con:\n🛠️ Builds, gemas, sets y stats de cada personaje («build de Demiurge Luna», «gemas de d luna»)\n🏆 Tiers y tops («mejores sanadores pvp», «top de luz»)\n⚖️ Comparar («Rin o Dianne»)\n🎰 Banners y si vale la pena tirar\n📅 Eventos, desafío conjunto y códigos\n🐉 Equipos para raid y jefe mundial\n🛒 Qué comprar en cada tienda\n📰 Últimas noticias",chips:["🎁 Códigos","📅 Eventos","🎰 Banners","🏆 Top PvE"]};
+
+  function answer(q){var nq=CL(q.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu," ")),it=intent(nq);
+    if(!nq)return HELP;
+    if(S.pend){var opts=S.pend.opts,n=parseInt(nq,10),pick=null;if(n>=1&&n<=opts.length)pick=opts[n-1];else opts.forEach(function(c){if(!pick&&(CL(label(c)).indexOf(nq)>-1||CL(full(c))===nq))pick=c});
+      if(pick){var pi=S.pend.it||it;S.pend=null;S.hero=pick;S.build=0;return reply(pick,pi)}S.pend=null}
+    if(/^(hola|buenas|hey|ola|holi|wena|buen dia|buenos dias|buenas tardes|buenas noches)\b/.test(nq)&&nq.split(" ").length<=3)return {t:"¡Hola! 👋 ¿En qué te ayudo? Pregúntame por un personaje, los eventos, los códigos o qué comprar.",chips:HELP.chips};
+    if(/^(gracias|grax|genial|perfecto|ok|oki|listo|vale|buena|bacan|wena)\b/.test(nq)&&nq.split(" ").length<=3)return {t:"¡De nada! 😊 Si necesitas algo más, aquí estoy."};
+    if(/ayuda|que puedes|que sabes|como funcionas|que haces|comandos/.test(nq))return HELP;
+    if(/codigo|cupon|promo|canje/.test(nq))return codes();
+    if(/otra build/.test(nq)&&S.hero){var l=FS().rich().b[S.hero.id]||[];S.build=(S.build+1)%Math.max(l.length,1);return reply(S.hero,it||"build")}
+    if(/^y en (pvp|pve)/.test(nq)&&S.top)return top(nq,S.top);
+    /* comparar: "rin o dianne", "luna vs eva" */
+    var parts=nq.split(/ vs | versus | o | contra /);
+    if(parts.length===2){var a=findAll(parts[0]),b=findAll(parts[1]);function bst(l){return l.slice().sort(function(x,y){return (rkv(y.rk)+rkv(y.rp))-(rkv(x.rk)+rkv(x.rp))})[0]}
+      if(a.length&&b.length){var ca=bst(a),cb=bst(b);if(ca!==cb){var r=compare(ca,cb);if(a.length>1||b.length>1)r.t+="\n(Tomé la versión mejor rankeada; si era otra, escribe el nombre completo.)";return r}}}
+    var f=findAll(nq),bh=bossFind(nq);
+    if(/banner|gacha|que tiro|a quien tiro|que saco|a quien saco|a quien le tiro/.test(nq)&&!f.length)return banners();
+    if(/desafio conjunto|\bjc\b|joint/.test(nq))return jc();
+    if(/tienda|que compro|que comprar|shop/.test(nq))return shop(nq);
+    if(/jefe mundial|world boss|\bwb\b/.test(nq))return boss(bh&&bh.k==="wb"?bh:bossLatest("wb"));
+    if(/raid/.test(nq))return boss(bh&&bh.k==="raid"?bh:bossLatest("raid"));
+    if(bh&&(!f.length||/jefe|boss/.test(nq)))return boss(bh);
+    if(/\bjefes?\b|\bboss\b/.test(nq)&&!f.length)return boss(bossLatest("raid"));
+    if(/noticia|novedad|actualizacion|mantenimiento|parche|update|que hay de nuevo/.test(nq))return news();
+    if(/evento|que hay|que cierra|termina pronto|esta semana|liga/.test(nq)&&!f.length)return events();
+    if(/diari|que hago hoy|tareas|semanal/.test(nq)&&!f.length)return {t:/semanal/.test(nq)?"📆 La lista semanal (lo que conviene antes del reinicio del lunes) está en Cada semana, con casillas que se reinician solas.":"✅ Tus tareas del día están en Cada día: estamina, arena, jefes, tiendas y más, con progreso que se reinicia solo.",l:[["Cada día","cada-dia.html"],["Cada semana","cada-semana.html"]]};
+    if(/armar equipo|arma un equipo|armame|equipo con|formacion/.test(nq)&&f.length<1)return {t:"🧩 En Armar equipo eliges 4 personajes y te dice qué le falta: sanador, tanque, orden de cadena y elementos.",l:[["Armar equipo","armar-equipo.html"]]};
+    if(!f.length&&(/mejor|mejores|top|recomiend|quien es bueno|quienes son buenos|\bmeta\b|ranking/.test(nq)||/^(y )?(de )?(fuego|agua|tierra|luz|oscuridad|sanador|sanadores|tanque|defensor|mago|ranger|atacante)s?$/.test(nq)))return top(nq,S.top&&/^y /.test(nq)?S.top:null);
+    if(f.length>1){S.pend={opts:f.slice(0,6),it:it};return {t:"Hay varios con ese nombre 👥, ¿cuál?\n"+f.slice(0,6).map(function(c,i){return (i+1)+". "+label(c)+" ("+c.e+" · "+c.c+")"}).join("\n"),chips:f.slice(0,6).map(function(c){return full(c)})}}
+    if(f.length===1){if(S.hero!==f[0])S.build=0;S.hero=f[0];return reply(f[0],it)}
+    if(S.hero&&it)return reply(S.hero,it);
+    return {t:"Mmm, no te entendí 🤔. Prueba con algo como «build de Demiurge Luna», «mejores sanadores pvp», «qué eventos hay» o «qué compro en la tienda de gremio».",chips:HELP.chips}}
+
   function build(){if(document.getElementById("cbot"))return;var d=document.createElement("div");d.id="cbot";
-    d.innerHTML='<button type="button" id="cb-t" aria-label="Abrir chat">💬</button><div id="cb-w" hidden><div id="cb-h">Asistente FuegoSur <button type="button" id="cb-x" aria-label="Cerrar">×</button></div><div id="cb-m"></div><div id="cb-c"></div><div id="cb-f"><input id="cb-i" placeholder="💬 Ej: qué gemas le pongo a Rin" autocomplete="off"><button type="button" id="cb-s">Enviar</button></div></div>';document.body.appendChild(d);
+    d.innerHTML='<button type="button" id="cb-t" aria-label="Abrir chat">💬</button><div id="cb-w" hidden><div id="cb-h">Asistente FuegoSur <button type="button" id="cb-x" aria-label="Cerrar">×</button></div><div id="cb-m"></div><div id="cb-c"></div><div id="cb-f"><input id="cb-i" placeholder="Ej: build de Demiurge Luna" autocomplete="off"><button type="button" id="cb-s">Enviar</button></div></div>';document.body.appendChild(d);
     var m=document.getElementById("cb-m"),i=document.getElementById("cb-i"),w=document.getElementById("cb-w"),cc=document.getElementById("cb-c");
-    function say(t,me){var p=document.createElement("div");p.className="cm "+(me?"me":"bot");p.textContent=t;m.appendChild(p);m.scrollTop=m.scrollHeight}
+    function say(t,me,links){var p=document.createElement("div");p.className="cm "+(me?"me":"bot");p.textContent=t;
+      (links||[]).forEach(function(l){var a=document.createElement("a");a.href=l[1];a.textContent=l[0]+" ›";a.className="cb-l";p.appendChild(a)});m.appendChild(p);m.scrollTop=m.scrollHeight}
     function chips(l){cc.innerHTML="";(l||[]).forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x;b.onclick=function(){ask(x)};cc.appendChild(b)})}
-    function ask(q){say(q,1);cc.innerHTML="";FS().load().then(function(){var r;try{r=answer(q)}catch(e){r={t:"Uy, tuve un problema con esa pregunta. ¿La puedes decir de otra forma?"}}say(r.t);chips(r.chips)},function(){say("No pude cargar los datos, intenta de nuevo.")})}
+    function ask(q){say(q,1);cc.innerHTML="";FS().load().then(function(){var r;try{r=answer(q)}catch(e){console.error(e);r={t:"Uy, tuve un problema con esa pregunta. ¿La puedes decir de otra forma?"}}say(r.t,0,r.l);chips(r.chips)},function(){say("No pude cargar los datos, intenta de nuevo.")})}
     function send(){var q=i.value.trim();if(!q)return;i.value="";ask(q)}
-    document.getElementById("cb-t").onclick=function(){w.hidden=!w.hidden;if(!m.children.length){say("¡Hola! 👋 Soy el asistente de la página 🤖. Dime un héroe y qué quieres saber (gemas, build, stats, tier) o pídeme los códigos.");chips(["🎁 Códigos","💎 Gemas de Rin","🛠️ Build de Dianne"])}i.focus()};
+    window.__FSbot={answer:answer,load:function(){return FS().load()}};
+    document.getElementById("cb-t").onclick=function(){w.hidden=!w.hidden;if(!m.children.length){say("¡Hola! 👋 Soy el asistente del gremio. Pregúntame por un personaje (build, gemas, tier, si vale la pena), los mejores por modo o elemento, eventos, banners, códigos, jefes o tiendas.");chips(HELP.chips)}i.focus()};
     document.getElementById("cb-x").onclick=function(){w.hidden=true};document.getElementById("cb-s").onclick=send;i.onkeydown=function(e){if(e.key==="Enter")send()}}
   if(document.readyState!=="loading")build();else document.addEventListener("DOMContentLoaded",build)
 })();

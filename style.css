@@ -768,7 +768,7 @@ button.xvid:hover .xplay{transform:scale(1.08)}button.xvid:focus-visible{outline
 .hvid-play .xplay{transform:scale(.8)}button.hvid-play:hover .xplay{transform:scale(.88)}button.hvid-play:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .hvid-tx h3{margin:6px 0 4px;font-size:19px}.hvid-tx p{margin:4px 0 0}
 @media (max-width:600px){.hvid{grid-template-columns:1fr;gap:10px}}
-.home .hhero{min-height:clamp(300px,38vw,460px)!important}
 .hvid{grid-template-columns:minmax(0,250px) 1fr}
-@media (max-width:760px){.home .hhero{min-height:340px!important;background-position:68% 30%!important}}
 @media (max-width:600px){.hvid{grid-template-columns:1fr}}
+#cbot .cb-l{display:block;width:max-content;max-width:100%;margin-top:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);font-weight:700;font-size:13px;text-decoration:none;white-space:normal}
+#cbot .cb-l:hover{background:color-mix(in srgb,var(--cyan) 14%,transparent)}
