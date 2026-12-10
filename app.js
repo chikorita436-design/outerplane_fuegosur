@@ -111,29 +111,47 @@
     return '<div class="card"><h3>'+esc(SHOPN[s.k]||s.k)+' <small>'+esc(s.cur)+'</small></h3><div class="shop">'+ent.map(function(x){var lim=x.lim?(x.lim.count+" "+(PER[x.lim.period]||x.lim.period)):"";
       return '<div class="si"><span class="rk" style="--r:var('+(PR[x.pr]||"--pC")+')">'+esc(x.pr||"-")+'</span><span>'+esc(x.n)+'</span><span class="cost">'+(x.cost!=null?esc(x.cost)+" c/u":"")+(lim?"<br>"+esc(lim):"")+'</span></div>'}).join("")+'</div></div>'}).join("");
 
-  /* personajes */
-  var fe={},fc={},fr={},fch={},fro={},onlyMine=false,onlyGuide=true;
-  $("fe").innerHTML=ELS.map(function(e){return '<button class="chip" data-v="'+e+'" aria-pressed="false" style="--c:var('+ELC[e]+')"><i></i>'+e+'</button>'}).join("");
-  $("fc").innerHTML=CLS.map(function(c){return '<button class="chip" data-v="'+c+'" aria-pressed="false">'+c+'</button>'}).join("");
-  if(HAS("fr"))$("fr").innerHTML=[3,2,1].map(function(r){return '<button class="chip star" data-v="'+r+'" aria-pressed="false" aria-label="'+r+' estrellas">'+"★".repeat(r)+'</button>'}).join("");
-  if(HAS("fch"))$("fch").innerHTML=["Inicio","Compañero","Finalizador"].map(function(v){return '<button class="chip" data-v="'+v+'" aria-pressed="false">'+v+'</button>'}).join("");
-  if(HAS("fro"))$("fro").innerHTML=[["dps","Daño"],["support","Apoyo"],["sustain","Aguante"]].map(function(v){return '<button class="chip" data-v="'+v[0]+'" aria-pressed="false">'+v[1]+'</button>'}).join("");
-  function chipGroup(id,st){$(id).addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;var v=b.getAttribute("data-v");st[v]=!st[v];b.setAttribute("aria-pressed",!!st[v]);renderRoster()})}
-  chipGroup("fe",fe);chipGroup("fc",fc);if(HAS("fr"))chipGroup("fr",fr);if(HAS("fch"))chipGroup("fch",fch);if(HAS("fro"))chipGroup("fro",fro);
-  if(HAS("freset"))$("freset").addEventListener("click",function(){[fe,fc,fr,fch,fro].forEach(function(o){for(var k in o)delete o[k]});document.querySelectorAll("#personajes .chips [data-v]").forEach(function(b){b.setAttribute("aria-pressed","false")});$("rq").value="";onlyMine=false;$("mine").setAttribute("aria-pressed","false");renderRoster()});
+  /* personajes (base de datos estilo Outerpedia; datos extra en fichas-extra.js) */
+  var XT=window.XTRA||{},F={fe:{},fc:{},fr:{},fch:{},fro:{},fsc:{},fsk:{},fg:{}},onlyMine=false,onlyGuide=false;
+  var SUBC={attacker:"Atacante",bruiser:"Bruiser",enchanter:"Encantador",phalanx:"Falange",reliever:"Aliviador",sage:"Sabio",sweeper:"Sweeper",tactician:"Táctico",vanguard:"Vanguard",wizard:"Mago"};
+  var GIFT={present_01:"Ciencia",present_02:"Lujo",present_03:"Herramienta mágica",present_04:"Artesanía",present_05:"Objeto natural",present_06:"Herramienta"};
+  var TAGI={free:"Free",collab:"Collab",premium:"Premium",seasonal:"Seasonal",festival:"Fes"};
+  function X(x,i){var r=XT[x.id];return r?r[i]:null}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  $("fe").innerHTML=ELS.map(function(e){return '<button class="chip" data-v="'+e+'" aria-pressed="false" title="'+e+'" style="--c:var('+ELC[e]+')"><i></i>'+e+'</button>'}).join("");
+  $("fc").innerHTML=CLS.map(function(c){return '<button class="chip" data-v="'+c+'" aria-pressed="false" title="'+c+'">'+c+'</button>'}).join("");
+  function mk(id,list){if(HAS(id))$(id).innerHTML=list.map(function(v){return '<button class="chip" data-v="'+v[0]+'" aria-pressed="false">'+(v[2]||"")+v[1]+'</button>'}).join("")}
+  mk("fr",[[3,"★★★"],[2,"★★"],[1,"★"]]);
+  mk("fch",[["Finalizador","Finalizador"],["Compañero","Compañero"],["Inicio","Inicio"]]);
+  mk("fro",[["dps","DPS"],["support","Soporte"],["sustain","Mantener"]]);
+  var scs={},gfs={};CHARS.forEach(function(x){var s=X(x,1),g=X(x,3);if(s)scs[s]=1;if(g)gfs[g]=1});
+  mk("fsc",Object.keys(scs).sort(function(a,b){return (SUBC[a]||a).localeCompare(SUBC[b]||b)}).map(function(s){return [s,SUBC[s]||cap(s),'<img src="img/ui/CM_Sub_Class_'+cap(s)+'.webp" alt="">']}));
+  mk("fsk",[["atk","ATK",'<img src="img/ui/CM_Stat_Icon_ATK.webp" alt="">'],["hp","HP",'<img src="img/ui/CM_Stat_Icon_HP.webp" alt="">'],["def","DEF",'<img src="img/ui/CM_Stat_Icon_DEF.webp" alt="">']]);
+  mk("fg",Object.keys(gfs).sort().map(function(g){return [g,GIFT[g]||g]}));
+  Object.keys(F).forEach(function(id){if(!HAS(id))return;$(id).addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;var v=b.getAttribute("data-v");F[id][v]=!F[id][v];b.setAttribute("aria-pressed",!!F[id][v]);renderRoster()})});
   function any(o){for(var k in o)if(o[k])return true;return false}
+  function nf(){var n=0;Object.keys(F).forEach(function(k){for(var v in F[k])if(F[k][v])n++});return n+(onlyMine?1:0)+(onlyGuide?1:0)+($("rq").value.trim()?1:0)}
+  if(HAS("freset"))$("freset").addEventListener("click",function(){Object.keys(F).forEach(function(k){F[k]={}});document.querySelectorAll("#personajes [data-v]").forEach(function(b){b.setAttribute("aria-pressed","false")});$("rq").value="";onlyMine=onlyGuide=false;$("mine").setAttribute("aria-pressed","false");$("guided").setAttribute("aria-pressed","false");renderRoster()});
   $("mine").addEventListener("click",function(){onlyMine=!onlyMine;this.setAttribute("aria-pressed",onlyMine);renderRoster()});
   $("guided").addEventListener("click",function(){onlyGuide=!onlyGuide;this.setAttribute("aria-pressed",onlyGuide);renderRoster()});
   $("rq").addEventListener("input",renderRoster);$("rsort").addEventListener("change",renderRoster);
+  if(HAS("rsortb"))$("rsortb").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;$("rsortb").querySelectorAll("[data-s]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});$("rsort").value=b.getAttribute("data-s");renderRoster()});
   function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+  var ELF={Fuego:"fire",Agua:"water",Tierra:"earth",Luz:"light",Oscuridad:"dark"};
   function renderRoster(){var q=norm($("rq").value);
-    var L=CHARS.filter(function(x){return(!q||norm(x.full+" "+x.n+" "+x.en+" "+x.nick).indexOf(q)>-1)&&(!any(fe)||fe[x.e])&&(!any(fc)||fc[x.c])&&(!any(fr)||fr[x.r])&&(!any(fch)||fch[x.ch])&&(!any(fro)||fro[x.ro])&&(!onlyMine||owned[x.id])&&(!onlyGuide||x.b.length)});
-    var so=HAS("rsort")?$("rsort").value:"r",TO={S:0,A:1,B:2,C:3,D:4,E:5};
-    L.sort(so==="n"?function(a,b){return a.full.localeCompare(b.full)}:so==="pve"?function(a,b){return (a.rk?TO[a.rk]:9)-(b.rk?TO[b.rk]:9)||a.full.localeCompare(b.full)}:so==="pvp"?function(a,b){return (a.rp?TO[a.rp]:9)-(b.rp?TO[b.rp]:9)||a.full.localeCompare(b.full)}:function(a,b){return b.r-a.r||a.full.localeCompare(b.full)});
-    var TBC={S:"#ff5d6c",A:"#f0a43a",B:"#e9d34a",C:"#5fd38a",D:"#5fb2ff",E:"#9a8cff"};function tb(x){var h="";if(x.rk)h+='<i style="--tbc:'+TBC[x.rk]+'">PvE '+x.rk+'</i>';if(x.rp)h+='<i style="--tbc:'+TBC[x.rp]+'">PvP '+x.rp+'</i>';return h?'<span class="tbadge">'+h+'</span>':""}
-    var mine=Object.keys(owned).filter(function(k){return owned[k]}).length;
-    $("char-count").textContent=L.length+" de "+CHARS.length+" · tienes "+mine;if(HAS("fres-n"))$("fres-n").textContent=L.length+" personajes"+(L.length!==CHARS.length?" de "+CHARS.length:"");
-    $("roster").innerHTML=L.length?L.map(function(x){return '<div class="hc'+(x.b.length?"":" nog")+'" role="button" tabindex="0" data-id="'+x.id+'" style="--c:var('+ELC[x.e]+')"><span class="el gel"><img src="img/el-'+({Fuego:"fire",Agua:"water",Tierra:"earth",Luz:"light",Oscuridad:"dark"}[x.e])+'.webp" alt="'+esc(x.e)+'"></span><button class="own" data-own="'+x.id+'" aria-pressed="'+!!owned[x.id]+'" aria-label="Lo tengo: '+esc(x.full)+'">✓</button>'+tb(x)+'<div class="ph"'+(x.p?' style="background-image:url(\''+x.p+'\')"':"")+'>'+(x.p?"":esc(x.full.slice(0,2)))+'</div><div class="cn">'+(function(){var pre=x.full!==x.n&&x.full.slice(-x.n.length-1)===" "+x.n?x.full.slice(0,-x.n.length).trim():"";return (pre?'<small>'+esc(pre)+'</small>':'')+'<b>'+esc(pre?x.n:x.full)+'</b>'})()+'</div></div>'}).join(""):'<div class="empty" style="grid-column:1/-1">No hay personajes con esos filtros.</div>'}
+    var L=CHARS.filter(function(x){return(!q||norm(x.full+" "+x.n+" "+x.en+" "+x.nick).indexOf(q)>-1)&&(!any(F.fe)||F.fe[x.e])&&(!any(F.fc)||F.fc[x.c])&&(!any(F.fr)||F.fr[x.r])&&(!any(F.fch)||F.fch[x.ch])&&(!any(F.fro)||F.fro[x.ro])&&(!any(F.fsc)||F.fsc[X(x,1)])&&(!any(F.fsk)||F.fsk[X(x,2)||"atk"])&&(!any(F.fg)||F.fg[X(x,3)])&&(!onlyMine||owned[x.id])&&(!onlyGuide||x.b.length)});
+    var so=HAS("rsort")?$("rsort").value:"n",TO={S:0,A:1,B:2,C:3,D:4,E:5};
+    L.sort(so==="rel"?function(a,b){return (X(b,4)||"").localeCompare(X(a,4)||"")||a.full.localeCompare(b.full)}:so==="pve"?function(a,b){return (a.rk?TO[a.rk]:9)-(b.rk?TO[b.rk]:9)||a.full.localeCompare(b.full)}:so==="pvp"?function(a,b){return (a.rp?TO[a.rp]:9)-(b.rp?TO[b.rp]:9)||a.full.localeCompare(b.full)}:so==="r"?function(a,b){return b.r-a.r||a.full.localeCompare(b.full)}:function(a,b){return a.full.localeCompare(b.full)});
+    var mine=Object.keys(owned).filter(function(k){return owned[k]}).length,n=nf();
+    $("char-count").textContent=L.length+" de "+CHARS.length+" · tienes "+mine;
+    if(HAS("fres-n"))$("fres-n").textContent=L.length+" personajes";
+    if(HAS("fres-h"))$("fres-h").textContent=n?(n===1?"1 filtro activo":n+" filtros activos"):"Sin filtros: elige un elemento o una clase para empezar.";
+    $("roster").innerHTML=L.length?L.map(function(x){var tg=X(x,0),pre=x.full!==x.n&&x.full.slice(-x.n.length-1)===" "+x.n?x.full.slice(0,-x.n.length).trim():"";
+      return '<div class="hc'+(x.b.length?"":" nog")+'" role="button" tabindex="0" data-id="'+x.id+'" style="--c:var('+ELC[x.e]+')">'+
+        (tg&&TAGI[tg]?'<img class="rtag" src="img/ui/CM_Recruit_Tag_'+TAGI[tg]+'.webp" alt="'+TAGI[tg]+'">':'')+
+        '<button class="own" data-own="'+x.id+'" aria-pressed="'+!!owned[x.id]+'" aria-label="Lo tengo: '+esc(x.full)+'">✓</button>'+
+        '<div class="ph"'+(x.p?' style="background-image:url(\''+x.p+'\')"':"")+'>'+(x.p?"":esc(x.full.slice(0,2)))+'</div>'+
+        '<div class="cn"><span>'+(pre?'<small>'+esc(pre)+'</small>':'')+'<b>'+esc(pre?x.n:x.full)+'</b></span><img class="cel" src="img/el-'+ELF[x.e]+'.webp" alt="'+esc(x.e)+'"></div></div>'}).join(""):'<div class="empty" style="grid-column:1/-1">No hay personajes con esos filtros.</div>'}
   if(HAS("roster"))renderRoster();
   $("roster").addEventListener("click",function(e){var o=e.target.closest("[data-own]");if(o){e.stopPropagation();var id=o.getAttribute("data-own");owned[id]=!owned[id];save("fs-owned",owned);renderRoster();return}
     var c=e.target.closest(".hc");if(c)openChar(c.getAttribute("data-id"))});

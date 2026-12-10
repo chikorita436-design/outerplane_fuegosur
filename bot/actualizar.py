@@ -222,6 +222,34 @@ def fondos():
     print("Fondos: catálogo actualizado,", sum(len(v) for v in c.values()), "imágenes.")
 
 
+def extra():
+    """Datos extra de cada personaje para los filtros (etiqueta de reclutamiento, subclase,
+    escalado de daño, regalo y fecha de lanzamiento) → fichas-extra.js."""
+    try:
+        gen = as_list(load("data/generated/characters.json"))
+        cur = load("data/curated/characters.json")
+        rel = load("data/generated/character-release.json")
+        dsc = load("data/generated/damage-scaling.json")
+    except Exception as e:
+        print("Extra: no se pudo leer (", e, ")"); return
+    order = ["collab", "seasonal", "premium", "free", "festival"]
+    out = {}
+    for c in gen:
+        cid = str(c["id"])
+        tags = list(c.get("tags") or []) + list((cur.get(cid) or {}).get("tags") or [])
+        tag = next((t for t in order if t in tags), None)
+        out[cid] = [tag, c.get("subClass"), (dsc.get(cid) or {}).get("attackStat", "atk"), c.get("gift"), rel.get(cid)]
+    path = os.path.join(ROOT, "fichas-extra.js")
+    txt = ("// Generado por el bot (bot/actualizar.py) desde Outerpedia. No editar a mano.\n"
+           "// [etiqueta, subclase, escalado, regalo, lanzamiento]\n"
+           "window.XTRA=" + json.dumps(out, separators=(",", ":"), sort_keys=True) + ";\n")
+    if os.path.exists(path) and open(path, encoding="utf-8").read() == txt:
+        print("Extra: sin cambios."); return
+    open(path, "w", encoding="utf-8").write(txt)
+    print("Extra: datos de", len(out), "personajes.")
+
+
 if __name__ == "__main__":
     main()
     fondos()
+    extra()
