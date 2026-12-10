@@ -106,7 +106,14 @@ def main():
     posts = as_list(posts.get("posts", posts)) if isinstance(posts, dict) else posts
     en = [p for p in posts if p.get("lang") == "en" and p.get("date", "") >= (today - datetime.timedelta(days=30)).isoformat()]
     en.sort(key=lambda p: p.get("date", ""), reverse=True)
-    news = [{"f": p["date"], "t": re.sub(r"\s+", " ", p["title"]).strip(), "d": "Aviso oficial (en inglés)"} for p in en[:8]]
+    def snippet(h):
+        t = re.sub(r"<[^>]+>", "\n", h or "")
+        t = re.sub(r"&[a-z#0-9]+;", " ", t)
+        t = re.sub(r"\s*\n\s*", " ", t).strip()
+        t = re.sub(r"^(Dear Masters,?)\s*", "", t)
+        return (t[:260] + "…") if len(t) > 260 else t
+    news = [{"f": p["date"], "t": re.sub(r"\s+", " ", p["title"]).strip(), "k": p.get("type", "notice"),
+             "d": snippet(p.get("content", ""))} for p in en[:12]]
 
     data = {"asOf": TODAY, "chars": new_chars, "tiers": tiers, "codes": codes, "banners": banners, "jc": jc, "news": news}
     body = json.dumps({k: v for k, v in data.items() if k != "asOf"}, ensure_ascii=False, sort_keys=True)

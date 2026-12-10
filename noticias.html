@@ -14,20 +14,32 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <div class="wrap">
-<header class="hero cut"><div style="position:relative;z-index:1"><div class="eyebrow">Gremio FuegoSur · Outerplane</div><h1>Noticias</h1><p><a class="back" href="index.html">← Inicio</a></p></div></header>
-<div class="srch"><input id="q" type="search" placeholder="Busca un personaje, evento, código o sección…" autocomplete="off" aria-label="Buscar en la guía"><div class="res" id="qres" role="listbox"></div></div><section id="noticias">
-<div class="card"><h3>Noticias oficiales <small>@outerplane en X</small></h3>
-<p class="lead">Lo que publica Outerplane en X. Si el cuadro no carga, ábrelo directo.</p>
-<p><a class="wa-btn" href="https://x.com/outerplane" target="_blank" rel="noopener">Abrir @outerplane en X</a></p>
-<div class="tl"><a class="twitter-timeline" data-theme="dark" data-height="640" data-lang="es" href="https://twitter.com/outerplane?ref_src=twsrc%5Etfw">Posts de @outerplane</a></div></div>
-<div class="card"><h3>Lo que cierra y lo que viene</h3><div id="nws"></div></div>
-<div class="card" id="mancard"><h3>Avisos del gremio</h3><div id="manual"></div></div>
+<div class="srch"><input id="q" type="search" placeholder="Busca un personaje, evento, código o sección…" autocomplete="off" aria-label="Buscar en la guía"><div class="res" id="qres" role="listbox"></div></div><section id="noticias" class="xpage">
+  <div class="xmain">
+    <div class="xprof">
+      <div class="xcover"></div>
+      <div class="xpbody">
+        <img class="xav" src="icon-192.png" alt="">
+        <a class="xfollow" href="https://x.com/outerplane" target="_blank" rel="noopener">Seguir a @outerplane en X</a>
+        <h2>Noticias de Outerplane</h2>
+        <p class="xhandle">Resumen en español de los avisos oficiales · hecho por el gremio FuegoSur</p>
+        <p class="xbio">Actualizaciones, mantenimientos, eventos y problemas conocidos, contados corto y en español. Para ver cada aviso completo, ábrelo en la cuenta oficial.</p>
+      </div>
+      <nav class="xtabs" id="xtabs" aria-label="Filtrar noticias"><button type="button" data-k="" aria-pressed="true">Todo</button><button type="button" data-k="update" aria-pressed="false">Actualizaciones</button><button type="button" data-k="notice" aria-pressed="false">Avisos</button><button type="button" data-k="event" aria-pressed="false">Eventos</button><button type="button" data-k="known-issue" aria-pressed="false">Problemas</button><button type="button" data-k="gremio" aria-pressed="false">Gremio</button></nav>
+    </div>
+    <div class="xfeed" id="xfeed"></div>
+  </div>
+  <aside class="xside">
+    <div class="card"><h3>Lo que cierra y lo que viene</h3><div id="nws"></div></div>
+    <div class="card" id="mancard" style="display:none"><h3>Avisos del gremio</h3><div id="manual"></div></div>
+    <details class="card xembed"><summary>Ver los posts originales de X</summary><div class="tl"><a class="twitter-timeline" data-theme="dark" data-height="620" data-lang="es" href="https://twitter.com/outerplane?ref_src=twsrc%5Etfw">Posts de @outerplane</a></div><p class="small">Si no carga, <a href="https://x.com/outerplane" target="_blank" rel="noopener">ábrelo directo en X</a>.</p></details>
+  </aside>
 </section>
-  <p class="foot">Guía hecha para el gremio <b>FuegoSur</b>. Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de <a href="https://outerpedia.com/" target="_blank" rel="noopener">Outerpedia</a> (datos al 3 de diciembre de 2026). Eventos y códigos según las notas oficiales y Outerpedia. Las fechas se muestran en la hora de tu dispositivo.</p>
+  <p class="foot">Guía hecha para el gremio <b>FuegoSur</b>. Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de <a href="https://outerpedia.com/" target="_blank" rel="noopener">Outerpedia</a> . Los avisos oficiales son de OUTERPLANE; los resúmenes en español son nuestros. Las fechas se muestran en la hora de tu dispositivo.</p>
 </div>
 
 
@@ -38,10 +50,11 @@
   <div class="dfoot"><button class="chip" id="downs" aria-pressed="false">✓ Lo tengo</button><span style="display:flex;gap:8px"><button class="ghost wa" id="dwa">Compartir por WhatsApp</button></span></div>
 </dialog>
 
-<script src="noticias-data.js?v=2"></script>
+<script src="noticias-data.js?v=3"></script>
+<script src="noticias-oficiales.js?v=2"></script>
 <script src="datos-auto.js?v=1"></script>
 <script src="app.js?v=23"></script>
-<script src="outer.js?v=4"></script>
+<script src="outer.js?v=6"></script>
 <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>

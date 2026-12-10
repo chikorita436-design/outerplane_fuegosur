@@ -7,8 +7,8 @@
   var page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
 
   /* ---------- barra superior fija en todas las páginas ---------- */
-  var LINKS=[["index.html","Inicio"],["personajes.html","Personajes"],["tierlist.html","Tier list"],["herramientas.html","Herramientas"],["eventos.html","Eventos"],["jefes.html","Jefes"],["codigos.html","Códigos"],["gremio.html","Gremio"]];
-  var ACT={"personaje.html":"personajes.html","armar-equipo.html":"herramientas.html","tiendas.html":"herramientas.html","cada-dia.html":"herramientas.html","cada-semana.html":"herramientas.html","consejos.html":"gremio.html","noticias.html":"index.html"};
+  var LINKS=[["index.html","Inicio"],["personajes.html","Personajes"],["tierlist.html","Tier list"],["herramientas.html","Herramientas"],["eventos.html","Eventos"],["noticias.html","Noticias"],["jefes.html","Jefes"],["codigos.html","Códigos"],["gremio.html","Gremio"]];
+  var ACT={"personaje.html":"personajes.html","armar-equipo.html":"herramientas.html","tiendas.html":"herramientas.html","cada-dia.html":"herramientas.html","cada-semana.html":"herramientas.html","consejos.html":"gremio.html"};
   var on=ACT[page]||page;
   var old=document.querySelector(".opnav");if(old)old.remove();
   var top=document.createElement("header");top.className="fsbar";
@@ -60,6 +60,25 @@
     $("tl-filt").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(b){var o={e:fe,c:fc,r:fr}[b.dataset.f];o[b.dataset.v]=!o[b.dataset.v];b.setAttribute("aria-pressed",!!o[b.dataset.v]);draw();return}
       if(e.target.id==="tl-clr"){fe={};fc={};fr={};q="";$("tl-q").value="";document.querySelectorAll("#tl-filt [data-f]").forEach(function(x){x.setAttribute("aria-pressed","false")});draw()}});
     $("tl-q").addEventListener("input",function(){q=nz(this.value.trim());draw()});
+    draw();
+  }
+
+  /* ---------- noticias: feed estilo red social ---------- */
+  if($("xfeed")){
+    var KT={update:["Actualización","#6fd6ff"],notice:["Aviso","#f0c46a"],event:["Evento","#ff6bd5"],"known-issue":["Problemas conocidos","#ff9b5e"],gremio:["Gremio FuegoSur","#47dca0"]};
+    var RS=window.RESUMENES||{},A=window.AUTO||{},P=[];
+    (A.news||[]).forEach(function(n){var es=RS[n.t];if(typeof es==="string")es=[n.t,es];P.push({f:n.f,k:n.k||"notice",t:es?es[0]:n.t,d:es?es[1]:n.d,es:!!es,src:"of"})});
+    (window.NEWS||[]).forEach(function(n){if((A.news||[]).some(function(a){return a.t===n.t}))return;P.push({f:n.f,k:"gremio",t:n.t,d:n.d||"",u:n.u,es:true,src:"g"})});
+    P.sort(function(a,b){return a.f<b.f?1:a.f>b.f?-1:0});
+    function ago(f){var d=Math.floor((Date.now()-new Date(f+"T12:00:00Z"))/864e5);return d<=0?"hoy":d===1?"hace 1 día":d<7?"hace "+d+" días":new Date(f+"T12:00:00Z").toLocaleDateString("es",{day:"numeric",month:"short"})}
+    var flt="";
+    function draw(){var L=P.filter(function(p){return !flt||p.k===flt});
+      $("xfeed").innerHTML=L.map(function(p){var k=KT[p.k]||KT.notice,of=p.src==="of";
+        var wa="https://api.whatsapp.com/send?text="+encodeURIComponent((p.es&&of?p.t+"\n\n"+p.d:p.t+(p.d?"\n\n"+p.d:""))+"\n\nVía Guía FuegoSur: "+location.origin+location.pathname);
+        return '<article class="xpost"><img class="xpav" src="'+(of?"img/nav-tier.webp":"icon-192.png")+'" alt=""><div class="xpc"><div class="xph"><b>'+(of?"OUTERPLANE · aviso oficial":"Gremio FuegoSur")+'</b><span>'+ago(p.f)+'</span><i class="xk" style="--k:'+k[1]+'">'+k[0]+'</i></div>'+
+          '<h3 class="xpt">'+esc(p.t)+'</h3><div class="xbub">'+esc(p.d)+(of&&!p.es?'<em>Texto original en inglés</em>':'')+'</div>'+
+          '<div class="xact">'+(of?'<a href="https://x.com/outerplane" target="_blank" rel="noopener">Ver en X</a>':(p.u?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener">Abrir enlace</a>':''))+'<a href="'+wa+'" target="_blank" rel="noopener">Compartir por WhatsApp</a></div></div></article>'}).join("")||'<p class="small" style="padding:20px">No hay noticias en esta categoría.</p>'}
+    $("xtabs").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;flt=b.dataset.k;$("xtabs").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()});
     draw();
   }
 
