@@ -926,3 +926,5 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 @media (max-width:900px){.cmain{grid-template-columns:minmax(0,1fr)}.cside{position:static;max-height:none}}
 @media (max-width:600px){#roster{grid-template-columns:repeat(3,minmax(0,1fr))}.ctop{padding:12px}.cgrp{width:100%}.csort{width:100%}}
 .wrap:has(#personajes.cdb2)>.hero{min-height:clamp(200px,20vw,260px)!important}
+
+#roster .hc.nog .ph{filter:none}
