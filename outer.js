@@ -65,19 +65,24 @@
 
   /* ---------- noticias: feed estilo red social ---------- */
   if($("xfeed")){
-    var KT={update:["Actualización","#6fd6ff"],notice:["Aviso","#f0c46a"],event:["Evento","#ff6bd5"],"known-issue":["Problemas conocidos","#ff9b5e"],gremio:["Gremio FuegoSur","#47dca0"]};
+    var KT={update:["Actualización","#6fd6ff"],notice:["Aviso","#f0c46a"],event:["Evento","#ff6bd5"],"known-issue":["Problemas conocidos","#ff9b5e"],gremio:["Gremio FuegoSur","#47dca0"],video:["Video","#ff4d6d"]};
     var RS=window.RESUMENES||{},A=window.AUTO||{},P=[];
-    (A.news||[]).forEach(function(n){var es=RS[n.t];if(typeof es==="string")es=[n.t,es];P.push({f:n.f,k:n.k||"notice",t:es?es[0]:n.t,d:es?es[1]:n.d,es:!!es,src:"of"})});
+    (A.news||[]).forEach(function(n){var es=RS[n.t];if(typeof es==="string")es=[n.t,es];P.push({f:n.f,k:n.k||"notice",t:es?es[0]:n.t,d:es?es[1]:n.d,es:!!es||n.k==="video",src:"of",i:n.i||[],y:n.y,u:n.u})});
     (window.NEWS||[]).forEach(function(n){if((A.news||[]).some(function(a){return a.t===n.t}))return;P.push({f:n.f,k:"gremio",t:n.t,d:n.d||"",u:n.u,es:true,src:"g"})});
     P.sort(function(a,b){return a.f<b.f?1:a.f>b.f?-1:0});
     function ago(f){var d=Math.floor((Date.now()-new Date(f+"T12:00:00Z"))/864e5);return d<=0?"hoy":d===1?"hace 1 día":d<7?"hace "+d+" días":new Date(f+"T12:00:00Z").toLocaleDateString("es",{day:"numeric",month:"short"})}
+    function med(p){
+      if(p.y)return '<button type="button" class="xvid" data-y="'+esc(p.y)+'" aria-label="Reproducir video" style="background-image:url(https://i.ytimg.com/vi/'+esc(p.y)+'/hqdefault.jpg)"><span class="xplay" aria-hidden="true"></span></button>';
+      var I=(p.i||[]).slice(0,4);if(!I.length)return "";
+      return '<div class="xmed n'+I.length+'">'+I.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(u)+'" alt="" onerror="var a=this.parentNode,m=a.parentNode;a.remove();if(!m.children.length)m.remove();else m.className=\'xmed n\'+m.children.length"></a>'}).join("")+'</div>'}
+    $("xfeed").addEventListener("click",function(e){var b=e.target.closest(".xvid");if(!b)return;var f=document.createElement("iframe");f.className="xvid";f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.y+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title="Video";b.replaceWith(f)});
     var flt="";
     function draw(){var L=P.filter(function(p){return !flt||p.k===flt});
       $("xfeed").innerHTML=L.map(function(p){var k=KT[p.k]||KT.notice,of=p.src==="of";
         var wa="https://api.whatsapp.com/send?text="+encodeURIComponent((p.es&&of?p.t+"\n\n"+p.d:p.t+(p.d?"\n\n"+p.d:""))+"\n\nVía Guía FuegoSur: "+location.origin+location.pathname);
-        return '<article class="xpost"><img class="xpav" src="'+(of?"img/nav-tier.webp":"icon-192.png")+'" alt=""><div class="xpc"><div class="xph"><b>'+(of?"OUTERPLANE · aviso oficial":"Gremio FuegoSur")+'</b><span>'+ago(p.f)+'</span><i class="xk" style="--k:'+k[1]+'">'+k[0]+'</i></div>'+
-          '<h3 class="xpt">'+esc(p.t)+'</h3><div class="xbub">'+esc(p.d)+(of&&!p.es?'<em>Texto original en inglés</em>':'')+'</div>'+
-          '<div class="xact">'+(of?'<a href="https://x.com/outerplane" target="_blank" rel="noopener">Ver en X</a>':(p.u?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener">Abrir enlace</a>':''))+'<a href="'+wa+'" target="_blank" rel="noopener">Compartir por WhatsApp</a></div></div></article>'}).join("")||'<p class="small" style="padding:20px">No hay noticias en esta categoría.</p>'}
+        return '<article class="xpost"><img class="xpav" src="'+(of?"img/nav-tier.webp":"icon-192.png")+'" alt=""><div class="xpc"><div class="xph"><b>'+(of?(p.y?"OUTERPLANE · video oficial":"OUTERPLANE · aviso oficial"):"Gremio FuegoSur")+'</b><span>'+ago(p.f)+'</span><i class="xk" style="--k:'+k[1]+'">'+k[0]+'</i></div>'+
+          '<h3 class="xpt">'+esc(p.t)+'</h3>'+(p.d?'<div class="xbub">'+esc(p.d)+(of&&!p.es?'<em>Texto original en inglés</em>':'')+'</div>':'')+med(p)+
+          '<div class="xact">'+(p.y?'<a href="https://www.youtube.com/watch?v='+esc(p.y)+'" target="_blank" rel="noopener">Ver en YouTube</a>':'')+(of&&p.u&&!p.y?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener">Leer aviso completo</a>':'')+(of?'<a href="https://x.com/outerplane" target="_blank" rel="noopener">Ver en X</a>':(p.u?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener">Abrir enlace</a>':''))+'<a href="'+wa+'" target="_blank" rel="noopener">Compartir por WhatsApp</a></div></div></article>'}).join("")||'<p class="small" style="padding:20px">No hay noticias en esta categoría.</p>'}
     $("xtabs").addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;flt=b.dataset.k;$("xtabs").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()});
     draw();
   }

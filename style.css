@@ -751,3 +751,14 @@ body.pg .fsbar{grid-column:1/-1;width:100%}
 .hero.art.sub .lead{color:#d9def5;text-shadow:0 1px 6px #000;max-width:56ch}
 .xcover{background-image:url(img/hero-noticias.webp)!important;background-position:center 35%!important;height:200px}
 @media (max-width:600px){.hero.art.sub{min-height:250px;background-position:65% 30%}.xcover{height:130px}}
+
+.xmed{display:grid;gap:3px;margin:10px 0 2px;border-radius:16px;overflow:hidden;border:1px solid var(--line2);max-width:560px}
+.xmed a{display:block;background:#0b0f22;min-height:0}
+.xmed img{display:block;width:100%;height:100%;object-fit:cover}
+.xmed.n1 img{height:auto;max-height:420px;object-fit:contain}
+.xmed.n2,.xmed.n4{grid-template-columns:1fr 1fr}.xmed.n2 a,.xmed.n4 a{aspect-ratio:16/10}
+.xmed.n3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:16/9}.xmed.n3 a:first-child{grid-row:1/3}
+.xvid{display:block;width:100%;max-width:560px;aspect-ratio:16/9;margin:10px 0 2px;border:1px solid var(--line2);border-radius:16px;background:#000 center/cover no-repeat;position:relative;cursor:pointer;padding:0}
+.xplay{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:#ff0033e6;box-shadow:0 4px 18px #000a;transition:transform .15s}
+.xplay::after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+button.xvid:hover .xplay{transform:scale(1.08)}button.xvid:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}

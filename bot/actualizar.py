@@ -112,8 +112,29 @@ def main():
         t = re.sub(r"\s*\n\s*", " ", t).strip()
         t = re.sub(r"^(Dear Masters,?)\s*", "", t)
         return (t[:260] + "…") if len(t) > 260 else t
-    news = [{"f": p["date"], "t": re.sub(r"\s+", " ", p["title"]).strip(), "k": p.get("type", "notice"),
-             "d": snippet(p.get("content", ""))} for p in en[:12]]
+    def media(h):
+        out = []
+        for m in re.findall(r'<img[^>]+src="([^"]+)"', h or "") + re.findall(r'href="(https?://[^"]+\.(?:png|jpe?g|webp))"', h or ""):
+            u = ("https://img.outerpedia.com" + m) if m.startswith("/images/") else m
+            if u.startswith("http") and u not in out:
+                out.append(u)
+        return out[:4]
+    news = []
+    for p in en[:12]:
+        n = {"f": p["date"], "t": re.sub(r"\s+", " ", p["title"]).strip(), "k": p.get("type", "notice"),
+             "d": snippet(p.get("content", "")), "i": media(p.get("content", ""))}
+        if p.get("slug"):
+            n["u"] = "https://annoucements.outerplane.major7.kr/%s/%s/" % (p["date"][:10].replace("-", "/"), p["slug"])
+        news.append(n)
+    # videos oficiales de YouTube (PV de personajes) de los últimos 60 días
+    lim = (today - datetime.timedelta(days=60)).isoformat()
+    vids = []
+    for cid, c in cur.items():
+        for v in (c.get("videos") or []):
+            if v.get("platform") == "youtube" and (v.get("uploadDate") or "")[:10] >= lim:
+                vids.append({"f": v["uploadDate"][:10], "t": v.get("title") or "Video oficial", "k": "video", "y": v["id"], "d": ""})
+    vids.sort(key=lambda v: v["f"], reverse=True)
+    news += vids[:8]
 
     data = {"asOf": TODAY, "chars": new_chars, "tiers": tiers, "codes": codes, "banners": banners, "jc": jc, "news": news}
     body = json.dumps({k: v for k, v in data.items() if k != "asOf"}, ensure_ascii=False, sort_keys=True)
