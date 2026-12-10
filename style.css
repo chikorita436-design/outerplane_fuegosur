@@ -825,5 +825,9 @@ body:not(.pg){background:#050818 url(img/fondo-cruz-del-sur.svg) center/cover fi
 .fv-n{position:absolute;top:50%;margin-top:-28px;width:52px;height:56px;border-radius:14px;border:1px solid var(--line2);background:#141c3dcc;color:#fff;font-size:34px;cursor:pointer}
 .fv-prev{left:12px}.fv-next{right:12px}
 @media (max-width:600px){.fgrid{grid-template-columns:repeat(2,1fr);gap:8px}.fgrid.g-p,.fgrid.g-t{grid-template-columns:repeat(3,1fr)}.fgrid.g-s{grid-template-columns:repeat(4,1fr)}.fv-n{top:auto;bottom:16px;margin:0}.fhero{min-height:260px!important}}
-.home .hhero{min-height:clamp(320px,40vw,500px)!important}
-@media (max-width:760px){.home .hhero{min-height:340px!important;background-position:70% 30%!important}}
+
+/* Inicio: la ilustración de Navidad encima del fondo Cruz del Sur, fundida con el cielo */
+body.inicio::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,#05081833 0%,#05081899 45%,#050818e6 100%),url(img/hero-fondos.webp) center 30%/cover no-repeat;
+  opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 100%);mask-image:linear-gradient(90deg,#000 0,#000 100%)}
+@media (max-width:760px){body.inicio::after{background-position:center,68% 30%;opacity:.45}}
