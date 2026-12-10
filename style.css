@@ -831,3 +831,12 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
   background:linear-gradient(180deg,#05081833 0%,#05081899 45%,#050818e6 100%),url(img/hero-fondos.webp) center 30%/cover no-repeat;
   opacity:.55;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 100%);mask-image:linear-gradient(90deg,#000 0,#000 100%)}
 @media (max-width:760px){body:not(.pg)::after{background-position:center,68% 30%;opacity:.45}}
+
+/* Personajes más grandes en la lista */
+.roster{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.hc{padding:6px;border-radius:4px}
+.hc .nm{font-size:14.5px;margin:7px 3px 2px;min-height:36px}
+.hc .mt{font-size:12px;margin:0 3px 3px}
+.hc .tbadge{bottom:64px;left:8px}.hc .tbadge i{font-size:12px;padding:4px 6px}
+.hc .el.gel,.hc .el.gel img{width:30px!important;height:30px!important}
+@media (max-width:600px){.roster{grid-template-columns:repeat(2,1fr);gap:10px}.hc .nm{font-size:14px}}
