@@ -699,3 +699,4 @@ body.has-fsbar .opnav{display:none}
 @media (max-width:900px){.hcols{grid-template-columns:1fr}}
 @media (max-width:760px){.htiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.htile{grid-template-columns:34px 1fr;padding:10px;column-gap:9px}.htile img{width:32px;height:32px}.htile b{font-size:14px}.htile span{font-size:11.5px}.hcols .codes{grid-template-columns:1fr!important}.home .hhero{min-height:300px!important}}
 @media (max-width:760px){.home .status{grid-template-columns:1fr 1fr;gap:10px}.home .status .buffnow{grid-column:1/-1}.home .status .box{padding:12px 14px}.home .status .big{font-size:24px}.home .status .meters{gap:4px}}
+body.pg .fsbar{grid-column:1/-1;width:100%}

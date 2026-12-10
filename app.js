@@ -23,24 +23,19 @@
     ["2026-11-16","Desafío Pedidos Especiales","Identificación: +30% de drop","150 energía · 10 cofres de regalo épico · 1 boleto Ark Raid"]
   ];
   var EVENTS=[
-    ["Raid del gremio: Autómata · recompensas","Cobra las recompensas del raid antes del cierre","2026-12-04T00:00:00Z"],
-    ["Singularidad Dimensional · rotación nueva","Desde el 02/12: 5 días de combate + 2 de recompensas, empieza los miércoles","2026-12-09T00:00:00Z"],
-    ["Actualización de diciembre (atrasada al 08/12)","La primera actualización del mes pasó del 01/12 al 08/12 por la revisión de las tiendas de apps","2026-12-08T00:00:00Z"],
-    ["Liga Tácticas · semana 3","Restringido: elemento Oscuridad","2026-12-07T00:00:00Z"],
-    ["A Midwinter Night's Dream","Bono: Dianne Noche Sagrada +20%, Dianne y Tamara +10% · semana 2: Charlotte y Caren +10%","2026-12-08T00:00:00Z"],
-    ["Tablero de Recompensas OUTER","Mazmorras de evento en Difícil y Pedidos Especiales etapa 8+ dan puntos (Transistone, boletos, Llamado del Demiurgo)","2026-12-08T00:00:00Z"],
-    ["Banner: Resonance Hanbyul Lee","Tierra · Defensora · garantizada en 100 tiradas","2026-12-08T00:00:00Z"],
-    ["Pase de batalla de Aisla","Recompensas por nivel","2026-12-08T00:00:00Z"],
-    ["Desafío Conjunto: Vence a Shichifuja","Del 08/12 al 15/12 · bono: Gnosis Nella y Tamamo-no-Mae","2026-12-15T00:00:00Z"],
     ["Liga Tácticas · semana 4","Restringidos: Magos","2026-12-14T00:00:00Z"],
+    ["Desafío Conjunto: Vence a Shichifuja","Bono: Gnosis Nella y Tamamo-no-Mae","2026-12-15T00:00:00Z"],
     ["Tienda de A Midwinter Night's Dream","Gasta las monedas antes del cierre","2026-12-15T00:00:00Z"],
-    ["Historia de Origen · Temporada 4-5","Nuevo capítulo desde el 15/12","2026-12-22T00:00:00Z"],
+    ["Critical Christmas Special! · semana 1","Evento nuevo: bono +20% con Luna y Mero (3★). Difícil hasta 20 veces al día","2026-12-22T00:00:00Z"],
+    ["Critical Christmas Special! · semana 2","Desde el 15/12: bono +20% con Eliza y Lambda (3★). Desafío por ranking del 15 al 22/12","2026-12-22T00:00:00Z"],
     ["Liga Tácticas · semana 5","Restringidos: elemento Tierra y Atacantes","2026-12-21T00:00:00Z"],
+    ["Historia de Origen · Temporada 4-5","Nuevo capítulo desde el 15/12","2026-12-22T00:00:00Z"],
     ["Mystic Sage of the Reversed World","Bono +15%: Ame y Gnosis Dahlia · sem. 2: Viella y Kuro · sem. 3: Delta y Tamamo-no-Mae","2026-12-22T00:00:00Z"],
-    ["Banners limitados: Mystic Sage Ame y Dianne Noche Sagrada","Garantizadas en 100 tiradas · últimos días para tirar","2026-12-22T00:00:00Z"],
     ["Alice: Brush-Up (mejora del personaje)","Llega el 23/12 · guarda recursos si la tienes","2026-12-30T00:00:00Z"],
     ["Arena en tiempo real: pretemporada","MMR, puntos y tiers se reinician","2026-12-28T00:00:00Z"],
+    ["Tienda de Critical Christmas Special!","Cupones de regalo y Cajas de Navidad: gástalos antes del cierre","2026-12-29T00:00:00Z"],
     ["Tienda de Mystic Sage of the Reversed World","Gasta las monedas antes del cierre","2026-12-29T00:00:00Z"],
+    ["Banner limitado: Santa Sweetheart Luna","Tierra · Atacante · garantizada en 100 tiradas (máx. 2 veces) · 150 de Millaje Limitado","2027-01-05T00:00:00Z"],
     ["Desafío Conjunto: Prototipo EX-78","Del 29/12 al 18/01 · bono: Viella y Luna","2027-01-18T00:00:00Z"]
   ];
   var CODES=[
@@ -49,6 +44,15 @@
     ["GGASGIFT","10 boletos de reclutamiento especial","2026-12-26"],
     ["SAMEWAYSECRETCODE","10 boletos especiales (evento)","2026-12-31"]
   ];
+  /* datos que agrega el bot cada 5 días (datos-auto.js) */
+  if(window.AUTO){(function(A){
+    (A.chars||[]).forEach(function(n){if(!CHARS.some(function(c){return c.id===n.id}))CHARS.push(n)});
+    var T=A.tiers||{};CHARS.forEach(function(c){var t=T[c.id];if(t){if(t[0])c.rk=t[0];if(t[1])c.rp=t[1]}});
+    (A.codes||[]).forEach(function(k){if(!CODES.some(function(c){return c[0]===k[0]}))CODES.push(k)});
+    (A.banners||[]).forEach(function(b){if(!BAN.some(function(x){return x.id===b.id&&x.start===b.start}))BAN.push(b)});
+    (A.jc||[]).forEach(function(j){if(!JC.some(function(x){return x.start===j.start}))JC.push(j)});
+    if(A.news&&A.news.length){var N0=window.NEWS||[];window.NEWS=N0.concat(A.news.filter(function(n){return !N0.some(function(m){return m.t===n.t})}))}
+  })(window.AUTO)}
   var ELS=["Fuego","Agua","Tierra","Luz","Oscuridad"],ELC={"Fuego":"--fire","Agua":"--water","Tierra":"--earth","Luz":"--light","Oscuridad":"--dark"};
   var CLS=["Atacante","Defensor","Ranger","Mago","Sanador"];
   var SHOPN={guild:"Tienda del Gremio",joint:"Desafío Conjunto",friend:"Amistad",arena:"Arena",stars:"Memoria Estrella",worldboss:"Jefe Mundial",survey:"Encuesta"};
@@ -149,7 +153,7 @@
     var S=[],toc=[];function sec(id,tt,body){toc.push('<a href="#f-'+id+'">'+tt+'</a>');S.push('<section class="fsec" id="f-'+id+'"><h3>'+tt+'</h3>'+body+'</section>')}
     if(F.pros&&(F.pros.length||F.cons.length))sec("pc","Fortalezas y debilidades",'<div class="fbox pc"><div class="pro"><h4>Fortalezas</h4><ul>'+F.pros.map(function(p){return '<li>'+p+'</li>'}).join("")+'</ul></div><div class="con"><h4>Debilidades</h4><ul>'+F.cons.map(function(p){return '<li>'+p+'</li>'}).join("")+'</ul></div></div>');
     var st="";if(F.st){var ord=["ATK","DEF","HP","SPD","CHC","CHD","PEN%","DMG UP%","DMG RED%","CDMG RED%","EFF","RES"];st='<div class="stg">'+ord.filter(function(k){return k in F.st.s}).map(function(k){var ic=RICH.stat[k];var v=F.st.s[k];var pc=/^(CHC|CHD|PEN%|DMG UP%|DMG RED%|CDMG RED%)$/.test(k);return '<div>'+(ic?'<img src="'+I[ic]+'" alt="">':"")+esc(F.st.n[k]||SN[k]||k)+'<b>'+v.toLocaleString("es")+(pc?"%":"")+'</b></div>'}).join("")+'</div><p class="hint" style="margin:8px 0 0">Nivel '+F.st.lv+', sin equipo.</p>'}
-    sec("rank","Estadísticas y clasificación",'<div class="fbox"><div id="stwrap">'+st+'</div>'+SIMH(F)+'<div class="tiers">'+rk(F.rk,"Tier PvE")+rk(F.rkp,"Tier PvP")+rk(F.ee&&F.ee.r,"Rango EE")+rk(F.ee&&F.ee.r10,"Rango EE+10")+'</div></div>');
+    sec("rank","Estadísticas y clasificación",'<div class="fbox"><div id="stwrap">'+st+'</div>'+SIMH(F)+'<div class="tiers">'+rk(F.rk||x.rk,"Tier PvE")+rk(F.rkp||x.rp,"Tier PvP")+rk(F.ee&&F.ee.r,"Rango EE")+rk(F.ee&&F.ee.r10,"Rango EE+10")+'</div></div>');
     if(F.ee||(F.tr&&F.tr.length)){var e=F.ee,h='<div class="eeb">';
       if(e)h+='<div class="fbox eec"><div class="eei" style="background-image:url(\''+(e.i?I[e.i]:"")+'\')"></div><div style="min-width:0"><h4>'+esc(e.n)+'</h4><div class="lb">Estadística principal</div><p>'+e.m.map(esc).join(" / ")+'</p><div class="lb">Efecto</div>'+e.l1.map(function(p){return '<p>'+p+'</p>'}).join("")+(e.l10.length?'<div class="lb">Efecto (Niv. 10)</div>'+e.l10.map(function(p){return '<p>'+p+'</p>'}).join(""):"")+'</div></div>';
       if(F.tr&&F.tr.length)h+='<div class="fbox trc"><div class="lb" style="font:600 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px">Trascendencia</div><div class="chips" id="trchips">'+F.tr.map(function(t,i){return '<button class="chip" data-tr="'+i+'" aria-pressed="'+(i===F.tr.length-1)+'">'+esc(t.l)+'★</button>'}).join("")+'</div><ul id="trlist"></ul></div>';

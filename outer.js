@@ -21,6 +21,8 @@
   function ico(src,cls){return src?'<img class="'+(cls||"gi")+'" src="'+src+'" alt="" aria-hidden="true">':""}
   /* íconos del juego en los filtros de elemento y clase de la página de personajes */
   [["fe",EI],["fc",CI]].forEach(function(p){var box=document.getElementById(p[0]);if(!box)return;box.querySelectorAll("[data-v]").forEach(function(b){if(b.querySelector("img.gi"))return;var i=b.querySelector("i");if(i)i.remove();b.insertAdjacentHTML("afterbegin",ico(p[1][b.getAttribute("data-v")]));b.classList.add("has-gi")})});
+  /* fecha de la última revisión del bot */
+  if(window.AUTO&&window.AUTO.asOf){var u=document.querySelector(".upd"),d=new Date(window.AUTO.asOf+"T12:00:00Z");if(u&&!isNaN(d))u.textContent="✓ Actualizado el "+d.toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"})}
   var CH=FS.CHARS||[],ELC=FS.ELC||{},owned=FS.owned||{};
   function portrait(c,cls){return '<span class="'+(cls||"fp")+'" style="background-image:url(\''+c.p+'\')"></span>'}
   function go(c){location.href="personaje.html?id="+encodeURIComponent(c.id)}

@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Bot de FuegoSur: lee los datos públicos de Outerpedia y escribe datos-auto.js.
+
+Uso: python bot/actualizar.py RUTA_A_OUTERPEDIA
+
+Agrega solo lo nuevo (personajes, tiers, códigos, banners, desafíos y noticias).
+La página mezcla datos-auto.js con sus datos propios al cargar, así que si no hay
+nada nuevo el archivo queda igual y no se hace ningún commit.
+"""
+import json, os, re, sys, datetime
+
+OP = sys.argv[1] if len(sys.argv) > 1 else "outerpedia"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "datos-auto.js")
+today = datetime.datetime.now(datetime.timezone.utc).date()
+TODAY = today.isoformat()
+
+EL = {"fire": "Fuego", "water": "Agua", "earth": "Tierra", "light": "Luz", "dark": "Oscuridad"}
+CL = {"striker": "Atacante", "defender": "Defensor", "ranger": "Ranger", "mage": "Mago", "healer": "Sanador"}
+CH = {"start": "Inicio", "join": "Compañero", "finish": "Finalizador"}
+ITEM = {"SYS_ASSET_FREE_CRYSTAL": "Éter", "SYS_ASSET_GOLD": "Oro", "21201": "Transistone",
+        "1000002": "boletos de reclutamiento especial", "SYS_ASSET_STAMINA": "Estamina"}
+
+
+def load(rel):
+    with open(os.path.join(OP, rel), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def as_list(d):
+    if isinstance(d, list):
+        return d
+    for v in d.values():
+        if isinstance(v, list):
+            return v
+    return list(d.values())
+
+
+def site_chars():
+    """Personajes que ya trae app.js (id -> nombre que usa la página)."""
+    s = open(os.path.join(ROOT, "app.js"), encoding="utf-8").read()
+    i = s.index("var CHARS=") + len("var CHARS=")
+    arr, _ = json.JSONDecoder().raw_decode(s[i:])
+    return {c["id"]: c["full"] for c in arr}
+
+
+def num(v):
+    try:
+        return f"{int(v):,}".replace(",", ".")
+    except Exception:
+        return str(v)
+
+
+def main():
+    have = site_chars()
+    gen = {str(c["id"]): c for c in as_list(load("data/generated/characters.json"))}
+    cur = load("data/curated/characters.json")
+    banners_all = as_list(load("data/curated/banner.json"))
+    bname = {b["id"]: b["name"] for b in banners_all}
+
+    names = dict(have)
+    used = set(have.values())
+    new_chars = []
+    for cid, c in sorted(gen.items()):
+        if cid in have:
+            continue
+        en = c["name"].get("en") or cid
+        nick = (c.get("nickname") or {}).get("en", "")
+        full = bname.get(cid) or (f"{nick} {en}".strip() if en in used else en)
+        names[cid] = full
+        cu = cur.get(cid, {})
+        new_chars.append({
+            "id": cid, "n": c["name"].get("es") or en, "en": en, "full": full,
+            "nick": (c.get("nickname") or {}).get("es", ""), "ln": en,
+            "e": EL.get(c.get("element"), c.get("element")), "c": CL.get(c.get("class"), c.get("class")),
+            "r": int(c.get("rarity") or 3), "ch": CH.get(c.get("chainType"), ""), "cht": c.get("chainType"),
+            "p": f"https://img.outerpedia.com/images/characters/portrait/CT_{cid}.webp",
+            "b": [], "tg": [], "ro": cu.get("role"), "rk": cu.get("rank"), "rp": cu.get("rankPvp"), "auto": 1,
+        })
+
+    tiers = {cid: [v.get("rank"), v.get("rankPvp")] for cid, v in cur.items() if v.get("rank") or v.get("rankPvp")}
+
+    codes = []
+    for k in as_list(load("data/curated/coupons.json")):
+        if k.get("end", "0") < TODAY:
+            continue
+        desc = " + ".join(f"{num(q)} {ITEM.get(i, 'objetos')}" for i, q in (k.get("description") or {}).items())
+        codes.append([k["code"], desc or "Recompensa", k["end"]])
+
+    yesterday = (today - datetime.timedelta(days=1)).isoformat()
+    banners = [b for b in banners_all if b["end"] >= yesterday]
+
+    jc = []
+    sched = load("data/generated/content-schedule.json")
+    for j in sched.get("jointChallenge", []):
+        if j["end"][:10] < TODAY:
+            continue
+        jc.append({"n": j["name"].get("es") or j["name"].get("en"), "start": j["start"], "end": j["end"],
+                   "bonus": [names.get(b, (gen.get(b, {}).get("name") or {}).get("es", b)) for b in j.get("bonusCharacters", [])]})
+
+    posts = load("data/patch-notes/posts.json")
+    posts = as_list(posts.get("posts", posts)) if isinstance(posts, dict) else posts
+    en = [p for p in posts if p.get("lang") == "en" and p.get("date", "") >= (today - datetime.timedelta(days=30)).isoformat()]
+    en.sort(key=lambda p: p.get("date", ""), reverse=True)
+    news = [{"f": p["date"], "t": re.sub(r"\s+", " ", p["title"]).strip(), "d": "Aviso oficial (en inglés)"} for p in en[:8]]
+
+    data = {"asOf": TODAY, "chars": new_chars, "tiers": tiers, "codes": codes, "banners": banners, "jc": jc, "news": news}
+    body = json.dumps({k: v for k, v in data.items() if k != "asOf"}, ensure_ascii=False, sort_keys=True)
+    old_body = None
+    if os.path.exists(OUT):
+        m = re.search(r"/\*DATA\*/(.*)/\*END\*/", open(OUT, encoding="utf-8").read(), re.S)
+        if m:
+            old = json.loads(m.group(1))
+            old_body = json.dumps({k: v for k, v in old.items() if k != "asOf"}, ensure_ascii=False, sort_keys=True)
+    if body == old_body:
+        print("Sin novedades: datos-auto.js queda igual.")
+        return
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write("// Archivo generado por el bot (bot/actualizar.py). No editar a mano.\n")
+        f.write("window.AUTO=/*DATA*/" + json.dumps(data, ensure_ascii=False) + "/*END*/;\n")
+    print(f"Actualizado: {len(new_chars)} personajes nuevos, {len(codes)} códigos, {len(banners)} banners, "
+          f"{len(jc)} desafíos, {len(news)} noticias.")
+
+
+if __name__ == "__main__":
+    main()
