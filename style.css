@@ -792,3 +792,8 @@ button.xvid:hover .xplay{transform:scale(1.08)}button.xvid:focus-visible{outline
 .hnew-press a:hover{border-color:var(--cyan)}
 .hnew-press a span{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-bottom:2px}
 @media (max-width:820px){.hnew{grid-template-columns:1fr;gap:16px;padding:16px}.hnew-press{border-left:0;padding-left:0;border-top:1px solid var(--line2);padding-top:14px}}
+
+
+/* Fondo propio: Cruz del Sur en azul (img/fondo-cruz-del-sur.svg) */
+body:not(.pg){background:#050818 url(img/fondo-cruz-del-sur.svg) center/cover fixed no-repeat}
+@media (max-width:760px){body:not(.pg){background-position:right center}}
