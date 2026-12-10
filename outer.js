@@ -33,8 +33,8 @@
 
   /* ---------- inicio: accesos rápidos al estilo wiki ---------- */
   if($("fs-quick")){
-    var Q=[["personajes.html","Personajes",CH.length+" fichas con arma, set, gemas y simulador","#6fd6ff","👤"],
-           ["tierlist.html","Tier list","Los mejores para PvE y PvP este mes","#ff6b7a","🏆"],
+    var Q=[["personajes.html","Personajes",CH.length+" fichas con arma, set, gemas y simulador","#6fd6ff","img/40678678a6.webp"],
+           ["tierlist.html","Tier list","Los mejores para PvE y PvP este mes","#ff6b7a","img/nav-tier.webp"],
            ["herramientas.html","Herramientas","Armar equipo, tiendas y checklists","#47dca0","🛠"],
            ["eventos.html","Eventos del mes","Qué cierra pronto y qué hacer en cada uno","#f0c46a","📅"]];
     $("fs-quick").innerHTML=Q.map(function(q){return '<a class="qk" href="'+q[0]+'" style="--a:'+q[3]+'"><span class="qk-i">'+q[4]+'</span><b>'+q[1]+'</b><span>'+q[2]+'</span></a>'}).join("");
@@ -84,14 +84,14 @@
 
   /* ---------- herramientas ---------- */
   if($("tools")){
-    var T=[["armar-equipo.html","Armar equipo","Elige 4 personajes y te dice qué le falta al equipo: sanador, tanque, cadena y elementos.","#8b7bff","⚔"],
-           ["tierlist.html","Tier list PvE y PvP","Rankings por modo, con filtros por elemento, clase y estrellas.","#ff6b7a","🏆"],
-           ["personajes.html","Builds y gemas","Arma, accesorio, talismán, set, gemas y simulador de stats de cada personaje.","#6fd6ff","👤"],
-           ["tiendas.html","Prioridad de tiendas","Qué comprar primero en cada tienda con su moneda.","#f0c46a","🛒"],
-           ["cada-dia.html","Checklist diaria","Las tareas del día con progreso que se reinicia solo.","#47dca0","✅"],
-           ["cada-semana.html","Checklist semanal","Lo que conviene hacer antes del reinicio del lunes.","#47dca0","🗓"],
-           ["jefes.html","Equipos para jefes","Raid del gremio y Jefe Mundial con los equipos recomendados.","#ff9b5e","🐉"],
-           ["codigos.html","Códigos activos","Cupones vigentes con botón para copiar y marcar los canjeados.","#f0c46a","🎟"]];
-    $("tools").innerHTML=T.map(function(t){return '<a class="tool" href="'+t[0]+'" style="--a:'+t[3]+'"><span class="tool-i">'+t[4]+'</span><div><b>'+t[1]+'</b><p>'+t[2]+'</p></div><span class="tool-go" aria-hidden="true">›</span></a>'}).join("");
+    var T=[["armar-equipo.html","Armar equipo","Elige 4 personajes y te dice qué le falta al equipo: sanador, tanque, cadena y elementos.","#8b7bff","img/e57dd63076.webp"],
+           ["tierlist.html","Tier list PvE y PvP","Rankings por modo, con filtros por elemento, clase y estrellas.","#ff6b7a","img/nav-tier.webp"],
+           ["personajes.html","Builds y gemas","Arma, accesorio, talismán, set, gemas y simulador de stats de cada personaje.","#6fd6ff","img/40678678a6.webp"],
+           ["tiendas.html","Prioridad de tiendas","Qué comprar primero en cada tienda con su moneda.","#f0c46a","img/dc7960ab14.webp"],
+           ["cada-dia.html","Checklist diaria","Las tareas del día con progreso que se reinicia solo.","#47dca0","img/17759d4469.webp"],
+           ["cada-semana.html","Checklist semanal","Lo que conviene hacer antes del reinicio del lunes.","#47dca0","img/2a1eb1966e.webp"],
+           ["jefes.html","Equipos para jefes","Raid del gremio y Jefe Mundial con los equipos recomendados.","#ff9b5e","img/06a967f7a8.webp"],
+           ["codigos.html","Códigos activos","Cupones vigentes con botón para copiar y marcar los canjeados.","#f0c46a","img/9da7e05ea6.webp"]];
+    $("tools").innerHTML=T.map(function(t){return '<a class="tool" href="'+t[0]+'" style="--a:'+t[3]+'"><span class="tool-i"><img src="'+t[4]+'" alt=""></span><div><b>'+t[1]+'</b><p>'+t[2]+'</p></div><span class="tool-go" aria-hidden="true">›</span></a>'}).join("");
   }
 })();
