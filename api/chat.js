@@ -161,22 +161,29 @@ module.exports = async function handler(req, res) {
       parts: m.content.map(c => c.type === "image" ? { inline_data: { mime_type: c.source.media_type, data: c.source.data } } : { text: c.text }),
     }));
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODELO)}:generateContent`, {
+      // El "pensar" de Gemini gasta del mismo tope de salida: se le pone un tope chico al pensar
+      // y margen a la respuesta, para que no se corte a la mitad.
+      const pedir = (pensar) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODELO)}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
         body: JSON.stringify({
           systemInstruction: { parts: system.map(b => ({ text: b.text })) },
           contents,
-          generationConfig: { maxOutputTokens: 500, temperature: 0.4 },
+          generationConfig: { maxOutputTokens: 2048, temperature: 0.4, ...(pensar ? { thinkingConfig: { thinkingBudget: 256 } } : {}) },
         }),
       });
-      const j = await r.json();
+      let r = await pedir(true);
+      let j = await r.json();
+      if (r.status === 400) { r = await pedir(false); j = await r.json(); } // por si el modelo no acepta thinkingConfig
       if (r.status === 429) return res.status(429).json({ error: "cuota", texto: "La IA gratis llegó a su límite por ahora 😅 Intenta más tarde; mientras, el chatbot normal te sigue ayudando." });
       if (!r.ok) {
         console.error("Gemini", r.status, JSON.stringify(j).slice(0, 300));
         return res.status(502).json({ error: "ia", texto: "Tuve un problema para pensar la respuesta 😅 Intenta de nuevo en un rato." });
       }
-      const texto = ((j.candidates || [])[0]?.content?.parts || []).map(p => p.text || "").join("").trim() || FUERA;
+      const cand = (j.candidates || [])[0] || {};
+      let texto = (cand.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
+      if (!texto) texto = "[emo:confundida] Se me enredó la respuesta 😅 ¿Me lo preguntas de nuevo?";
+      else if (cand.finishReason === "MAX_TOKENS") texto = texto.replace(/\n[^\n]*$/, "") + "\n… (escribe **sigue** y continúo)";
       return res.status(200).json({ texto, fuentes: [], quedan: Math.max(0, LIMITE_DIA - n) });
     } catch (e) {
       console.error(e);
