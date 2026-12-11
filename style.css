@@ -26,11 +26,11 @@ a{color:var(--cyan)}
 .hero h1{font-size:clamp(30px,5.4vw,52px);line-height:1;margin-top:8px;background:linear-gradient(180deg,#fff 0%,#ffe6a8 55%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase}
 .hero p{margin:10px 0 0;color:var(--mut);max-width:60ch}
 .hero.art{min-height:clamp(260px,38vw,440px);background:#0b0f22 url(img/b16767c28f.webp) center 35%/cover no-repeat;align-items:end}
-.hero.art::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070a1cf0 0%,#070a1cc0 34%,#070a1c30 62%,transparent 80%),linear-gradient(0deg,#070a1ce0 0%,transparent 45%)}
+.hero.art::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000000f0 0%,#000000c0 34%,#00000030 62%,transparent 80%),linear-gradient(0deg,#000000e0 0%,transparent 45%)}
 .hero.art>*{position:relative;z-index:1}
 .hero.art .cast{display:none}
 .hero.art p{color:#d9def5;text-shadow:0 1px 6px #000}
-@media (max-width:600px){.hero.art{min-height:340px;background-position:62% 30%}.hero.art::before{background:linear-gradient(0deg,#070a1cf5 0%,#070a1cb0 50%,#070a1c20 100%)}}
+@media (max-width:600px){.hero.art{min-height:340px;background-position:62% 30%}.hero.art::before{background:linear-gradient(0deg,#000000f0 0%,#000000a8 50%,#00000020 100%)}}
 
 .cast{display:flex;gap:8px;position:relative;z-index:1}
 .cast .por{width:88px;aspect-ratio:124/200;max-width:100%;background:#0a1226 center/cover;border:2px solid var(--gold2);box-shadow:0 0 18px #f0c46a33}
@@ -939,25 +939,25 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 .install{display:inline-flex;align-items:center;gap:7px}
 .upd{display:inline-flex;align-items:center;gap:6px}
 .wrap:has(#personajes.cdb2)>.srch{display:none}
-.hero.hp-hero{background:linear-gradient(90deg,#0a0f24 33%,#0a0f24e6 36%,#0a0f2499 42%,#0a0f2433 52%,#0a0f2400 60%),url(img/hero-personajes.webp?v=2) right 0 top 16%/68% auto no-repeat,#0a0f24}
-@media (max-width:760px){.hero.hp-hero{background:url(img/hero-personajes.webp?v=2) 50% 12%/cover no-repeat,#0a0f24}}
+.hero.hp-hero{background:linear-gradient(90deg,#000000 33%,#000000e6 36%,#00000099 42%,#00000033 52%,#00000000 60%),url(img/hero-personajes.webp?v=2) right 0 top 16%/68% auto no-repeat,#000000}
+@media (max-width:760px){.hero.hp-hero{background:url(img/hero-personajes.webp?v=2) 50% 12%/cover no-repeat,#000000}}
 .hero.hp-hero{background-position:0 0,right 0 top 16%!important;background-size:100% 100%,68% auto!important}
 @media (max-width:760px){.hero.hp-hero{background-position:50% 12%!important;background-size:cover!important}}
-.hero.tl-hero{background:linear-gradient(90deg,#0a0f24 33%,#0a0f24e6 36%,#0a0f2499 42%,#0a0f2433 52%,#0a0f2400 60%),url(img/hero-tierlist.webp?v=2) right 0 top 22%/70% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 22%!important;background-size:100% 100%,70% auto!important}
-@media (max-width:760px){.hero.tl-hero{background:url(img/hero-tierlist.webp?v=2) 50% 22%/cover no-repeat,#0a0f24;background-position:50% 22%!important;background-size:cover!important}}
-.hero.ev-hero{background:linear-gradient(90deg,#0a0f24 33%,#0a0f24e6 36%,#0a0f2499 42%,#0a0f2433 52%,#0a0f2400 60%),url(img/hero-eventos.webp?v=3) right 0 top 24%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 24%!important;background-size:100% 100%,68% auto!important}
-@media (max-width:760px){.hero.ev-hero{background:url(img/hero-eventos.webp?v=3) 62% 20%/cover no-repeat,#0a0f24;background-position:62% 20%!important;background-size:cover!important}}
-.hero.jf-hero{background:linear-gradient(90deg,#0a0f24 33%,#0a0f24e6 36%,#0a0f2499 42%,#0a0f2433 52%,#0a0f2400 60%),url(img/hero-jefes.webp?v=2) right 0 top 28%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 28%!important;background-size:100% 100%,68% auto!important}
-@media (max-width:760px){.hero.jf-hero{background:url(img/hero-jefes.webp?v=2) 52% 25%/cover no-repeat,#0a0f24;background-position:52% 25%!important;background-size:cover!important}}
+.hero.tl-hero{background:linear-gradient(90deg,#000000 33%,#000000e6 36%,#00000099 42%,#00000033 52%,#00000000 60%),url(img/hero-tierlist.webp?v=2) right 0 top 22%/70% auto no-repeat,#000000;background-position:0 0,right 0 top 22%!important;background-size:100% 100%,70% auto!important}
+@media (max-width:760px){.hero.tl-hero{background:url(img/hero-tierlist.webp?v=2) 50% 22%/cover no-repeat,#000000;background-position:50% 22%!important;background-size:cover!important}}
+.hero.ev-hero{background:linear-gradient(90deg,#000000 33%,#000000e6 36%,#00000099 42%,#00000033 52%,#00000000 60%),url(img/hero-eventos.webp?v=3) right 0 top 24%/68% auto no-repeat,#000000;background-position:0 0,right 0 top 24%!important;background-size:100% 100%,68% auto!important}
+@media (max-width:760px){.hero.ev-hero{background:url(img/hero-eventos.webp?v=3) 62% 20%/cover no-repeat,#000000;background-position:62% 20%!important;background-size:cover!important}}
+.hero.jf-hero{background:linear-gradient(90deg,#000000 33%,#000000e6 36%,#00000099 42%,#00000033 52%,#00000000 60%),url(img/hero-jefes.webp?v=2) right 0 top 28%/68% auto no-repeat,#000000;background-position:0 0,right 0 top 28%!important;background-size:100% 100%,68% auto!important}
+@media (max-width:760px){.hero.jf-hero{background:url(img/hero-jefes.webp?v=2) 52% 25%/cover no-repeat,#000000;background-position:52% 25%!important;background-size:cover!important}}
 .fhero{background-position:60% 18%!important}
 @media (max-width:600px){.fhero{background-position:68% 15%!important}}
-.hero.cd-hero{background:linear-gradient(90deg,#0a0f24 33%,#0a0f24e6 36%,#0a0f2499 42%,#0a0f2433 52%,#0a0f2400 60%),url(img/hero-codigos.webp?v=2) right 0 top 24%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 24%!important;background-size:100% 100%,68% auto!important}
-@media (max-width:760px){.hero.cd-hero{background:url(img/hero-codigos.webp?v=2) 66% 22%/cover no-repeat,#0a0f24;background-position:66% 22%!important;background-size:cover!important}}
-.hero.gr-hero{background:url(img/hero-gremio.webp?v=3) center 32%/cover no-repeat,#0a0f24;background-position:center 32%!important;background-size:cover!important}
+.hero.cd-hero{background:linear-gradient(90deg,#000000 33%,#000000e6 36%,#00000099 42%,#00000033 52%,#00000000 60%),url(img/hero-codigos.webp?v=2) right 0 top 24%/68% auto no-repeat,#000000;background-position:0 0,right 0 top 24%!important;background-size:100% 100%,68% auto!important}
+@media (max-width:760px){.hero.cd-hero{background:url(img/hero-codigos.webp?v=2) 66% 22%/cover no-repeat,#000000;background-position:66% 22%!important;background-size:cover!important}}
+.hero.gr-hero{background:url(img/hero-gremio.webp?v=3) center 32%/cover no-repeat,#000000;background-position:center 32%!important;background-size:cover!important}
 @media (max-width:760px){.hero.gr-hero{background-position:76% 30%!important}}
-.hero.cdia-hero{background:linear-gradient(90deg,#0a0f24 33%,#0a0f24e6 36%,#0a0f2499 42%,#0a0f2433 52%,#0a0f2400 60%),url(img/hero-cada-dia.webp?v=2) right 0 top 36%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 36%!important;background-size:100% 100%,68% auto!important}
-@media (max-width:760px){.hero.cdia-hero{background:url(img/hero-cada-dia.webp?v=2) 82% 32%/cover no-repeat,#0a0f24;background-position:82% 32%!important;background-size:cover!important}}
-.hero.ti-hero{background:linear-gradient(90deg,#0a0f24 33%,#0a0f24e6 36%,#0a0f2499 42%,#0a0f2433 52%,#0a0f2400 60%),url(img/hero-tiendas.webp?v=2) right 0 top 22%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 22%!important;background-size:100% 100%,68% auto!important}
-@media (max-width:760px){.hero.ti-hero{background:url(img/hero-tiendas.webp?v=2) 78% 18%/cover no-repeat,#0a0f24;background-position:78% 18%!important;background-size:cover!important}}
-.hero.ae-hero{background:linear-gradient(90deg,#0a0f24 33%,#0a0f24e6 36%,#0a0f2499 42%,#0a0f2433 52%,#0a0f2400 60%),url(img/hero-armar-equipo.webp?v=2) right 0 top 30%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 30%!important;background-size:100% 100%,68% auto!important}
-@media (max-width:760px){.hero.ae-hero{background:url(img/hero-armar-equipo.webp?v=2) 55% 28%/cover no-repeat,#0a0f24;background-position:55% 28%!important;background-size:cover!important}}
+.hero.cdia-hero{background:linear-gradient(90deg,#000000 33%,#000000e6 36%,#00000099 42%,#00000033 52%,#00000000 60%),url(img/hero-cada-dia.webp?v=2) right 0 top 36%/68% auto no-repeat,#000000;background-position:0 0,right 0 top 36%!important;background-size:100% 100%,68% auto!important}
+@media (max-width:760px){.hero.cdia-hero{background:url(img/hero-cada-dia.webp?v=2) 82% 32%/cover no-repeat,#000000;background-position:82% 32%!important;background-size:cover!important}}
+.hero.ti-hero{background:linear-gradient(90deg,#000000 33%,#000000e6 36%,#00000099 42%,#00000033 52%,#00000000 60%),url(img/hero-tiendas.webp?v=2) right 0 top 22%/68% auto no-repeat,#000000;background-position:0 0,right 0 top 22%!important;background-size:100% 100%,68% auto!important}
+@media (max-width:760px){.hero.ti-hero{background:url(img/hero-tiendas.webp?v=2) 78% 18%/cover no-repeat,#000000;background-position:78% 18%!important;background-size:cover!important}}
+.hero.ae-hero{background:linear-gradient(90deg,#000000 33%,#000000e6 36%,#00000099 42%,#00000033 52%,#00000000 60%),url(img/hero-armar-equipo.webp?v=2) right 0 top 30%/68% auto no-repeat,#000000;background-position:0 0,right 0 top 30%!important;background-size:100% 100%,68% auto!important}
+@media (max-width:760px){.hero.ae-hero{background:url(img/hero-armar-equipo.webp?v=2) 55% 28%/cover no-repeat,#000000;background-position:55% 28%!important;background-size:cover!important}}
