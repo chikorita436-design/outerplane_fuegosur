@@ -619,15 +619,36 @@
     return {t:"Mmm, no te entendí 🤔. Prueba con algo como «build de Demiurge Luna», «mejores sanadores pvp», «qué eventos hay» o «qué compro en la tienda de gremio».",chips:HELP.chips}}
 
   function build(){if(document.getElementById("cbot"))return;var d=document.createElement("div");d.id="cbot";
-    d.innerHTML='<button type="button" id="cb-t" aria-label="Abrir chat">💬</button><div id="cb-w" hidden><div id="cb-h">Asistente FuegoSur <button type="button" id="cb-x" aria-label="Cerrar">×</button></div><div id="cb-m"></div><div id="cb-c"></div><div id="cb-f"><input id="cb-i" placeholder="Ej: build de Demiurge Luna" autocomplete="off"><button type="button" id="cb-s">Enviar</button></div></div>';document.body.appendChild(d);
-    var m=document.getElementById("cb-m"),i=document.getElementById("cb-i"),w=document.getElementById("cb-w"),cc=document.getElementById("cb-c");
-    function say(t,me,links){var p=document.createElement("div");p.className="cm "+(me?"me":"bot");p.textContent=t;
-      (links||[]).forEach(function(l){var a=document.createElement("a");a.href=l[1];a.textContent=l[0]+" ›";a.className="cb-l";p.appendChild(a)});m.appendChild(p);m.scrollTop=m.scrollHeight}
+    d.innerHTML='<button type="button" id="cb-t" aria-label="Abrir chat">💬</button><div id="cb-w" hidden><div id="cb-h"><span>Asistente FuegoSur <small id="cb-ia" hidden>IA</small></span><button type="button" id="cb-x" aria-label="Cerrar">×</button></div><div id="cb-m" aria-live="polite"></div><div id="cb-c"></div><div id="cb-p"></div><div id="cb-f"><button type="button" id="cb-a" aria-label="Adjuntar fotos" title="Adjuntar fotos" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5 12.6 21a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2"/></svg></button><input type="file" id="cb-file" accept="image/*" multiple hidden><input id="cb-i" placeholder="Ej: build de Demiurge Luna" autocomplete="off"><button type="button" id="cb-s">Enviar</button></div></div>';document.body.appendChild(d);
+    var m=document.getElementById("cb-m"),i=document.getElementById("cb-i"),w=document.getElementById("cb-w"),cc=document.getElementById("cb-c"),pv=document.getElementById("cb-p"),fi=document.getElementById("cb-file");
+    var IA={on:false,clave:false},hist=[],adj=[],esperandoClave=false,ocupado=false;
+    function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+    function fmt(p,t){t.split("\n").forEach(function(line,n){if(n)p.appendChild(document.createElement("br"));line.split(/(\*\*[^*]+\*\*)/).forEach(function(seg){if(/^\*\*[^*]+\*\*$/.test(seg)){var b=document.createElement("b");b.textContent=seg.slice(2,-2);p.appendChild(b)}else if(seg)p.appendChild(document.createTextNode(seg.replace(/^#+\s*/,"")))})})}
+    function say(t,me,links,imgs){var p=document.createElement("div");p.className="cm "+(me?"me":"bot");
+      if(imgs&&imgs.length){var g=document.createElement("div");g.className="cb-th";imgs.forEach(function(s){var im=document.createElement("img");im.src=s;im.alt="";g.appendChild(im)});p.appendChild(g)}
+      if(me)p.appendChild(document.createTextNode(t));else fmt(p,t);
+      (links||[]).forEach(function(l){var a=document.createElement("a");a.href=l[1];a.textContent=l[0]+" ›";a.className="cb-l";p.appendChild(a)});m.appendChild(p);m.scrollTop=m.scrollHeight;return p}
     function chips(l){cc.innerHTML="";(l||[]).forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x;b.onclick=function(){ask(x)};cc.appendChild(b)})}
-    function ask(q){say(q,1);cc.innerHTML="";FS().load().then(function(){var r;try{r=answer(q)}catch(e){console.error(e);r={t:"Uy, tuve un problema con esa pregunta. ¿La puedes decir de otra forma?"}}say(r.t,0,r.l);chips(r.chips)},function(){say("No pude cargar los datos, intenta de nuevo.")})}
-    function send(){var q=i.value.trim();if(!q)return;i.value="";ask(q)}
+    function local(q){FS().load().then(function(){var r;try{r=answer(q)}catch(e){console.error(e);r={t:"Uy, tuve un problema con esa pregunta. ¿La puedes decir de otra forma?"}}say(r.t,0,r.l);chips(r.chips)},function(){say("No pude cargar los datos, intenta de nuevo.")})}
+    function mios(){var D=window.FS||{},o=D.owned||{};return (D.CHARS||[]).filter(function(c){return o[c.id]}).map(function(c){return c.full||c.n})}
+    function drawPrev(){pv.innerHTML="";adj.forEach(function(s,k){var b=document.createElement("button");b.type="button";b.className="cb-pi";b.setAttribute("aria-label","Quitar foto "+(k+1));b.innerHTML='<img alt="" src="'+s+'"><span aria-hidden="true">×</span>';b.onclick=function(){adj.splice(k,1);drawPrev()};pv.appendChild(b)})}
+    function shrink(file){return new Promise(function(ok,ko){var r=new FileReader();r.onerror=ko;r.onload=function(){var im=new Image();im.onerror=ko;im.onload=function(){var s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.82))};im.src=r.result};r.readAsDataURL(file)})}
+    document.getElementById("cb-a").onclick=function(){fi.click()};
+    fi.onchange=function(){var L=[].slice.call(fi.files||[]).slice(0,4-adj.length);Promise.all(L.map(shrink)).then(function(r){adj=adj.concat(r).slice(0,4);drawPrev()});fi.value=""};
+    function ia(q,imgs){ocupado=true;hist.push({rol:"user",texto:q,imgs:imgs});var wait=say("Pensando…",0);wait.classList.add("wait");
+      var h={"Content-Type":"application/json"},k=lsGet("fs-clave");if(k)h["X-Clave-Gremio"]=k;
+      fetch("/api/chat",{method:"POST",headers:h,body:JSON.stringify({mensajes:hist.slice(-10),mios:mios()})}).then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})}).then(function(x){wait.remove();ocupado=false;
+        if(x.s===401){hist.pop();esperandoClave=true;say("🔒 La IA es solo para el gremio. Escribe la clave del gremio:",0);return}
+        if(x.s===200&&x.j.texto){hist.push({rol:"ia",texto:x.j.texto});say(x.j.texto,0)}
+        else if(x.j&&x.j.texto){hist.pop();say(x.j.texto,0)}
+        else{hist.pop();local(q)}}).catch(function(){wait.remove();ocupado=false;hist.pop();local(q)})}
+    function ask(q,imgs){imgs=imgs||[];say(q||"📷",1,null,imgs);cc.innerHTML="";
+      if(esperandoClave){esperandoClave=false;lsSet("fs-clave",q);say("Clave guardada. Repite tu pregunta 🙂",0);return}
+      if(IA.on)ia(q,imgs);else local(q)}
+    function send(){if(ocupado)return;var q=i.value.trim();if(!q&&!adj.length)return;var im=adj;adj=[];drawPrev();i.value="";ask(q||"Revisa estas fotos de mi cuenta y dime qué hacer.",im)}
     window.__FSbot={answer:answer,load:function(){return FS().load()}};
-    document.getElementById("cb-t").onclick=function(){w.hidden=!w.hidden;if(!m.children.length){say("¡Hola! 👋 Soy el asistente del gremio. Pregúntame por un personaje (build, gemas, tier, si vale la pena), los mejores por modo o elemento, eventos, banners, códigos, jefes o tiendas.");chips(HELP.chips)}i.focus()};
+    try{fetch("/api/chat",{method:"GET"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.ia){IA.on=true;IA.clave=j.clave;document.getElementById("cb-ia").hidden=false;document.getElementById("cb-a").hidden=false;i.placeholder="Pregunta o adjunta fotos 📷"}}).catch(function(){})}catch(e){}
+    document.getElementById("cb-t").onclick=function(){w.hidden=!w.hidden;if(!m.children.length){say(IA.on?"¡Hola! 👋 Soy el asistente del gremio con IA. Pregúntame lo que quieras de Outerplane: builds, equipos PvE o PvP, jefes, eventos… También puedes mandarme fotos de tus personajes y te digo a quién subir primero.":"¡Hola! 👋 Soy el asistente del gremio. Pregúntame por un personaje (build, gemas, tier, si vale la pena), los mejores por modo o elemento, eventos, banners, códigos, jefes o tiendas.");chips(IA.on?["Ármame un equipo PvE con mis personajes","¿A quién subo primero?","Qué hago en la raid"]:HELP.chips)}i.focus()};
     document.getElementById("cb-x").onclick=function(){w.hidden=true};document.getElementById("cb-s").onclick=send;i.onkeydown=function(e){if(e.key==="Enter")send()}}
   if(document.readyState!=="loading")build();else document.addEventListener("DOMContentLoaded",build)
 })();

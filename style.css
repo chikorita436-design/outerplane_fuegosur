@@ -973,3 +973,17 @@ body.portada .hhero .eyebrow,body.portada .hhero h1,body.portada .hhero>div>p{po
 body.portada .hhero>div{position:absolute!important;right:18px;bottom:16px;z-index:2}
 body.portada .hhero .hmeta{margin:0;justify-content:flex-end}
 @media (max-width:760px){body.portada .hhero{display:block!important;aspect-ratio:auto!important;min-height:0!important;background-size:100% auto!important;background-position:top center!important;padding:calc(50% + 12px) 12px 12px!important}body.portada .hhero>div{position:static!important}body.portada .hhero .hmeta{justify-content:flex-start;flex-wrap:wrap;gap:8px}}
+
+/* Chatbot con IA: fotos adjuntas */
+#cb-h span{display:inline-flex;align-items:center;gap:6px}
+#cb-ia{font:800 10px var(--f-mono);letter-spacing:.08em;padding:2px 6px;border-radius:6px;background:var(--cyan);color:#06122a}
+#cb-a{background:#1a2748;border:1px solid #243459;color:#dbe4ff;border-radius:8px;width:36px;display:grid;place-items:center;cursor:pointer}
+#cb-a:hover{border-color:var(--gold);color:var(--gold)}
+#cb-p{display:flex;gap:6px;padding:0 10px 8px;flex-wrap:wrap}#cb-p:empty{display:none}
+.cb-pi{position:relative;width:52px;height:52px;padding:0;border:1px solid #243459;border-radius:8px;overflow:hidden;background:#08101f;cursor:pointer}
+.cb-pi img{width:100%;height:100%;object-fit:cover}.cb-pi span{position:absolute;top:1px;right:3px;color:#fff;font-weight:800;text-shadow:0 1px 3px #000}
+.cb-th{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.cb-th img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+#cbot .cm.wait{opacity:.7;font-style:italic}
+#cb-w{height:min(520px,calc(100dvh - 110px))}
+#cb-w{grid-template-rows:auto 1fr auto auto auto}
+#cb-a[hidden]{display:none}
