@@ -553,6 +553,7 @@ body.pg .scard.armed{padding:20px 24px}
 #cb-w[hidden]{display:none}
 #cb-h{padding:11px 14px;font-weight:700;color:var(--gold);border-bottom:1px solid #243459;display:flex;justify-content:space-between}
 #cb-x{background:none;border:0;color:#c5cee6;font-size:20px;cursor:pointer}
+.cb-hb{display:flex;align-items:center;gap:6px}#cb-n{background:none;border:0;color:#c5cee6;cursor:pointer;display:grid;place-items:center;padding:4px;border-radius:6px}#cb-n:hover,#cb-n:focus-visible{color:#fff;background:#ffffff1a}
 #cb-m{overflow:auto;padding:12px;display:grid;gap:8px;align-content:start}
 .cm{padding:8px 11px;border-radius:10px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;max-width:92%}
 .cm.bot{background:#1a2748;color:#e8edfa}.cm.me{background:#2a2210;color:var(--gold);justify-self:end}
