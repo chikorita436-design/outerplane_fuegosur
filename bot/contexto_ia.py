@@ -52,7 +52,7 @@ def main():
     out = []
     out.append("DATOS DEL JUEGO OUTERPLANE (guía del gremio FuegoSur, actualizado " + datetime.date.today().isoformat() + ")")
     out.append("Tiers: S es lo mejor, luego A, B, C, D, E. rk = tier PvE, rp = tier PvP.")
-    out.append("\n## PERSONAJES (nombre | elemento | clase | estrellas | cadena | rol | tier PvE/PvP | builds)")
+    out.append("\n## PERSONAJES (nombre [id] | elemento | clase | estrellas | cadena | rol | tier PvE/PvP | builds)")
     for c in sorted(chars, key=lambda x: (x.get("full") or x.get("n"))):
         bl = builds.get(c["id"]) or []
         bs = []
@@ -60,7 +60,7 @@ def main():
             sets = " + ".join(str(se.get("n")) + "×" + str(p.get("c")) for p in (b.get("s") or [[]])[0] for se in b.get("se", []) if se.get("id") == p.get("id"))
             bs.append(f'{b.get("n")}: arma {", ".join(it(w) for w in b.get("w", [])[:2])}; accesorio {", ".join(it(a) for a in b.get("a", [])[:2])}; set {sets or "-"}; subs {b.get("sx") or "-"}')
         out.append(" | ".join([
-            c.get("full") or c.get("n"), c.get("e", ""), c.get("c", ""), str(c.get("r", "")) + "★",
+            (c.get("full") or c.get("n")) + " [" + str(c["id"]) + "]", c.get("e", ""), c.get("c", ""), str(c.get("r", "")) + "★",
             c.get("ch", "") or "", c.get("ro", "") or "", f'PvE {c.get("rk") or "-"} / PvP {c.get("rp") or "-"}',
             (" || ".join(bs)) if bs else "sin build en la guía"]))
 
