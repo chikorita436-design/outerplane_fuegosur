@@ -939,3 +939,7 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 .install{display:inline-flex;align-items:center;gap:7px}
 .upd{display:inline-flex;align-items:center;gap:6px}
 .wrap:has(#personajes.cdb2)>.srch{display:none}
+.hero.hp-hero{background:linear-gradient(90deg,#0a0f24 28%,#0a0f2400 48%),url(img/hero-personajes.webp?v=2) right 0 top 16%/68% auto no-repeat,#0a0f24}
+@media (max-width:760px){.hero.hp-hero{background:url(img/hero-personajes.webp?v=2) 50% 12%/cover no-repeat,#0a0f24}}
+.hero.hp-hero{background-position:0 0,right 0 top 16%!important;background-size:100% 100%,68% auto!important}
+@media (max-width:760px){.hero.hp-hero{background-position:50% 12%!important;background-size:cover!important}}
