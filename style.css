@@ -945,5 +945,5 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 @media (max-width:760px){.hero.hp-hero{background-position:50% 12%!important;background-size:cover!important}}
 .hero.tl-hero{background:linear-gradient(90deg,#0a0f24 26%,#0a0f2400 46%),url(img/hero-tierlist.webp?v=2) right 0 top 22%/70% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 22%!important;background-size:100% 100%,70% auto!important}
 @media (max-width:760px){.hero.tl-hero{background:url(img/hero-tierlist.webp?v=2) 50% 22%/cover no-repeat,#0a0f24;background-position:50% 22%!important;background-size:cover!important}}
-.hero.ev-hero{background:linear-gradient(90deg,#0a0f24 26%,#0a0f2400 46%),url(img/hero-eventos.webp?v=2) right 0 top 12%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 12%!important;background-size:100% 100%,68% auto!important}
-@media (max-width:760px){.hero.ev-hero{background:url(img/hero-eventos.webp?v=2) 40% 10%/cover no-repeat,#0a0f24;background-position:40% 10%!important;background-size:cover!important}}
+.hero.ev-hero{background:linear-gradient(90deg,#0a0f24 26%,#0a0f2400 46%),url(img/hero-eventos.webp?v=3) right 0 top 24%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 24%!important;background-size:100% 100%,68% auto!important}
+@media (max-width:760px){.hero.ev-hero{background:url(img/hero-eventos.webp?v=3) 62% 20%/cover no-repeat,#0a0f24;background-position:62% 20%!important;background-size:cover!important}}
