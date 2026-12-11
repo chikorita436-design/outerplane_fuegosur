@@ -61,6 +61,47 @@ function limpiarImg(d) {
   return { type: "image", source: { type: "base64", media_type: m[1], data: m[2] } };
 }
 
+
+// ---------- ahorro de tokens ----------
+const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const JUEGO = /outerplane|personaj|build|equipo|tier|pve|pvp|arena|rta|raid|jefe|boss|gremio|evento|banner|codigo|cupon|tienda|gema|set|arma|accesorio|talisman|subestad|stat|cadena|habilidad|skill|historia del juego|lore|eter|transistone|estamina|nivel|subir|farm|reroll|tirar|gacha|sanador|defensor|atacante|mago|ranger|fuego|agua|tierra|luz|oscuridad|demiurge|monad|gnosis|core fusion|abrazo|briareos|singularidad|torre|monad gate|tamya/;
+const FUERA_TEMA = /\b(tarea|ensayo|resumen de|matematica|ecuacion|derivada|integral|calcula|cuanto es|receta|traduce|traduccion|programa en|codigo en|python|java|javascript|html|historia de chile|historia de|capital de|presidente|segunda guerra|biologia|quimica|fisica|novela|poema|cancion|letra de|horoscopo|clima|noticias de)\b/;
+function seccion(datos, titulo) {
+  const i = datos.indexOf("\n## " + titulo);
+  if (i < 0) return "";
+  const j = datos.indexOf("\n## ", i + 4);
+  return datos.slice(i, j < 0 ? undefined : j).trim();
+}
+function contextoJusto(datos, preguntas, mios) {
+  const q = norm(preguntas);
+  const lineas = seccion(datos, "PERSONAJES").split("\n");
+  const cab = lineas.shift() || "";
+  const base = [], builds = [];
+  const misNombres = new Set(mios.map(norm));
+  for (const l of lineas) {
+    const partes = l.split(" | ");
+    const nombre = (partes[0] || "").replace(/\s*\[\d+\]$/, "");
+    base.push(partes.slice(0, 7).join(" | "));
+    const nn = norm(nombre), ult = nn.split(" ").pop();
+    const mencion = (nn.length > 1 && (" " + q + " ").includes(" " + nn + " ")) || (ult.length >= 3 && (" " + q + " ").includes(" " + ult + " "));
+    if (mencion && partes.length > 7) builds.push(nombre + " → " + partes.slice(7).join(" | "));
+  }
+  const out = [datos.split("\n")[0], datos.split("\n")[1] || "",
+    cab.replace(" | builds)", ")"), ...base,
+    seccion(datos, "EVENTOS ACTIVOS"), seccion(datos, "BANNERS"), seccion(datos, "DESAFÍO CONJUNTO"), seccion(datos, "CÓDIGOS ACTIVOS")];
+  if (builds.length) out.push("\n## BUILDS RECOMENDADAS DE LOS PERSONAJES MENCIONADOS\n" + builds.slice(0, 12).join("\n"));
+  else out.push("\n(Si necesitas la build exacta de un personaje, pide al usuario que lo nombre o mándalo a su ficha en personajes.html.)");
+  if (/jefe|raid|boss|mundial|geas|wb|desafio|equipo/.test(q)) out.push(seccion(datos, "JEFES"));
+  if (/tienda|compr|moneda|gast/.test(q)) out.push(seccion(datos, "TIENDAS"));
+  if (/noticia|novedad|actualiz|parche|manten|nuevo|nueva/.test(q)) out.push(seccion(datos, "NOTICIAS RECIENTES"));
+  const textos = seccion(datos, "TEXTOS DE LA GUÍA");
+  const partesTxt = textos.split("\n### ");
+  const quiere = [[/gremio|unir|unirme|novato|regla|miembro|nuevo/, "Gremio"], [/consejo|tip|recomiend|empez|principiante|avanzar/, "Consejos"],
+    [/diari|hoy|cada dia|tarea|rutina/, "Cada día"], [/semana|lunes/, "Cada semana"], [/tienda|compr/, "Tiendas"]];
+  quiere.forEach(([re, nom]) => { if (re.test(q)) { const t = partesTxt.find(p => p.startsWith(nom)); if (t) out.push("### " + t.slice(0, 4500)); } });
+  return out.filter(Boolean).join("\n");
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "GET") {
@@ -98,10 +139,18 @@ module.exports = async function handler(req, res) {
   while (mensajes.length && mensajes[0].role !== "user") mensajes.shift();
 
   const mios = Array.isArray(body?.mios) ? body.mios.slice(0, 250).map(x => String(x).slice(0, 60)) : [];
+  const ultima = hist[hist.length - 1] || {}, conFotos = Array.isArray(ultima.imgs) && ultima.imgs.length > 0;
+  const preguntas = hist.filter(m => m.rol !== "ia").slice(-2).map(m => m.texto || "").join(" ");
+  // filtro gratis: si claramente no es del juego, se responde sin llamar a la IA
+  const qn = norm(ultima.texto);
+  if (!conFotos && FUERA_TEMA.test(qn) && !JUEGO.test(qn)) {
+    usos.set(k, n - 1);
+    return res.status(200).json({ texto: "[emo:no] " + FUERA, fuentes: [], quedan: Math.max(0, LIMITE_DIA - n + 1) });
+  }
   const datos = await contexto(req.headers.host);
   const system = [
     { type: "text", text: REGLAS },
-    { type: "text", text: datos || "(No se pudieron cargar los datos del juego.)", cache_control: { type: "ephemeral" } },
+    { type: "text", text: datos ? contextoJusto(datos, preguntas, mios) : "(No se pudieron cargar los datos del juego.)" },
   ];
   if (mios.length) system.push({ type: "text", text: "PERSONAJES QUE EL USUARIO MARCÓ COMO SUYOS: " + mios.join(", ") });
 
