@@ -928,3 +928,14 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 .wrap:has(#personajes.cdb2)>.hero{min-height:clamp(200px,20vw,260px)!important}
 
 #roster .hc.nog .ph{filter:none}
+
+/* Detalles: textos y iconos uniformes en todas las cabeceras */
+.hero.art.sub h1{text-shadow:none;filter:drop-shadow(0 2px 8px #000c)}
+.hero .lead{font:400 15px/1.5 var(--f-body)!important;text-transform:none!important;letter-spacing:0!important;color:#d9def5!important;text-shadow:0 1px 6px #000;max-width:60ch;margin:10px 0 0}
+.hero .back{display:inline-block;margin-top:4px}
+.srch:before{content:"";width:19px;height:19px;background:url(img/ui/buscar.svg) center/contain no-repeat;opacity:1;left:13px}
+.srch input{padding-left:42px}
+.csearch img{width:19px;height:19px;object-fit:contain}
+.install{display:inline-flex;align-items:center;gap:7px}
+.upd{display:inline-flex;align-items:center;gap:6px}
+.wrap:has(#personajes.cdb2)>.srch{display:none}
