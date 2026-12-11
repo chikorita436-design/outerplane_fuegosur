@@ -988,3 +988,4 @@ body.portada .hhero .hmeta{margin:0;justify-content:flex-end}
 #cb-w{grid-template-rows:auto 1fr auto auto auto}
 #cb-a[hidden]{display:none}
 #cb-m .cm.bot a:not(.cb-l){color:var(--cyan);font-weight:700}
+#cb-h .cb-sub{font:600 11px var(--f-body);color:var(--mut);font-style:normal;letter-spacing:0}
