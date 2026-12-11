@@ -959,3 +959,5 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 @media (max-width:760px){.hero.cdia-hero{background:url(img/hero-cada-dia.webp?v=2) 82% 32%/cover no-repeat,#0a0f24;background-position:82% 32%!important;background-size:cover!important}}
 .hero.ti-hero{background:linear-gradient(90deg,#0a0f24 26%,#0a0f2400 46%),url(img/hero-tiendas.webp?v=2) right 0 top 22%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 22%!important;background-size:100% 100%,68% auto!important}
 @media (max-width:760px){.hero.ti-hero{background:url(img/hero-tiendas.webp?v=2) 78% 18%/cover no-repeat,#0a0f24;background-position:78% 18%!important;background-size:cover!important}}
+.hero.ae-hero{background:linear-gradient(90deg,#0a0f24 26%,#0a0f2400 46%),url(img/hero-armar-equipo.webp?v=2) right 0 top 30%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 30%!important;background-size:100% 100%,68% auto!important}
+@media (max-width:760px){.hero.ae-hero{background:url(img/hero-armar-equipo.webp?v=2) 55% 28%/cover no-repeat,#0a0f24;background-position:55% 28%!important;background-size:cover!important}}
