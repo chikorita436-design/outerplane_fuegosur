@@ -953,8 +953,8 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 @media (max-width:600px){.fhero{background-position:68% 15%!important}}
 .hero.cd-hero{background:linear-gradient(90deg,#0a0f24 26%,#0a0f2400 46%),url(img/hero-codigos.webp?v=2) right 0 top 24%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 24%!important;background-size:100% 100%,68% auto!important}
 @media (max-width:760px){.hero.cd-hero{background:url(img/hero-codigos.webp?v=2) 66% 22%/cover no-repeat,#0a0f24;background-position:66% 22%!important;background-size:cover!important}}
-.hero.gr-hero{background:linear-gradient(90deg,#0a0f24 26%,#0a0f2400 46%),url(img/hero-gremio.webp?v=2) right 0 top 20%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 20%!important;background-size:100% 100%,68% auto!important}
-@media (max-width:760px){.hero.gr-hero{background:url(img/hero-gremio.webp?v=2) 50% 18%/cover no-repeat,#0a0f24;background-position:50% 18%!important;background-size:cover!important}}
+.hero.gr-hero{background:url(img/hero-gremio.webp?v=3) center 32%/cover no-repeat,#0a0f24;background-position:center 32%!important;background-size:cover!important}
+@media (max-width:760px){.hero.gr-hero{background-position:76% 30%!important}}
 .hero.cdia-hero{background:linear-gradient(90deg,#0a0f24 26%,#0a0f2400 46%),url(img/hero-cada-dia.webp?v=2) right 0 top 36%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 36%!important;background-size:100% 100%,68% auto!important}
 @media (max-width:760px){.hero.cdia-hero{background:url(img/hero-cada-dia.webp?v=2) 82% 32%/cover no-repeat,#0a0f24;background-position:82% 32%!important;background-size:cover!important}}
 .hero.ti-hero{background:linear-gradient(90deg,#0a0f24 26%,#0a0f2400 46%),url(img/hero-tiendas.webp?v=2) right 0 top 22%/68% auto no-repeat,#0a0f24;background-position:0 0,right 0 top 22%!important;background-size:100% 100%,68% auto!important}
