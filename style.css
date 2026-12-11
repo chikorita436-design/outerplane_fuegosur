@@ -965,3 +965,11 @@ body:not(.pg)::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events
 @media (max-width:760px){.hero.cj-hero{background:url(img/hero-consejos.webp?v=2) 45% 30%/cover no-repeat,#000000;background-position:45% 30%!important;background-size:cover!important}}
 .hero.hr-hero{background:linear-gradient(90deg,#000000 33%,#000000e6 36%,#00000099 42%,#00000033 52%,#00000000 60%),url(img/hero-herramientas.webp?v=2) right 0 top 26%/68% auto no-repeat,#000000;background-position:0 0,right 0 top 26%!important;background-size:100% 100%,68% auto!important}
 @media (max-width:760px){.hero.hr-hero{background:url(img/hero-herramientas.webp?v=2) 60% 24%/cover no-repeat,#000000;background-position:60% 24%!important;background-size:cover!important}}
+
+/* Portada del gremio en el inicio (temporada de Navidad) */
+body.portada .hhero{background:#000 url(img/portada-fuegosur.webp) center/cover no-repeat!important;aspect-ratio:2/1;min-height:0!important;padding:0!important}
+body.portada .hhero::before,body.portada .hhero .cast{display:none!important}
+body.portada .hhero .eyebrow,body.portada .hhero h1,body.portada .hhero>div>p{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+body.portada .hhero>div{position:absolute!important;right:18px;bottom:16px;z-index:2}
+body.portada .hhero .hmeta{margin:0;justify-content:flex-end}
+@media (max-width:760px){body.portada .hhero{display:block!important;aspect-ratio:auto!important;min-height:0!important;background-size:100% auto!important;background-position:top center!important;padding:calc(50% + 12px) 12px 12px!important}body.portada .hhero>div{position:static!important}body.portada .hhero .hmeta{justify-content:flex-start;flex-wrap:wrap;gap:8px}}
