@@ -163,7 +163,7 @@ module.exports = async function handler(req, res) {
     try {
       // El "pensar" de Gemini gasta del mismo tope de salida: se le pone un tope chico al pensar
       // y margen a la respuesta, para que no se corte a la mitad.
-      const pedir = (pensar) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODELO)}:generateContent`, {
+      const pedir = (pensar, modelo = MODELO) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
         body: JSON.stringify({
@@ -175,6 +175,8 @@ module.exports = async function handler(req, res) {
       let r = await pedir(true);
       let j = await r.json();
       if (r.status === 400) { r = await pedir(false); j = await r.json(); } // por si el modelo no acepta thinkingConfig
+      // Gemini gratis a veces está saturado (503/500): se reintenta con el modelo liviano
+      if (r.status >= 500 || r.status === 404) { r = await pedir(false, "gemini-flash-lite-latest"); j = await r.json(); }
       if (r.status === 429) return res.status(429).json({ error: "cuota", texto: "La IA gratis llegó a su límite por ahora 😅 Intenta más tarde; mientras, el chatbot normal te sigue ayudando." });
       if (!r.ok) {
         console.error("Gemini", r.status, JSON.stringify(j).slice(0, 300));
