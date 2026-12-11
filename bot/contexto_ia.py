@@ -91,6 +91,20 @@ def main():
     for n in (auto.get("news") or [])[:8]:
         if n.get("k") != "video":
             out.append(f'{n.get("f")} | {n.get("t")} | {n.get("d", "")[:200]}')
+    # textos de las secciones de la guía (lo que se lee en cada página)
+    import html as _html
+    out.append("\n## TEXTOS DE LA GUÍA (lo que dice cada sección de la página)")
+    for f, nombre in (("gremio.html", "Gremio y novatos"), ("consejos.html", "Consejos"), ("cada-dia.html", "Cada día"),
+                      ("cada-semana.html", "Cada semana"), ("tiendas.html", "Tiendas"), ("eventos.html", "Eventos"),
+                      ("codigos.html", "Códigos"), ("armar-equipo.html", "Armar equipo"), ("jefes.html", "Jefes")):
+        fp = os.path.join(ROOT, f)
+        if not os.path.exists(fp):
+            continue
+        h = open(fp, encoding="utf-8").read()
+        h = re.sub(r"(?is)<(script|style|nav|svg|noscript|dialog)[^>]*>.*?</\1>", " ", h)
+        k = h.find("</header>")
+        t = _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h[k if k > 0 else 0:]))).strip()
+        out.append(f"### {nombre} ({f})\n{t[:4500]}")
     txt = "\n".join(out) + "\n"
     path = os.path.join(ROOT, "ia-contexto.txt")
     old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
