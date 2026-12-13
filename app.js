@@ -42,7 +42,8 @@
     ["DEVLETTER2026","10 Transistone + 1.500 Éter","2027-01-31"],
     ["THANKU1ST","10 Transistone","2026-12-20"],
     ["GGASGIFT","10 boletos de reclutamiento especial","2026-12-26"],
-    ["SAMEWAYSECRETCODE","10 boletos especiales (evento)","2026-12-31"]
+    ["SAMEWAYSECRETCODE","10 boletos especiales (evento)","2026-12-31"],
+    ["OUTERLETTER26DEC","1.500 Éter (disculpa por la Grieta del Caos)","2026-12-31"]
   ];
   /* datos que agrega el bot cada 5 días (datos-auto.js) */
   if(window.AUTO){(function(A){

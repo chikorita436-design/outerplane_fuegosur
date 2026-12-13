@@ -2,7 +2,7 @@
 """Genera ia-contexto.txt: el resumen de datos del juego que usa el asistente con IA
 (api/chat.js). Se arma con lo mismo que muestra la página: personajes, tiers, builds,
 eventos, banners, códigos, jefes y tiendas. Lo corre el bot junto con actualizar.py."""
-import json, os, re, datetime
+import json, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -88,9 +88,18 @@ def main():
         top = [e["n"] for e in s.get("e", []) if e.get("pr") in ("S", "A")]
         out.append(f'{s.get("k")} ({s.get("cur")}): ' + ", ".join(top[:10]))
     out.append("\n## NOTICIAS RECIENTES")
-    for n in (auto.get("news") or [])[:8]:
-        if n.get("k") != "video":
-            out.append(f'{n.get("f")} | {n.get("t")} | {n.get("d", "")[:200]}')
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from oficial import leer_resumenes
+        RS = leer_resumenes()[0]
+    except Exception:
+        RS = {}
+    for n in [x for x in (auto.get("news") or []) if x.get("k") != "video"][:12]:
+        es = RS.get(n.get("t"))
+        if isinstance(es, list):
+            out.append(f'{n.get("f")} | {es[0]} | {es[1]}')
+        else:
+            out.append(f'{n.get("f")} | {n.get("t")} | {(n.get("c") or n.get("d", ""))[:500]}')
     # textos de las secciones de la guía (lo que se lee en cada página)
     import html as _html
     out.append("\n## TEXTOS DE LA GUÍA (lo que dice cada sección de la página)")
