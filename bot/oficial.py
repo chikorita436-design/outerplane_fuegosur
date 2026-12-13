@@ -79,7 +79,7 @@ def por_api():
     except Exception:
         pass
     desde = (today - datetime.timedelta(days=DIAS)).isoformat() + "T00:00:00"
-    q = urllib.parse.urlencode({"per_page": 40, "after": desde, "_fields": "date_gmt,date,link,title,content,categories"})
+    q = urllib.parse.urlencode({"per_page": 100, "after": desde, "_fields": "date_gmt,date,link,title,content,categories"})
     posts = []
     for p in json.loads(get(BASE + "/wp-json/wp/v2/posts?" + q)):
         t = html.unescape(re.sub(r"<[^>]+>", "", p["title"]["rendered"])).strip()
@@ -101,10 +101,13 @@ def por_rss():
     return posts
 
 
+OTRO_IDIOMA = re.compile(r"[\u3040-\u30ff\uac00-\ud7af\u4e00-\u9fff]")  # la página mezcla inglés, coreano y japonés
+
+
 def oficiales():
     for nombre, fn in (("API", por_api), ("RSS", por_rss)):
         try:
-            p = fn()
+            p = [x for x in fn() if not OTRO_IDIOMA.search(x["t"])]
             if p:
                 print(f"Oficial: {len(p)} avisos leídos por {nombre}.")
                 return p
@@ -122,9 +125,9 @@ def codigos(posts):
     out = []
     for p in posts:
         t = limpio(p["h"])
-        for m in re.finditer(r"(?i)(?:coupon\s*)?code\s*[:：]\s*\**\s*([A-Z0-9]{6,24})\b", t):
+        for m in re.finditer(r"(?i)(?:coupon\s*)?code\s*[:：—–-]\s*\**\s*([A-Z0-9]{6,24})\b", t):
             code = m.group(1)
-            if not re.search(r"[A-Z]", code):
+            if code != code.upper() or not re.search(r"[A-Z]", code):
                 continue
             ctx = t[max(0, m.start() - 300): m.end() + 400]
             fin = None
