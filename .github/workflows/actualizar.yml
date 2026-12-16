@@ -32,16 +32,17 @@ jobs:
         run: |
           python3 bot/actualizar.py /tmp/outerpedia
           python3 bot/oficial.py
+          python3 bot/guias.py /tmp/outerpedia
           python3 bot/contexto_ia.py
 
       - name: Guardar si hubo cambios
         run: |
-          if git diff --quiet -- datos-auto.js fondos-data.js fichas-extra.js ia-contexto.txt noticias-oficiales.js; then
+          if [ -z "$(git status --porcelain -- datos-auto.js fondos-data.js fichas-extra.js ia-contexto.txt noticias-oficiales.js guias)" ]; then
             echo "Nada nuevo esta vez."
             exit 0
           fi
           git config user.name "fuegosur-bot"
           git config user.email "fuegosur-bot@users.noreply.github.com"
-          git add datos-auto.js fondos-data.js fichas-extra.js ia-contexto.txt noticias-oficiales.js
+          git add datos-auto.js fondos-data.js fichas-extra.js ia-contexto.txt noticias-oficiales.js guias
           git commit -m "Bot: novedades del juego al $(date -u +%F)"
           git push

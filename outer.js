@@ -7,7 +7,7 @@
   var page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
 
   /* ---------- barra superior fija en todas las páginas ---------- */
-  var LINKS=[["index.html","Inicio"],["personajes.html","Personajes"],["tierlist.html","Tier list"],["herramientas.html","Herramientas"],["eventos.html","Eventos"],["noticias.html","Noticias"],["jefes.html","Jefes"],["codigos.html","Códigos"],["fondos.html","Fondos"],["gremio.html","Gremio"]];
+  var LINKS=[["index.html","Inicio"],["personajes.html","Personajes"],["tierlist.html","Tier list"],["guias.html","Guías"],["herramientas.html","Herramientas"],["eventos.html","Eventos"],["noticias.html","Noticias"],["jefes.html","Jefes"],["codigos.html","Códigos"],["fondos.html","Fondos"],["gremio.html","Gremio"]];
   var ACT={"personaje.html":"personajes.html","armar-equipo.html":"herramientas.html","tiendas.html":"herramientas.html","cada-dia.html":"herramientas.html","cada-semana.html":"herramientas.html","consejos.html":"gremio.html"};
   var on=ACT[page]||page;
   var old=document.querySelector(".opnav");if(old)old.remove();
