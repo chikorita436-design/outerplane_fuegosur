@@ -50,7 +50,7 @@
     main.innerHTML='<div class="gu-search"><input id="gu-q" type="search" placeholder="Busca una guía o jefe: Gustav, Amadeus, torre…" aria-label="Buscar guías"><span class="gu-count">'+total+' guías</span></div><div id="gu-qres"></div>'+
       '<h2 class="gu-h">Categorías</h2><div class="gu-cats">'+IDX.cats.map(function(c){
         return '<a class="gu-cat" href="guias.html?c='+c.id+'" style="--cc:'+(CC[c.id]||"#8fb4ff")+'"><span class="gu-ci">'+img("img/guias/"+c.icon+".webp","",c.n)+'</span><span class="gu-ct"><b>'+esc(c.n)+'</b><small>'+esc(c.d)+'</small></span><em>'+c.c+'</em></a>'}).join("")+'</div>'+
-      '<h2 class="gu-h">Actualizadas hace poco</h2><div class="gu-list">'+rec.map(card).join("")+'</div>';
+      '<a class="gu-jefes" href="jefes.html"><b>Equipos rápidos para la raid del gremio y el jefe mundial</b><span>La página Jefes resume los equipos de la temporada actual →</span></a><h2 class="gu-h">Actualizadas hace poco</h2><div class="gu-list">'+rec.map(card).join("")+'</div>';
     var inp=document.getElementById("gu-q"),res=document.getElementById("gu-qres");
     inp.addEventListener("input",function(){var v=nz(inp.value.trim());if(v.length<2){res.innerHTML="";return}
       var r=IDX.guias.filter(function(g){return nz(g.t+" "+g.d).indexOf(v)>=0}).slice(0,12);
