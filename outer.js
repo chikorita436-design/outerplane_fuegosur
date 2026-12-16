@@ -8,7 +8,7 @@
 
   /* ---------- barra superior fija en todas las páginas ---------- */
   var LINKS=[["index.html","Inicio"],["personajes.html","Personajes"],["tierlist.html","Tier list"],["guias.html","Guías"],["equipo.html","Equipo"],["herramientas.html","Herramientas"],["eventos.html","Eventos"],["noticias.html","Noticias"],["codigos.html","Códigos"],["gremio.html","Gremio"]];
-  var ACT={"jefes.html":"guias.html","fondos.html":"index.html","personaje.html":"personajes.html","armar-equipo.html":"herramientas.html","tiendas.html":"herramientas.html","cada-dia.html":"herramientas.html","cada-semana.html":"herramientas.html","consejos.html":"gremio.html"};
+  var ACT={"planificador.html":"herramientas.html","jefes.html":"guias.html","fondos.html":"index.html","personaje.html":"personajes.html","armar-equipo.html":"herramientas.html","tiendas.html":"herramientas.html","cada-dia.html":"herramientas.html","cada-semana.html":"herramientas.html","consejos.html":"gremio.html"};
   var on=ACT[page]||page;
   var old=document.querySelector(".opnav");if(old)old.remove();
   var top=document.createElement("header");top.className="fsbar";
@@ -149,7 +149,10 @@
 
   /* ---------- herramientas ---------- */
   if($("tools")){
-    var T=[["armar-equipo.html","Armar equipo","Elige 4 personajes y te dice qué le falta al equipo: sanador, tanque, cadena y elementos.","#8b7bff","img/e57dd63076.webp"],
+    var T=[["planificador.html","Planificador de equipos","Arma tu equipo de 4 y mira qué buffs, debuffs, Ráfagas y cadena aporta cada uno. Compártelo por link.","#ffb35c","img/guias/CM_Adventure_Cooperation.webp"],
+           ["guias.html","Guías de jefes","Grieta del Caos, incursión, jefe del mundo, torre y más: mecánicas, inmunidades y equipos.","#c48bff","img/guias/CM_Adventure_Chaos_Lift.webp"],
+           ["equipo.html","Catálogo de equipo","Armas, accesorios, talismanes, sets y exclusivos, con dónde sale cada uno.","#e0524f","img/guias/TI_Item_Craft_Material_10.webp"],
+           ["armar-equipo.html","Armar equipo","Elige 4 personajes y te dice qué le falta al equipo: sanador, tanque, cadena y elementos.","#8b7bff","img/e57dd63076.webp"],
            ["tierlist.html","Tier list PvE y PvP","Rankings por modo, con filtros por elemento, clase y estrellas.","#ff6b7a","img/nav-tier.webp"],
            ["personajes.html","Builds y gemas","Arma, accesorio, talismán, set, gemas y simulador de stats de cada personaje.","#6fd6ff","img/40678678a6.webp"],
            ["tiendas.html","Prioridad de tiendas","Qué comprar primero en cada tienda con su moneda.","#f0c46a","img/dc7960ab14.webp"],

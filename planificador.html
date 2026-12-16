@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070914">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FuegoSur">
+<title>Planificador de equipos · Guía FuegoSur</title>
+<meta name="description" content="Arma tu equipo de 4 en Outerplane y mira qué buffs, debuffs y efectos de cadena aporta cada personaje. Compártelo por link o WhatsApp.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=75">
+</head>
+<body>
+<div class="wrap">
+<header class="hero art cut sub ae-hero"><div style="position:relative;z-index:1"><div class="eyebrow">Gremio FuegoSur · Outerplane</div><h1>Planificador de equipos</h1><p class="lead">Elige 4 personajes y mira qué buffs, debuffs y efectos de cadena aporta el equipo.</p><p><a class="back" href="herramientas.html">← Herramientas</a></p></div></header>
+<main id="tp-main" class="gu-main"><p class="gu-empty">Cargando…</p></main>
+<p class="foot">Efectos de cada personaje sacados de los datos del juego que publica <a href="https://outerpedia.com/es/tools/team-planner" target="_blank" rel="noopener">Outerpedia</a> (licencia MIT © 2026 Sevih). Tu equipo se guarda en este dispositivo.</p>
+</div>
+<dialog id="tp-dlg" class="tp-dlg" aria-labelledby="tp-dt"><div class="tp-dh"><h2 id="tp-dt">Elige personaje</h2><button type="button" class="tp-x" id="tp-close" aria-label="Cerrar">×</button></div><input id="tp-q" type="search" placeholder="Busca por nombre…" aria-label="Buscar personaje"><div class="chips tp-f" id="tp-f" role="group" aria-label="Filtros"></div><div class="tp-grid" id="tp-grid"></div></dialog>
+
+
+<dialog id="dlg" aria-labelledby="dn">
+  <div class="dh" id="dh"><button type="button" class="dtop" id="dclose2" aria-label="Volver a la lista">← Volver</button><div class="ph" id="dp"></div><div style="min-width:0"><div class="eyebrow" id="dsub"></div><h2 id="dn">—</h2><div class="tags" id="dtags"></div></div></div>
+  <nav class="dtoc" id="dtoc" aria-label="Secciones del personaje"></nav>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot"><button class="chip" id="downs" aria-pressed="false">✓ Lo tengo</button><span style="display:flex;gap:8px"><button class="ghost wa" id="dwa">Compartir por WhatsApp</button></span></div>
+</dialog>
+
+<script src="noticias-oficiales.js?v=4"></script><script src="datos-auto.js?v=3"></script>
+<script src="app.js?v=38"></script>
+<script src="outer.js?v=15"></script>
+<script src="planificador.js?v=1"></script>
+</body>
+</html>
