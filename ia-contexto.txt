@@ -1,4 +1,4 @@
-DATOS DEL JUEGO OUTERPLANE (guía del gremio FuegoSur, actualizado 2026-12-16)
+DATOS DEL JUEGO OUTERPLANE (guía del gremio FuegoSur, actualizado 2026-12-17)
 Tiers: S es lo mejor, luego A, B, C, D, E. rk = tier PvE, rp = tier PvP.
 
 ## PERSONAJES (nombre [id] | elemento | clase | estrellas | cadena | rol | tier PvE/PvP | builds)
@@ -221,6 +221,15 @@ worldboss (Ficha de Jefe Mundial): Oro ×10,000, Potentium (Arma/Accesorio), Pot
 survey (Puntos de Encuesta): Éter, Boleto de Reclutamiento Especial (Evento), Transistone (Individual), Transistone (Total), Glunite refinado, Manual profesional de habilidades, Cofre de gemas de fase 5–6, Potentium (Arma/Accesorio), Potentium (Armadura), Rebobinador de Tiempo
 
 ## NOTICIAS RECIENTES
+2026-12-17 | [Notice] Incorrect Description for the Prism Blueprint Selection Chest | The name and description of the [Prism Blueprint Selection Chest] included in [Winter Step-Up III–V] and [Sweetheart Special II] incorrectly state that you can choose one Prism Blueprint.
+
+Each chest grants 10 Prism Blueprints as intended, one of each type.
+
+We apologize for the confusion caused by the incorrect information.
+
+You can continue to use any chests you own and any blueprints you’ve already received. We’ll update the chest’s name and description to reflect what it contains.
+
+Thank you
 2026-12-11 | Parche del 11/12: Grieta del Caos más fácil | Parche el 11/12 de 08:00 a 09:00 (Chile), con posible desconexión breve. Arregla que la Grieta del Caos no dejara seguir si te rendías en las Profundidades. Además: la Grieta se abre al pasar el Área 1 de Historia de Origen T1 en Muy difícil, los jefes finales de las Áreas 1–5 de Muy difícil hacen menos daño y aguantan menos, y los jefes de los niveles 1–10 de la Grieta tienen menos vida, velocidad y daño.
 2026-12-11 | Nota de los devs: la Grieta del Caos será más fácil + código de 1.500 Éter | El productor pidió disculpas: el contenido del 8/12 quedó muy difícil y pedía jugar demasiado. Cambios: la Grieta del Caos se abre al pasar el Área 1 de Historia de Origen T1 en Muy difícil; jefes más débiles en las primeras áreas de Muy difícil y en los niveles 1–4 de la Grieta; combates más cortos; recompensa del nivel 10 sube de 150% a 200%. El equipo de las Profundidades traerá al menos una stat S. Evalúan que la Grieta sea semanal en vez de diaria. Regalo: código OUTERLETTER26DEC = 1.500 Éter gratis, hasta el 31/12 a las 11:59 (Chile).
 2026-12-10 | Parche del 10/12: arreglos de la Grieta y de Santa Luna | Parche el 10/12 de 06:00 a 07:00 (Chile); la Arena en tiempo real no estuvo disponible. Arregla: no poder volver a la Grieta del Caos tras un cierre del juego, Cambiar stats con Transistone en el Reactor/Módulo inicial, Hanbyul Lee de Resonancia que no salía en el Reclutamiento personalizado, la descripción de la Ráfaga de Santa Sweetheart Luna y los efectos de equipo de la Singularidad Dimensional en la Arena en tiempo real. Habrá compensación (sin cantidades aún).
@@ -232,7 +241,6 @@ survey (Puntos de Encuesta): Éter, Boleto de Reclutamiento Especial (Evento), T
 2026-12-03 | Mantenimiento del 3/12 (Singularidad Dimensional) | Mantenimiento corto el 3/12 para arreglar las recompensas diarias de ranking de la Singularidad Dimensional (puesto 101 o más bajo). Si entraste antes del mantenimiento, las recompensas que faltaban llegan por correo.
 2026-11-30 | Fondos oficiales de diciembre | Salieron los fondos oficiales de diciembre: ilustración y CG de Santa Luna para PC (4K) y para celular, más el calendario de diciembre.
 2026-11-24 | Evento en X: vota la frase favorita de Hanbyul | Evento en X: vota tu frase favorita de Resonance Hanbyul Lee respondiendo el post oficial con servidor, apodo y número de frase. Se sortean 20 boletos de reclutamiento especial entre 20 ganadores. Resultados el 8/12.
-2026-11-23 | Parche del 23/11 | Parche sin mantenimiento el 23/11: arregla el Ataque dual de Angel Attack! de Resonance Hanbyul Lee y textos que salían en coreano. Reinicia el juego para aplicarlo.
 
 ## TEXTOS DE LA GUÍA (lo que dice cada sección de la página)
 ### Gremio y novatos (gremio.html)
