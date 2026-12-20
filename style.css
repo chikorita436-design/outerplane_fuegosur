@@ -1202,3 +1202,11 @@ a.eq-cl:hover{color:var(--cyan)}
 .tp-pk small{font:600 10px var(--f-mono);color:var(--mut)}
 .tp-pk:hover,.tp-pk:focus-visible{border-color:var(--gold)}
 .tp-pk.in{border-color:var(--cyan);opacity:.7}
+/* tier list: retratos completos y más grandes (dic 2026) */
+.flag-art{height:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:12px;align-items:end}
+.flag-art .fa{width:auto;height:auto;aspect-ratio:124/242;background-size:cover;background-position:center top;border-radius:10px}
+.flag-row{display:none}
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+.tp{aspect-ratio:124/242;background-position:center top}
+@media (max-width:760px){.flag-art{height:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}.flag-art .fa:nth-child(n+4){display:block}.flag-art .fa{width:auto;height:auto}.flag-art .fa:nth-child(n+7){display:none}}
+@media (max-width:600px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
