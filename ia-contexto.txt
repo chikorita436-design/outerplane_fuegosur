@@ -1,4 +1,4 @@
-DATOS DEL JUEGO OUTERPLANE (guía del gremio FuegoSur, actualizado 2026-12-17)
+DATOS DEL JUEGO OUTERPLANE (guía del gremio FuegoSur, actualizado 2026-12-21)
 Tiers: S es lo mejor, luego A, B, C, D, E. rk = tier PvE, rp = tier PvP.
 
 ## PERSONAJES (nombre [id] | elemento | clase | estrellas | cadena | rol | tier PvE/PvP | builds)
@@ -221,6 +221,39 @@ worldboss (Ficha de Jefe Mundial): Oro ×10,000, Potentium (Arma/Accesorio), Pot
 survey (Puntos de Encuesta): Éter, Boleto de Reclutamiento Especial (Evento), Transistone (Individual), Transistone (Total), Glunite refinado, Manual profesional de habilidades, Cofre de gemas de fase 5–6, Potentium (Arma/Accesorio), Potentium (Armadura), Rebobinador de Tiempo
 
 ## NOTICIAS RECIENTES
+2026-12-21 | 12/22 (Tue) Update Details | Here are the details of the 12/22 (Tue) update.
+
+Please see below for the schedule and details for each part of the update.
+
+1. Origin Story Season 4 EP5
+
+– Area 5, [The Reaper's Duty], will be added to Origin Story Season 4. New stages are available on Normal and Hard.
+
+1) Area Unlock Requirements
+
+– Clear Area 4 of Origin Story Season 4 on Normal to unlock Area 5 on Normal.
+
+– Clear Area 5 of Origin Story Season 4 on Normal to unlock Area 5 on Hard.
+
+2) Main Rewards
+
+– Earn rewards for clearin
+2026-12-21 | [Maintenance] 12/22 Update Maintenance | We’ll be performing maintenance to apply the December 22 update. Please see below for details.
+
+◈ Maintenance Schedule
+12/21 (Mon) 23:30 ~ 12/22 (Tue) 08:00 (UTC)
+
+◈ Maintenance Details
+Game update
+※ For more details, please see the December 22 Patch Notes.
+
+◈ Maintenance Compensation
+– Reward: Free Ether x200
+– Delivered via in-game mail (stored for 7 days)
+– Claim period: After maintenance ~ 12/23 (Wed) 15:00 (UTC)
+
+◈ Please Note
+– To protect your game data, please close the game completely be
 2026-12-17 | [Notice] Incorrect Description for the Prism Blueprint Selection Chest | The name and description of the [Prism Blueprint Selection Chest] included in [Winter Step-Up III–V] and [Sweetheart Special II] incorrectly state that you can choose one Prism Blueprint.
 
 Each chest grants 10 Prism Blueprints as intended, one of each type.
@@ -239,8 +272,6 @@ Thank you
 2026-12-07 | Mantenimiento del 8/12 terminado: 200 de Éter de regalo | Terminó el mantenimiento de la actualización del 8/12. Compensación: 200 de Éter gratis en el correo, para cobrar hasta el 9/12 a las 12:00 (hora de Chile). ¡Revisa tu buzón!
 2026-12-03 | Detalles de la actualización del 8/12 | Actualización del 8/12: llega la limitada Santa Sweetheart Luna (Tierra · Atacante, hasta el 5/1), Historia de Origen T1 en Muy difícil, el contenido nuevo Grieta del Caos con Reactores, Módulos y Prismas Astrales, el Regalo Personal para mejorar a cada personaje y el evento Critical Christmas Special! con bono para Luna y Mero (después Eliza y Lambda). Hasta 130 boletos de reclutamiento limitado con los eventos; lo nuevo de crecimiento no cambia la Arena.
 2026-12-03 | Mantenimiento del 3/12 (Singularidad Dimensional) | Mantenimiento corto el 3/12 para arreglar las recompensas diarias de ranking de la Singularidad Dimensional (puesto 101 o más bajo). Si entraste antes del mantenimiento, las recompensas que faltaban llegan por correo.
-2026-11-30 | Fondos oficiales de diciembre | Salieron los fondos oficiales de diciembre: ilustración y CG de Santa Luna para PC (4K) y para celular, más el calendario de diciembre.
-2026-11-24 | Evento en X: vota la frase favorita de Hanbyul | Evento en X: vota tu frase favorita de Resonance Hanbyul Lee respondiendo el post oficial con servidor, apodo y número de frase. Se sortean 20 boletos de reclutamiento especial entre 20 ganadores. Resultados el 8/12.
 
 ## TEXTOS DE LA GUÍA (lo que dice cada sección de la página)
 ### Gremio y novatos (gremio.html)
