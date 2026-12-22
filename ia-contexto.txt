@@ -1,4 +1,4 @@
-DATOS DEL JUEGO OUTERPLANE (guía del gremio FuegoSur, actualizado 2026-12-21)
+DATOS DEL JUEGO OUTERPLANE (guía del gremio FuegoSur, actualizado 2026-12-22)
 Tiers: S es lo mejor, luego A, B, C, D, E. rk = tier PvE, rp = tier PvP.
 
 ## PERSONAJES (nombre [id] | elemento | clase | estrellas | cadena | rol | tier PvE/PvP | builds)
@@ -142,12 +142,17 @@ Tienda de A Midwinter Night's Dream | Gasta las monedas antes del cierre | 2026-
 Critical Christmas Special! · semana 1 | Evento nuevo: bono +20% con Luna y Mero (3★). Difícil hasta 20 veces al día | 2026-12-22
 Critical Christmas Special! · semana 2 | Desde el 15/12: bono +20% con Eliza y Lambda (3★). Desafío por ranking del 15 al 22/12 | 2026-12-22
 Liga Tácticas · semana 5 | Restringidos: elemento Tierra y Atacantes | 2026-12-21
-Historia de Origen · Temporada 4-5 | Nuevo capítulo desde el 15/12 | 2026-12-22
 Mystic Sage of the Reversed World | Bono +15%: Ame y Gnosis Dahlia · sem. 2: Viella y Kuro · sem. 3: Delta y Tamamo-no-Mae | 2026-12-22
 Alice: Brush-Up (mejora del personaje) | Llega el 23/12 · guarda recursos si la tienes | 2026-12-30
 Arena en tiempo real: pretemporada | MMR, puntos y tiers se reinician | 2026-12-28
 Tienda de Critical Christmas Special! | Cupones de regalo y Cajas de Navidad: gástalos antes del cierre | 2026-12-29
 Tienda de Mystic Sage of the Reversed World | Gasta las monedas antes del cierre | 2026-12-29
+Historia de Origen T4 · Área 5 (nuevo) | «El deber de la Parca» en Normal y Difícil · oro, Glunita y Transistones por estrellas | 2027-01-05
+Mi Habitación (contenido nuevo) | Se abre tras el Área 4 de la historia · misión diaria: 5 min dentro = 10 de Éter · minijuego La aventura de Kuro | 2027-01-05
+Mi Habitación: invitar a Santa Luna | Desde el 29/12 · hay que tenerla y el ticket del set de Mi Habitación | 2027-01-05
+Minijuego: Villancicos con Santa Sweetheart | Diario: 250 mil de oro y 120 de stamina · 10 misiones = 1.500 de Éter | 2027-01-05
+Caja de la Suerte | 1 caja por cada 100 de stamina gastada · ábrelas antes del cierre | 2027-01-05
+Compensación del mantenimiento 22/12 | 200 de Éter en el correo | 2026-12-23
 Banner limitado: Santa Sweetheart Luna | Tierra · Atacante · garantizada en 100 tiradas (máx. 2 veces) · 150 de Millaje Limitado | 2027-01-05
 Desafío Conjunto: Prototipo EX-78 | Del 29/12 al 18/01 · bono: Viella y Luna | 2027-01-18
 
@@ -157,8 +162,8 @@ Holy Night's Blessing Dianne | hasta 2026-12-22
 Mystic Sage Ame | hasta 2026-12-22
 
 ## DESAFÍO CONJUNTO
-Derrota al Prototipo EX-78 | 2026-12-29 a 2027-01-18 | bono: Viella, Luna
-Derrota al Caballero de Esperanza | 2027-01-26 a 2027-02-02 | bono: Demiurge Luna, Bryn
+Derrota al Prototipo EX-78 | 2027-01-05 a 2027-01-12 | bono: Viella, Luna
+Derrota al Caballero de Esperanza | 2027-02-02 a 2027-02-09 | bono: Demiurge Luna, Bryn
 
 ## CÓDIGOS ACTIVOS (se canjean en Ajustes > Cupón)
 OUTERLETTER26DEC | 1.500 Éter | 2026-12-31
@@ -221,7 +226,35 @@ worldboss (Ficha de Jefe Mundial): Oro ×10,000, Potentium (Arma/Accesorio), Pot
 survey (Puntos de Encuesta): Éter, Boleto de Reclutamiento Especial (Evento), Transistone (Individual), Transistone (Total), Glunite refinado, Manual profesional de habilidades, Cofre de gemas de fase 5–6, Potentium (Arma/Accesorio), Potentium (Armadura), Rebobinador de Tiempo
 
 ## NOTICIAS RECIENTES
-2026-12-21 | 12/22 (Tue) Update Details | Here are the details of the 12/22 (Tue) update.
+2026-12-22 | [Notice] 12/22 (Tue) Rolling Patch | We’ll be rolling out a patch as detailed below.
+
+◈ Patch Schedule
+12/22 (Tue) 10:00 ~ 11:00 (UTC)
+
+◈ Issues to Be Fixed
+1. An issue where character illustrations from a previous event appear on the Mission, Daily Participation rewards, and View Best Record screens in [Carols with Santa Sweetheart!].
+2. An issue where Dahlia’s voice line plays twice while the [Merry Holidays Dahlia] costume is equipped, either when tapping [Level Up] on the Affinity screen or when leveling her up through [Enhance
+2026-12-22 | [In-game Buff & Push Event] Details (After 12/22 Maintenance~1/5) | Enjoy in-game buffs and login rewards after the December 22 maintenance. See the daily schedule below.
+
+◈ Event Period
+After the 12/22 (Tue) maintenance ~ 1/5 (Tue) 00:00 (UTC)
+
+◈ In-game Buffs & Login Rewards
+
+Date | Buff & Claim Period (UTC) | In-game Buff | Login Rewards |
+12/22 (Tue) | After maintenance ~ 23:59 | Hypnotic Frog Hall: Increased Food Rewards by 100% | Stamina 150 + Frog Hall Ticket x1 + Ark Raid Ticket x1 |
+12/23 (Wed) | 00:00 ~ 23:59 | Hypnotic Frog Hall: Increased Gold Reward
+2026-12-22 | [Issues] Known Issues (12/22 Maintenance) | Please see below for confirmed issues following the update. We’ll update this notice as more information becomes available.
+
+1. An issue where players cannot purchase furniture in My Room if they don’t have enough Free Ether, even when they have enough Paid Ether to cover the cost.
+
+2. An issue where a module’s fixed stat effects and values are missing when you tap [Preview] or [Use] on the Epic Chaos Module Selection Chest from the Week 1 event shop in [Critical Christmas Special!].
+→ Fixed sta
+2026-12-21 | 12/22 (Tue) Update Details (Added on 12/22 11:20 UTC) | (Added on 12/22 11:20 UTC) Added details about increased Chaos Rift reward multipliers under 6. Chaos Rift and Gear Improvements.
+
+Dear Masters,
+
+Here are the details of the 12/22 (Tue) update.
 
 Please see below for the schedule and details for each part of the update.
 
@@ -231,14 +264,11 @@ Please see below for the schedule and details for each part of the update.
 
 1) Area Unlock Requirements
 
-– Clear Area 4 of Origin Story Season 4 on Normal to unlock Area 5 on Normal.
+– Clear Area 4 of Origin Story Season 4 on Normal to 
+2026-12-21 | [Maintenance] 12/22 Update Maintenance (Complete) | The December 22 update maintenance ended at 08:00 (UTC), and you can now log in to the game.
+Thank you for your patience.
 
-– Clear Area 5 of Origin Story Season 4 on Normal to unlock Area 5 on Hard.
-
-2) Main Rewards
-
-– Earn rewards for clearin
-2026-12-21 | [Maintenance] 12/22 Update Maintenance | We’ll be performing maintenance to apply the December 22 update. Please see below for details.
+We’ll be performing maintenance to apply the December 22 update. Please see below for details.
 
 ◈ Maintenance Schedule
 12/21 (Mon) 23:30 ~ 12/22 (Tue) 08:00 (UTC)
@@ -250,10 +280,7 @@ Game update
 ◈ Maintenance Compensation
 – Reward: Free Ether x200
 – Delivered via in-game mail (stored for 7 days)
-– Claim period: After maintenance ~ 12/23 (Wed) 15:00 (UTC)
-
-◈ Please Note
-– To protect your game data, please close the game completely be
+– Claim period: 
 2026-12-17 | [Notice] Incorrect Description for the Prism Blueprint Selection Chest | The name and description of the [Prism Blueprint Selection Chest] included in [Winter Step-Up III–V] and [Sweetheart Special II] incorrectly state that you can choose one Prism Blueprint.
 
 Each chest grants 10 Prism Blueprints as intended, one of each type.
@@ -269,9 +296,6 @@ Thank you
 2026-12-10 | Evento en X: sigue y repostea a Santa Luna | Sigue a @outerplane en X y repostea el post del video de Santa Sweetheart Luna. Hasta el 17/12 a las 11:59 (Chile). Sortean 2.000 de Éter gratis a 3 ganadores, avisados por mensaje directo el 24/12. Deja la cuenta pública y el repost hasta que termine.
 2026-12-09 | Parche del 9/12: arreglos de la actualización | Parche sin mantenimiento el 9/12 (02:00–03:00 en Chile). Arregla: textos de habilidades de jefes en Historia de Origen T1 Muy difícil, el combate que se trababa en 9-4 y 8-3, el bug de Eliza provocada en Critical Christmas Special! (semana 1, Difícil 1-2), personajes que se veían negros con Santa Sweetheart Luna en el equipo y textos que salían en coreano.
 2026-12-08 | Problemas conocidos tras la actualización del 8/12 | Problemas conocidos tras la actualización del 8/12: la tienda del evento de Navidad no muestra las stats fijas del Reactor del Caos y del cofre de Módulos (igual vienen con stats de grado B), el fondo del vestíbulo de Santa Luna puede dejar de responder al tacto (sal y vuelve al vestíbulo) y la pestaña de apoyo a Nuevos Maestros no abre tras comprar todo. Lo van actualizando.
-2026-12-07 | Mantenimiento del 8/12 terminado: 200 de Éter de regalo | Terminó el mantenimiento de la actualización del 8/12. Compensación: 200 de Éter gratis en el correo, para cobrar hasta el 9/12 a las 12:00 (hora de Chile). ¡Revisa tu buzón!
-2026-12-03 | Detalles de la actualización del 8/12 | Actualización del 8/12: llega la limitada Santa Sweetheart Luna (Tierra · Atacante, hasta el 5/1), Historia de Origen T1 en Muy difícil, el contenido nuevo Grieta del Caos con Reactores, Módulos y Prismas Astrales, el Regalo Personal para mejorar a cada personaje y el evento Critical Christmas Special! con bono para Luna y Mero (después Eliza y Lambda). Hasta 130 boletos de reclutamiento limitado con los eventos; lo nuevo de crecimiento no cambia la Arena.
-2026-12-03 | Mantenimiento del 3/12 (Singularidad Dimensional) | Mantenimiento corto el 3/12 para arreglar las recompensas diarias de ranking de la Singularidad Dimensional (puesto 101 o más bajo). Si entraste antes del mantenimiento, las recompensas que faltaban llegan por correo.
 
 ## TEXTOS DE LA GUÍA (lo que dice cada sección de la página)
 ### Gremio y novatos (gremio.html)
@@ -285,7 +309,7 @@ Antes del reinicio lunes 00:00 UTC Regalo Gratuito Semanal (0/1) Tienda premium 
 ### Tiendas (tiendas.html)
 Qué comprar primero Prioridad de compra en cada tienda. Compra primero las S, después las A. Las B y C solo si te sobran monedas. S imprescindible A muy buena B si sobra C baja Guía hecha para el gremio FuegoSur . Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de Outerpedia (datos al 3 de diciembre de 2026). Eventos y códigos según las notas oficiales y Outerpedia. Las fechas se muestran en la hora de tu dispositivo.
 ### Eventos (eventos.html)
-Banners activos personajes limitados Estos solo se pueden conseguir mientras dura su banner. Toca uno para ver su equipo recomendado. Eventos activos en tu hora local Ordenados por lo que termina primero. Las fechas oficiales son en UTC y aquí se convierten a la hora de tu dispositivo. Evento Qué hacer Termina Quedan Bono diario Buff & Push 7 al 16 nov Cada día tiene un bono distinto y una recompensa por conectarte. Gasta tu energía donde rinde el doble. Día Bono Recompensa de conexión Checklist del mes Desafío Conjunto: Vence a Shichifuja Del 08/12 al 15/12 · Normal, Difícil y Muy difícil · bonus: Gnosis Nella y Tamamo-no-Mae Terminar A Midwinter Night's Dream Termina el 08/12 · gasta sus monedas antes del 15/12 Tablero de Recompensas OUTER Puntos en mazmorras de evento (Difícil) y Pedidos Especiales 8+ · cierra el 08/12 Historia de Origen · Temporada 4-5 Sale el 15/12 · encuestas y recompensas de historia Mystic Sage of the Reversed World Termina el 22/12 · gasta sus monedas antes del 29/12 Torre Skyward lo más alto posible Se reinicia cada mes · fuente principal de talismanes Canjear todos los códigos Página "Códigos" · DEVLETTER2026 es nuevo Próximos Desafíos Conjuntos Desafío Personajes con bonus Fechas Guía hecha para el gremio FuegoSur . Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de Outerpedia (datos al 3 de diciembre de 2026). Eventos y códigos según las notas oficiales y Outerpedia. Las fechas se muestran en la hora de tu dispositivo.
+Banners activos personajes limitados Estos solo se pueden conseguir mientras dura su banner. Toca uno para ver su equipo recomendado. Eventos activos en tu hora local Ordenados por lo que termina primero. Las fechas oficiales son en UTC y aquí se convierten a la hora de tu dispositivo. Evento Qué hacer Termina Quedan Bono diario Buff & Push 7 al 16 nov Cada día tiene un bono distinto y una recompensa por conectarte. Gasta tu energía donde rinde el doble. Día Bono Recompensa de conexión Checklist del mes Minijuego de ritmo navideño Juega 1 vez al día hasta el 05/01 · 10 misiones = 1.500 de Éter Caja de la Suerte 1 caja por cada 100 de stamina · ábrelas antes del 05/01 Historia de Origen T4 · Área 5 «El deber de la Parca» · Normal y Difícil, 30 estrellas en cada una Mi Habitación: 5 minutos al día Misión diaria de 10 de Éter · Santa Luna llega el 29/12 Gastar monedas de las tiendas de evento Critical Christmas Special! y Mystic Sage cierran el 29/12 Torre Skyward lo más alto posible Se reinicia cada mes · fuente principal de talismanes Canjear todos los códigos Página "Códigos" · DEVLETTER2026 es nuevo Próximos Desafíos Conjuntos Desafío Personajes con bonus Fechas Guía hecha para el gremio FuegoSur . Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de Outerpedia (datos al 3 de diciembre de 2026). Eventos y códigos según las notas oficiales y Outerpedia. Las fechas se muestran en la hora de tu dispositivo.
 ### Códigos (codigos.html)
 Códigos activos Canjéalos en el juego (Ajustes → Cuenta → Cupón) o en la web oficial de canje. Revisa que tu servidor e ID sean correctos. Las recompensas llegan al correo. Marca "Ya lo usé" para llevar la cuenta; los códigos vencidos se ocultan solos. Guía hecha para el gremio FuegoSur . Equipo recomendado, prioridades de tienda y calendario de desafíos tomados de Outerpedia (datos al 3 de diciembre de 2026). Eventos y códigos según las notas oficiales y Outerpedia. Las fechas se muestran en la hora de tu dispositivo.
 ### Armar equipo (armar-equipo.html)
