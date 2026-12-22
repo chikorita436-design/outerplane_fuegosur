@@ -29,12 +29,17 @@
     ["Critical Christmas Special! · semana 1","Evento nuevo: bono +20% con Luna y Mero (3★). Difícil hasta 20 veces al día","2026-12-22T00:00:00Z"],
     ["Critical Christmas Special! · semana 2","Desde el 15/12: bono +20% con Eliza y Lambda (3★). Desafío por ranking del 15 al 22/12","2026-12-22T00:00:00Z"],
     ["Liga Tácticas · semana 5","Restringidos: elemento Tierra y Atacantes","2026-12-21T00:00:00Z"],
-    ["Historia de Origen · Temporada 4-5","Nuevo capítulo desde el 15/12","2026-12-22T00:00:00Z"],
     ["Mystic Sage of the Reversed World","Bono +15%: Ame y Gnosis Dahlia · sem. 2: Viella y Kuro · sem. 3: Delta y Tamamo-no-Mae","2026-12-22T00:00:00Z"],
     ["Alice: Brush-Up (mejora del personaje)","Llega el 23/12 · guarda recursos si la tienes","2026-12-30T00:00:00Z"],
     ["Arena en tiempo real: pretemporada","MMR, puntos y tiers se reinician","2026-12-28T00:00:00Z"],
     ["Tienda de Critical Christmas Special!","Cupones de regalo y Cajas de Navidad: gástalos antes del cierre","2026-12-29T00:00:00Z"],
     ["Tienda de Mystic Sage of the Reversed World","Gasta las monedas antes del cierre","2026-12-29T00:00:00Z"],
+    ["Historia de Origen T4 · Área 5 (nuevo)","«El deber de la Parca» en Normal y Difícil · oro, Glunita y Transistones por estrellas","2027-01-05T00:00:00Z"],
+    ["Mi Habitación (contenido nuevo)","Se abre tras el Área 4 de la historia · misión diaria: 5 min dentro = 10 de Éter · minijuego La aventura de Kuro","2027-01-05T00:00:00Z"],
+    ["Mi Habitación: invitar a Santa Luna","Desde el 29/12 · hay que tenerla y el ticket del set de Mi Habitación","2027-01-05T00:00:00Z"],
+    ["Minijuego: Villancicos con Santa Sweetheart","Diario: 250 mil de oro y 120 de stamina · 10 misiones = 1.500 de Éter","2027-01-05T00:00:00Z"],
+    ["Caja de la Suerte","1 caja por cada 100 de stamina gastada · ábrelas antes del cierre","2027-01-05T00:00:00Z"],
+    ["Compensación del mantenimiento 22/12","200 de Éter en el correo","2026-12-23T15:00:00Z"],
     ["Banner limitado: Santa Sweetheart Luna","Tierra · Atacante · garantizada en 100 tiradas (máx. 2 veces) · 150 de Millaje Limitado","2027-01-05T00:00:00Z"],
     ["Desafío Conjunto: Prototipo EX-78","Del 29/12 al 18/01 · bono: Viella y Luna","2027-01-18T00:00:00Z"]
   ];
