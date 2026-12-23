@@ -39,6 +39,7 @@
     ["Mi Habitación: invitar a Santa Luna","Desde el 29/12 · hay que tenerla y el ticket del set de Mi Habitación","2027-01-05T00:00:00Z"],
     ["Minijuego: Villancicos con Santa Sweetheart","Diario: 250 mil de oro y 120 de stamina · 10 misiones = 1.500 de Éter","2027-01-05T00:00:00Z"],
     ["Caja de la Suerte","1 caja por cada 100 de stamina gastada · ábrelas antes del cierre","2027-01-05T00:00:00Z"],
+    ["Bonos diarios y premios por conectarse","Entra cada día: stamina y tickets en el correo · 5 boletos de reclutamiento especial el 26/12, 27/12, 2/1 y 3/1","2027-01-05T00:00:00Z"],
     ["Compensación del mantenimiento 22/12","200 de Éter en el correo","2026-12-23T15:00:00Z"],
     ["Banner limitado: Santa Sweetheart Luna","Tierra · Atacante · garantizada en 100 tiradas (máx. 2 veces) · 150 de Millaje Limitado","2027-01-05T00:00:00Z"],
     ["Desafío Conjunto: Prototipo EX-78","Del 29/12 al 18/01 · bono: Viella y Luna","2027-01-18T00:00:00Z"]
